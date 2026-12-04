@@ -2,9 +2,9 @@
 // @name         Nexus Toolbox(For EU)
 // @name:zh-CN   Nexus Toolbox(For EU)
 // @namespace    goodwe.nexus.toolbox
-// @version      1.0.4
-// @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选）。设置存本地，并自动继承旧脚本原有设置。
-// @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选）。设置存本地，并自动继承旧脚本原有设置。
+// @version      1.0.5
+// @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置。
+// @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置。
 // @author       Ryan
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzQwOWVmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsOCkgc2NhbGUoMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz48cGF0aCBkPSJNMTkuNCAxNWExLjY1IDEuNjUgMCAwIDAgLjMzIDEuODJsLjA2LjA2YTIgMiAwIDAgMSAwIDIuODMgMiAyIDAgMCAxLTIuODMgMGwtLjA2LS4wNmExLjY1IDEuNjUgMCAwIDAtMS44Mi0uMzMgMS42NSAxLjY1IDAgMCAwLTEgMS41MVYyMWEyIDIgMCAwIDEtMiAyIDIgMiAwIDAgMS0yLTJ2LS4wOUExLjY1IDEuNjUgMCAwIDAgOSAxOS40YTEuNjUgMS42NSAwIDAgMC0xLjgyLjMzbC0uMDYuMDZhMiAyIDAgMCAxLTIuODMgMCAyIDIgMCAwIDEgMC0yLjgzbC4wNi0uMDZhMS42NSAxLjY1IDAgMCAwIC4zMy0xLjgyIDEuNjUgMS42NSAwIDAgMC0xLjUxLTFIM2EyIDIgMCAwIDEtMi0yIDIgMiAwIDAgMSAyLTJoLjA5QTEuNjUgMS42NSAwIDAgMCA0LjYgOWExLjY1IDEuNjUgMCAwIDAtLjMzLTEuODJsLS4wNi0uMDZhMiAyIDAgMCAxIDAtMi44MyAyIDIgMCAwIDEgMi44MyAwbC4wNi4wNmExLjY1IDEuNjUgMCAwIDAgMS44Mi4zM0g5YTEuNjUgMS42NSAwIDAgMCAxLTEuNTFWM2EyIDIgMCAwIDEgMi0yIDIgMiAwIDAgMSAyIDJ2LjA5YTEuNjUgMS42NSAwIDAgMCAxIDEuNTEgMS42NSAxLjY1IDAgMCAwIDEuODItLjMzbC4wNi0uMDZhMiAyIDAgMCAxIDIuODMgMCAyIDIgMCAwIDEgMCAyLjgzbC0uMDYuMDZhMS42NSAxLjY1IDAgMCAwLS4zMyAxLjgyVjlhMS42NSAxLjY1IDAgMCAwIDEuNTEgMUgyMWEyIDIgMCAwIDEgMiAyIDIgMiAwIDAgMS0yIDJoLS4wOWExLjY1IDEuNjUgMCAwIDAtMS41MSAxeiIvPjwvZz48L3N2Zz4=
 // @match        https://crm.goodwe.com:2001/*
@@ -36,6 +36,7 @@
     'move.crossMove': true,        // 预留明细：「挪用公共库存」按钮
     'move.warehouseBypass': true,  // 跨库挪单：未选仓库免校验 + 去掉必填红星
     'create.addRowBeta': true,     // 新增预留单：「添加行Beta」（用 page 接口跨仓库加明细行）
+    'copy.upgrade': true,          // 预留单/实单备货：「复制」升级为 复制主表/复制全部
     // —— 参数项（非开关，不在面板里暴露） ——
     orgName: 'GoodWe Europe GmbH',
     betaOrgCode: '010501',          // 添加行Beta 的库存组织（弹窗里可切换，默认 EU）
@@ -1776,6 +1777,247 @@
   removeRequiredStar();
 
   /* =========================================================================
+   * 8.5 「复制」升级：复制主表 / 复制全部
+   *   工厂单(reservationType=2)页面自带下拉；预留单(1)/实单备货(3)只有一个「复制」，
+   *   它内部走的是「只带表头」的那条逻辑。这里补一个「复制全部」：
+   *   - 复制主表：直接点原生按钮，完全走页面自己的逻辑（零风险）
+   *   - 复制全部：先按 order/get 取明细行，临时拦截一次 sessionStorage.setItem，
+   *     把 items 合并进页面即将写入的复制数据，再点原生按钮，页面照常跳转。
+   *   之所以拦截而不是自己拼 payload：表头字段有 30+ 个，跟着页面自己的实现走不会漏。
+   * =======================================================================*/
+
+  const COPY_DATA_KEY = { 1: 'RESERVATION_COPY_DATA', 3: 'ACTUAL_ORDER_COPY_DATA' };
+
+  let _copyDetailCache = null;      // { id, data }
+
+  async function loadOrderDetail() {
+    const id = getSrcOrderId();
+    if (!id) throw new Error('无法从地址栏解析订单 id');
+    if (_copyDetailCache && _copyDetailCache.id === id) return _copyDetailCache.data;
+    const j = await api('GET', API_BASE + '/crm/order/get?id=' + encodeURIComponent(id));
+    _copyDetailCache = { id: id, data: (j && j.data) || {} };
+    return _copyDetailCache.data;
+  }
+
+  // 订单明细行 → 创建页 form.items 的条目形状（与「添加行Beta」的 onSuccess 行结构一致）
+  function mapOrderItemForCreate(it) {
+    return {
+      productCode: it.productCode || '',
+      productName: it.productName || '',
+      model: it.model || '',
+      type: it.type || '',
+      stockAvailabileId: it.stockAvailabileId != null ? it.stockAvailabileId : null,
+      quantity: it.quantity != null ? it.quantity : null,
+      availableQuantity: it.availableQuantity != null ? it.availableQuantity : null,
+      applyQuantity: it.applyQuantity != null ? it.applyQuantity : 0,
+      demandDeliveryDate: it.demandDeliveryDate || '',
+      warranty: it.warranty,
+      spareWarranty: it.spareWarranty,
+      standardWarranty: it.standardWarranty,
+      price: it.price,
+      taxRate: it.taxRate,
+      batchNo: it.batchNo,
+      transferOrderNo: it.transferOrderNo,
+      transferOutNo: it.transferOutNo,
+      warehouseId: it.warehouseId,
+      warehouseName: it.warehouseName,
+      ownerCode: it.ownerCode,
+      ownerName: it.ownerName,
+      expectedStockTime: it.expectedStockTime,
+      lineId: it.lineId,
+      remark: it.remark,
+      editing: true,
+    };
+  }
+
+  // 一次性拦截 sessionStorage.setItem：把 items 塞进页面即将写入的复制数据
+  function withCopyItems(key, items) {
+    const proto = Storage.prototype;
+    const orig = proto.setItem;
+    let done = false;
+    const restore = () => { if (!done) { done = true; proto.setItem = orig; } };
+    proto.setItem = function (k, v) {
+      if (k === key && !done) {
+        try {
+          const obj = JSON.parse(v);
+          obj.items = items;
+          restore();
+          return orig.call(this, k, JSON.stringify(obj));
+        } catch (e) { /* 解析失败就按原样写 */ }
+      }
+      return orig.call(this, k, v);
+    };
+    setTimeout(restore, 5000);   // 兜底：5 秒内没拦到就自动撤掉
+  }
+
+  // 与工厂单按钮上的箭头完全一致（Element Plus ep:arrow-down）
+  const COPY_ARROW_SVG = '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em"'
+    + ' viewBox="0 0 1024 1024" data-icon="ep:arrow-down" class="iconify iconify--ep">'
+    + '<path fill="currentColor" d="M831.872 340.864L512 652.672L192.128 340.864a30.59 30.59 0 0 0-42.752 0'
+    + 'a29.12 29.12 0 0 0 0 41.6L489.664 714.24a32 32 0 0 0 44.672 0l340.288-331.712a29.12 29.12 0 0 0 0-41.728'
+    + 'a30.59 30.59 0 0 0-42.752 0z"></path></svg>';
+
+  let _copyBtn = null;      // 当前接管的原生「复制」按钮
+  let _copyMenu = null;     // 复用 Element Plus 结构的菜单
+
+  function findCopyButton(doc) {
+    return [...doc.querySelectorAll('button')].find((b) => {
+      if (b.getAttribute('aria-haspopup')) return false;          // 工厂单自带下拉，跳过
+      if (b.closest('[data-gnx-copy-menu]')) return false;
+      return (b.innerText || '').trim() === '复制';
+    }) || null;
+  }
+
+  // 只补一个原生同款箭头，按钮本身的 DOM / 类名 / 宽度都不动
+  function decorateCopyButton(btn) {
+    if (btn.querySelector('.gnx-copy-arrow')) return;
+    const icon = document.createElement('i');
+    icon.className = 'el-icon v-icon el-icon--right gnx-copy-arrow';
+    icon.style.fontSize = '16px';
+    const inner = document.createElement('span');
+    inner.className = 'el-icon--right';
+    inner.style.fontSize = '16px';
+    inner.style.height = '1em';
+    inner.innerHTML = COPY_ARROW_SVG;
+    icon.appendChild(inner);
+    const host = [...btn.children].find((c) => c.tagName === 'SPAN') || btn;
+    host.appendChild(icon);
+  }
+
+  function closeCopyMenu() {
+    if (_copyMenu) _copyMenu.style.display = 'none';
+  }
+
+  function ensureCopyMenu(doc) {
+    if (_copyMenu && _copyMenu.isConnected) return _copyMenu;
+    const pop = doc.createElement('div');
+    pop.className = 'el-popper is-pure is-light el-tooltip el-dropdown__popper';
+    pop.setAttribute('data-gnx-copy-menu', '1');
+    pop.setAttribute('data-popper-placement', 'bottom');
+    pop.setAttribute('tabindex', '-1');
+    pop.setAttribute('role', 'tooltip');
+    pop.style.cssText = 'position:fixed;display:none;z-index:99999;';
+    pop.innerHTML = '<div class="el-scrollbar"><div class="el-scrollbar__wrap el-scrollbar__wrap--hidden-default">'
+      + '<div class="el-scrollbar__view el-dropdown__list">'
+      + '<ul class="el-dropdown-menu el-dropdown-menu--default" tabindex="-1" role="menu">'
+      + '<li data-el-collection-item="" aria-disabled="false" class="el-dropdown-menu__item" tabindex="-1" role="menuitem" data-cmd="all">复制全部</li>'
+      + '<li data-el-collection-item="" aria-disabled="false" class="el-dropdown-menu__item" tabindex="-1" role="menuitem" data-cmd="main">复制主表</li>'
+      + '</ul></div></div></div>'
+      + '<span class="el-popper__arrow" data-popper-arrow=""></span>';
+    pop.addEventListener('click', (e) => {
+      const li = e.target.closest && e.target.closest('[data-cmd]');
+      if (!li) return;
+      e.stopPropagation();
+      closeCopyMenu();
+      const btn = _copyBtn;
+      if (!btn) return;
+      if (li.dataset.cmd === 'main') { nativeCopy(btn); return; }
+      copyAllWithItems(btn);
+    });
+    doc.body.appendChild(pop);
+    _copyMenu = pop;
+    return pop;
+  }
+
+  // 原生按钮自己的 click 逻辑（绕过我们的捕获拦截）
+  function nativeCopy(btn) {
+    btn.dataset.gnxBypass = '1';
+    try { btn.click(); } finally { delete btn.dataset.gnxBypass; }
+  }
+
+  async function copyAllWithItems(btn) {
+    try {
+      const detail = await loadOrderDetail();
+      const type = Number(detail.reservationType) || 1;
+      const items = (detail.items || []).map(mapOrderItemForCreate);
+      if (!items.length) {
+        await showDialog({ message: '该订单没有明细行，已按「复制主表」处理。', type: 'warn' });
+        nativeCopy(btn);
+        return;
+      }
+      withCopyItems(COPY_DATA_KEY[type], items);
+      nativeCopy(btn);
+    } catch (err) {
+      await showDialog({ message: '复制全部失败：' + (err && err.message ? err.message : String(err)), type: 'error' });
+    }
+  }
+
+  function openCopyMenu(doc, btn) {
+    const menu = ensureCopyMenu(doc);
+    menu.style.display = 'block';
+    const r = btn.getBoundingClientRect();
+    menu.style.left = (r.left + 6) + 'px';     // 与工厂单下拉的偏移一致
+    menu.style.top = (r.bottom + 12) + 'px';
+    const arrow = menu.querySelector('.el-popper__arrow');
+    if (arrow) arrow.style.left = Math.max(6, menu.offsetWidth / 2 - 6) + 'px';
+  }
+
+  function installCopyCapture(win, doc) {
+    if (win.__gnxCopyCapture) return;
+    win.__gnxCopyCapture = true;
+    doc.addEventListener('click', (e) => {
+      if (!featureOn('copy.upgrade')) return;
+      const btn = _copyBtn;
+      if (!btn) return;
+      const menu = _copyMenu;
+      const open = menu && menu.style.display === 'block';
+      if (open && menu.contains(e.target)) return;              // 菜单项自己处理
+      if (open && !btn.contains(e.target)) { closeCopyMenu(); return; }
+      if (!btn.contains(e.target)) return;
+      if (btn.dataset.gnxBypass === '1') return;                // 放行原生逻辑
+      e.preventDefault();
+      e.stopPropagation();
+      if (open) closeCopyMenu(); else openCopyMenu(doc, btn);
+    }, true);
+    doc.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCopyMenu(); }, true);
+    win.addEventListener('scroll', () => closeCopyMenu(), true);
+    win.addEventListener('resize', () => closeCopyMenu());
+  }
+
+  function teardownCopyUpgrade(doc) {
+    closeCopyMenu();
+    const arrow = doc.querySelector('.gnx-copy-arrow');
+    if (arrow) arrow.remove();
+    if (_copyBtn) { _copyBtn.dataset.gnxCopyReady = ''; _copyBtn = null; }
+  }
+
+  async function applyCopyUpgrade(win, doc) {
+    if (!RESERVATION_RE.test(win.location.href)) return;
+
+    if (!featureOn('copy.upgrade')) {
+      teardownCopyUpgrade(doc);
+      return;
+    }
+
+    const btn = findCopyButton(doc);
+    if (!btn) return;
+    if (_copyBtn === btn && btn.dataset.gnxCopyReady === '1') return;
+
+    let detail;
+    try { detail = await loadOrderDetail(); } catch (e) { return; }
+    const type = Number(detail.reservationType) || 1;
+    if (!COPY_DATA_KEY[type]) return;   // 只处理预留单(1)/实单备货(3)
+
+    _copyBtn = btn;
+    btn.dataset.gnxCopyReady = '1';
+    decorateCopyButton(btn);
+    installCopyCapture(win, doc);
+  }
+
+  function setupCopyUpgrade(win, doc) {
+    if (win.__gnxCopyReady) return;
+    if (!RESERVATION_RE.test(win.location.href)) return;
+    win.__gnxCopyReady = true;
+    let timer = null;
+    const run = () => {
+      if (timer) win.clearTimeout(timer);
+      timer = win.setTimeout(() => { timer = null; applyCopyUpgrade(win, doc); }, 300);
+    };
+    run();
+    new win.MutationObserver(run).observe(doc.body, { childList: true, subtree: true });
+  }
+
+  /* =========================================================================
    * 9. 设置面板（⚙）：每个功能一个开关，切换即生效
    * =======================================================================*/
 
@@ -1837,6 +2079,7 @@
         applyWeekTooltip(window, document);
         restorePopups(document);
       } catch (e) { /* 忽略 */ }
+      try { teardownCopyUpgrade(document); } catch (e) { /* 忽略 */ }
       ensureGearButton(win, doc);
       return;
     }
@@ -1844,6 +2087,7 @@
     try { if (typeof win.__gwReservationApply === 'function') win.__gwReservationApply(); } catch (e) { /* 忽略 */ }
     try { resyncReservation(); } catch (e) { /* 忽略 */ }
     try { applyMoveButtonPlacement(); } catch (e) { /* 忽略 */ }
+    try { applyCopyUpgrade(win, doc); } catch (e) { /* 忽略 */ }
     ensureGearButton(win, doc);
   }
 
@@ -1996,6 +2240,7 @@
     body.appendChild(showToggle('隐藏预留数量为0的行', 'res.hideZeroQty', '预留数量为 0 的明细行不展示'));
     body.appendChild(showToggle('预计入库时间悬停显示 ISO 周数', 'res.weekTooltip', '悬停「预计入库时间」单元格显示「xxxx年第N周 星期X」'));
     body.appendChild(showToggle('库存状态客户端筛选', 'res.statusFilter', '在「库存状态」列表头加筛选图标，可勾选显示哪些状态'));
+    body.appendChild(showToggle('复制按钮升级', 'copy.upgrade', '预留单/实单备货的「复制」增加「复制全部」（明细行一并带出）'));
 
     const sizeRow = doc.createElement('div');
     sizeRow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #f3f4f6;';
@@ -2517,6 +2762,8 @@
       // 预留单详情·「挪用公共库存」按钮
       setupMoveButton();
       applyMoveButtonPlacement();
+      // 预留单详情·「复制」升级为 复制主表/复制全部（预留单、实单备货）
+      setupCopyUpgrade(win, doc);
       // 关掉的功能立刻恢复原样
       resyncReservation();
     }
