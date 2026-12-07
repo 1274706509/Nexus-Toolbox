@@ -2,9 +2,9 @@
 // @name         Nexus Toolbox(For EU)
 // @name:zh-CN   Nexus Toolbox(For EU)
 // @namespace    goodwe.nexus.toolbox
-// @version      1.0.6
-// @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置。
-// @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置。
+// @version      1.0.7
+// @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
+// @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
 // @author       Ryan
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzQwOWVmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsOCkgc2NhbGUoMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz48cGF0aCBkPSJNMTkuNCAxNWExLjY1IDEuNjUgMCAwIDAgLjMzIDEuODJsLjA2LjA2YTIgMiAwIDAgMSAwIDIuODMgMiAyIDAgMCAxLTIuODMgMGwtLjA2LS4wNmExLjY1IDEuNjUgMCAwIDAtMS44Mi0uMzMgMS42NSAxLjY1IDAgMCAwLTEgMS41MVYyMWEyIDIgMCAwIDEtMiAyIDIgMiAwIDAgMS0yLTJ2LS4wOUExLjY1IDEuNjUgMCAwIDAgOSAxOS40YTEuNjUgMS42NSAwIDAgMC0xLjgyLjMzbC0uMDYuMDZhMiAyIDAgMCAxLTIuODMgMCAyIDIgMCAwIDEgMC0yLjgzbC4wNi0uMDZhMS42NSAxLjY1IDAgMCAwIC4zMy0xLjgyIDEuNjUgMS42NSAwIDAgMC0xLjUxLTFIM2EyIDIgMCAwIDEtMi0yIDIgMiAwIDAgMSAyLTJoLjA5QTEuNjUgMS42NSAwIDAgMCA0LjYgOWExLjY1IDEuNjUgMCAwIDAtLjMzLTEuODJsLS4wNi0uMDZhMiAyIDAgMCAxIDAtMi44MyAyIDIgMCAwIDEgMi44MyAwbC4wNi4wNmExLjY1IDEuNjUgMCAwIDAgMS44Mi4zM0g5YTEuNjUgMS42NSAwIDAgMCAxLTEuNTFWM2EyIDIgMCAwIDEgMi0yIDIgMiAwIDAgMSAyIDJ2LjA5YTEuNjUgMS42NSAwIDAgMCAxIDEuNTEgMS42NSAxLjY1IDAgMCAwIDEuODItLjMzbC4wNi0uMDZhMiAyIDAgMCAxIDIuODMgMCAyIDIgMCAwIDEgMCAyLjgzbC0uMDYuMDZhMS42NSAxLjY1IDAgMCAwLS4zMyAxLjgyVjlhMS42NSAxLjY1IDAgMCAwIDEuNTEgMUgyMWEyIDIgMCAwIDEgMiAyIDIgMiAwIDAgMS0yIDJoLS4wOWExLjY1IDEuNjUgMCAwIDAtMS41MSAxeiIvPjwvZz48L3N2Zz4=
 // @match        https://crm.goodwe.com:2001/*
@@ -37,7 +37,10 @@
     'move.warehouseBypass': true,  // 跨库挪单：未选仓库免校验 + 去掉必填红星
     'create.addRowBeta': true,     // 新增预留单：「添加行Beta」（用 page 接口跨仓库加明细行）
     'copy.upgrade': true,          // 预留单/实单备货：「复制」升级为 复制主表/复制全部
+    'update.autoCheck': true,      // 启动时自动检查更新（每 24h 最多一次）
     // —— 参数项（非开关，不在面板里暴露） ——
+    'update.lastCheckAt': 0,       // 上次检查更新时间戳
+    'update.latestVersion': '',    // 上次查到的远端版本（用来点 ⚙ 红点 / 跨页面提示）
     orgName: 'GoodWe Europe GmbH',
     betaOrgCode: '',                // 添加行Beta 上次选的库存组织 code；空 = 按 orgName 动态解析（不写死 code）
     availMin: '1',
@@ -2125,6 +2128,7 @@
   function removeSettingsPanel() {
     const overlay = document.getElementById(PANEL_ID);
     if (overlay) overlay.remove();
+    updateBoxRef = null;
   }
 
   // 开关切换后把改动立刻反映到页面上
@@ -2152,6 +2156,7 @@
 
   function openSettingsPanel(win, doc) {
     removeSettingsPanel();
+    refreshGearBadge(doc);   // 别的 frame / 上次会话查到的结果先点亮红点
     const overlay = doc.createElement('div');
     overlay.id = PANEL_ID;
     overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(17,24,39,.5);display:flex;align-items:center;justify-content:center;font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1f2937;';
@@ -2340,6 +2345,15 @@
     body.appendChild(moduleHeader('新增预留单 · 明细行', false));
     body.appendChild(showToggle('添加行Beta', 'create.addRowBeta', '在「添加行」旁新增按钮：去除新增行仓库限制'));
 
+    // —— 更新（检查更新 / 一键拉起安装页） ——
+    body.appendChild(moduleHeader('更新', false));
+    body.appendChild(showToggle('启动时自动检查更新', 'update.autoCheck', '每 24 小时最多一次；发现新版本时 ⚙ 上显示红点'));
+    const updateBox = doc.createElement('div');
+    updateBox.id = 'gnx-update-box';
+    body.appendChild(updateBox);
+    updateBoxRef = { box: updateBox, win: win, doc: doc };
+    renderUpdateBox(updateBox, win, doc);
+
     const foot = doc.createElement('div');
     foot.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:16px 0 0;';
     const resetBtn = doc.createElement('button');
@@ -2370,13 +2384,15 @@
 
   function ensureGearButton(win, doc) {
     // ⚠ 即使总开关关闭也保留齿轮，否则用户没法再打开面板把它开回来
-    if (doc.getElementById(GEAR_ID)) return;
+    const existing = doc.getElementById(GEAR_ID);
+    if (existing) { applyGearBadge(existing, doc); return; }
     const btn = doc.createElement('div');
     btn.id = GEAR_ID;
     btn.textContent = '⚙';
     btn.title = 'Nexus 工具箱(For EU) · 设置（可单独开关每个功能）';
     btn.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:999998;width:44px;height:44px;border-radius:50%;background:' + (S.enabled ? '#409eff' : '#9ca3af') + ';color:#fff;font-size:20px;line-height:44px;text-align:center;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.25);user-select:none;';
     btn.addEventListener('click', () => openSettingsPanel(win, doc));
+    applyGearBadge(btn, doc);   // 上次检查发现过新版本：红点常驻
     (doc.body || doc.documentElement).appendChild(btn);
   }
 
@@ -2393,6 +2409,489 @@
     try { runOnce(window, document); } catch (e) { /* 忽略 */ }
     try { applyMoveButtonPlacement(); } catch (e) { /* 忽略 */ }
   });
+
+  /* =========================================================================
+   * 9.5 主动检查更新 + 一键更新（⚙ 面板里的「检查更新」）
+   *
+   * 为什么脚本要自己查：Tampermonkey 自带的更新是「后台按周期轮询
+   * @updateURL 里的 @version」，周期默认 24h 且带随机延迟；脚本既触发不了它，
+   * 也不知道它什么时候跑，想看「现在有没有新版」只能去油猴面板点。
+   *
+   * 能做到什么：
+   *   1) 检测：自己 fetch 远端 .user.js，解析头部 @version，与 GM_info 里的
+   *      已安装版本比对（@grant none 下没有 GM_* 函数，但 GM_info 仍然可用）；
+   *   2) 提示：⚙ 上红点 + 右下角小提示 + 面板版本行；启动时最多每 24h 自动查一次；
+   *   3) 安装：油猴**没有**「静默安装/写入脚本」的 API（安全设计，否则任意网页都能
+   *      改脚本）。但脚本可以替用户打开 .user.js 地址 —— 油猴会直接拉起安装页，
+   *      用户点「安装 / 更新」即可，装完刷新本页生效。
+   *   结论：「检测 + 提醒 + 一键拉起安装页」是可做的闭环，「后台静默自动装」不行。
+   *
+   * 缓存：jsDelivr 对分支（@main）缓存 12h，手动检查前先调 purge 清一次缓存
+   * （被墙 / CORS 失败都忽略），清不掉就退 GitHub raw，避免「刚推的新版查不到」。
+   * =======================================================================*/
+
+  const UPDATE_REPO = '1274706509/Nexus-Toolbox';
+  const UPDATE_BRANCH = 'main';
+  const UPDATE_CDN = 'https://cdn.jsdelivr.net/gh/' + UPDATE_REPO + '@' + UPDATE_BRANCH + '/';
+  const UPDATE_SCRIPT_URL = UPDATE_CDN + 'Nexus-Toolbox.user.js';
+  const UPDATE_RAW_URL = 'https://raw.githubusercontent.com/' + UPDATE_REPO + '/' + UPDATE_BRANCH + '/Nexus-Toolbox.user.js';
+  const UPDATE_PURGE_URL = 'https://purge.jsdelivr.net/gh/' + UPDATE_REPO + '@' + UPDATE_BRANCH + '/Nexus-Toolbox.user.js';
+  const UPDATE_CHANGELOG_URL = 'https://github.com/' + UPDATE_REPO + '/blob/' + UPDATE_BRANCH + '/CHANGELOG.md';
+  const UPDATE_CHECK_INTERVAL = 24 * 60 * 60 * 1000;   // 自动检查最小间隔
+  const UPDATE_TOAST_KEY = 'gnx_update_toast_version';  // 同一版本每次会话只提示一次
+
+  // @grant none 时拿不到 GM_*，但 GM_info 仍由油猴注入（官方文档明确）
+  const GM_INFO = (() => {
+    try { return (typeof GM_info !== 'undefined') ? GM_info : null; } catch (e) { return null; }
+  })();
+  // ⚠ 兜底值：拿不到 GM_info（例如手动注入调试）时用，改版本号时与头部 @version 一起改
+  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.0.7';
+
+  let updateRun = null;       // 进行中的检查（Promise），防重复点击
+  let updateResult = null;    // 本 frame 最近一次检查结果
+  let updateBoxRef = null;    // 当前打开面板里的更新区域 { box, win, doc }
+
+  const storedLatestVersion = () => String(S['update.latestVersion'] || '').trim();
+
+  // 版本比较：按数字段比大小（1.0.10 > 1.0.9）；预发布后缀忽略
+  function cmpVersion(a, b) {
+    const pa = String(a == null ? '' : a).replace(/^v/i, '').split(/[.+-]/);
+    const pb = String(b == null ? '' : b).replace(/^v/i, '').split(/[.+-]/);
+    const n = Math.max(pa.length, pb.length);
+    for (let i = 0; i < n; i++) {
+      const x = parseInt(pa[i], 10); const y = parseInt(pb[i], 10);
+      const nx = isNaN(x) ? 0 : x; const ny = isNaN(y) ? 0 : y;
+      if (nx !== ny) return nx > ny ? 1 : -1;
+    }
+    return 0;
+  }
+
+  // 解析油猴脚本头部（meta.js 与 user.js 通用）
+  function parseScriptMeta(text) {
+    const m = /\/\/\s*==UserScript==([\s\S]*?)\/\/\s*==\/UserScript==/.exec(String(text == null ? '' : text));
+    if (!m) return null;
+    const meta = {};
+    m[1].split(/\r?\n/).forEach((line) => {
+      const mm = /^\s*\/\/\s*@([A-Za-z0-9:_.-]+)\s+(.+?)\s*$/.exec(line);
+      if (!mm) return;
+      const key = mm[1].toLowerCase();
+      if (meta[key] === undefined) meta[key] = mm[2];
+    });
+    return meta;
+  }
+
+  function addCacheBust(url) {
+    const u = String(url || '');
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + '_gnx=' + Date.now();
+  }
+
+  async function fetchText(url, timeoutMs) {
+    let ctrl = null;
+    let timer = null;
+    try {
+      if (typeof AbortController === 'function') {
+        ctrl = new AbortController();
+        timer = setTimeout(() => { try { ctrl.abort(); } catch (e) { /* 忽略 */ } }, timeoutMs || 12000);
+      }
+      const res = await fetch(url, {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        redirect: 'follow',
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.text();
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  // 源顺序：@downloadURL（一般是 jsDelivr）→ GitHub raw；去重
+  function updateSourceList() {
+    const gmDownload = (GM_INFO && GM_INFO.script && GM_INFO.script.downloadURL) || '';
+    const list = [
+      { url: gmDownload || UPDATE_SCRIPT_URL, label: /jsdelivr/i.test(gmDownload || UPDATE_SCRIPT_URL) ? 'jsDelivr' : '自定义源' },
+      { url: UPDATE_RAW_URL, label: 'GitHub raw' },
+    ];
+    const seen = {};
+    return list.filter((item) => {
+      if (!item.url || seen[item.url]) return false;
+      seen[item.url] = 1;
+      return true;
+    });
+  }
+
+  function installUrlOf(res) {
+    return (res && res.installUrl) || UPDATE_SCRIPT_URL;
+  }
+
+  function fmtCheckTime(ts) {
+    const n = Number(ts || 0);
+    if (!n) return '从未';
+    const d = new Date(n);
+    const now = new Date();
+    const hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    return sameDay ? ('今天 ' + hm) : ((d.getMonth() + 1) + '月' + d.getDate() + '日 ' + hm);
+  }
+
+  async function performUpdateCheck(opts) {
+    const manual = !!(opts && opts.manual);
+    const out = {
+      at: Date.now(), local: LOCAL_VERSION, remote: '', hasUpdate: false, ahead: false,
+      source: '', error: '', installUrl: '', installOpenedAt: 0,
+    };
+
+    // 手动检查：先清 jsDelivr 的分支缓存，保证「刚推上去的版本」能立刻看到
+    if (manual) {
+      try { await fetchText(addCacheBust(UPDATE_PURGE_URL), 6000); } catch (e) { /* 被墙 / 限流：忽略 */ }
+    }
+
+    let lastErr = '';
+    const sources = updateSourceList();
+    for (let i = 0; i < sources.length; i++) {
+      const src = sources[i];
+      try {
+        const text = await fetchText(addCacheBust(src.url), 12000);
+        const meta = parseScriptMeta(text);
+        if (!meta || !meta.version) throw new Error('远端内容不是油猴脚本');
+        out.remote = String(meta.version).trim();
+        out.source = src.label;
+        out.installUrl = src.url;
+        out.hasUpdate = cmpVersion(out.remote, LOCAL_VERSION) > 0;
+        out.ahead = cmpVersion(LOCAL_VERSION, out.remote) > 0;
+        lastErr = '';
+        break;
+      } catch (e) {
+        lastErr = (e && e.message) ? e.message : String(e);
+      }
+    }
+    if (!out.remote) out.error = lastErr || '无法获取远端版本';
+
+    S['update.lastCheckAt'] = out.at;
+    if (!out.error) S['update.latestVersion'] = out.remote;
+    saveSettings();
+
+    updateResult = out;
+    refreshUpdateUi();
+    if (!out.error) broadcastUpdate(out);
+    return out;
+  }
+
+  function checkForUpdate(opts) {
+    if (updateRun) return updateRun;
+    const run = performUpdateCheck(opts).then((r) => {
+      updateRun = null;
+      refreshUpdateUi();   // 清掉「检查中…」（performUpdateCheck 里刷新时本 promise 还没落定）
+      return r;
+    }, (e) => {
+      updateRun = null;
+      updateResult = {
+        at: Date.now(), local: LOCAL_VERSION, remote: '', hasUpdate: false, ahead: false,
+        source: '', error: (e && e.message) ? e.message : String(e), installUrl: '', installOpenedAt: 0,
+      };
+      refreshUpdateUi();
+      throw e;
+    });
+    updateRun = run;
+    return run;
+  }
+
+  // 检查结果广播给其它 frame（例如面板开在内嵌页、⚙ 在顶层壳）
+  function broadcastUpdate(out) {
+    const msg = { type: 'gnx-toolbox-update', version: out.remote, at: out.at };
+    const targets = [];
+    try { targets.push(window.top); } catch (e) { /* 忽略 */ }
+    try { targets.push(window.parent); } catch (e) { /* 忽略 */ }
+    targets.forEach((t) => { try { if (t && t !== window) t.postMessage(msg, '*'); } catch (e) { /* 忽略 */ } });
+  }
+
+  window.addEventListener('message', (event) => {
+    const d = event.data;
+    if (!d || typeof d !== 'object' || d.type !== 'gnx-toolbox-update' || !d.version) return;
+    // 只认同源 frame 的消息（file:// / 沙箱页 origin 为 null，跳过校验）
+    const origin = String(event.origin || '');
+    if (origin && origin !== 'null' && window.location.origin && origin !== window.location.origin) return;
+    S['update.latestVersion'] = String(d.version);
+    if (d.at) S['update.lastCheckAt'] = Number(d.at);
+    saveSettings();
+    refreshUpdateUi();
+  });
+
+  /* ---------- 更新：⚙ 红点 / 小提示 ---------- */
+
+  function applyGearBadge(btn, doc) {
+    if (!btn) return;
+    const d = doc || document;
+    const latest = storedLatestVersion();
+    const has = !!latest && cmpVersion(latest, LOCAL_VERSION) > 0;
+    let dot = btn.querySelector('.gnx-gear-dot');
+    if (has && !dot) {
+      dot = d.createElement('span');
+      dot.className = 'gnx-gear-dot';
+      // ⚙ 本身是 position:fixed，子元素用绝对定位贴右上角
+      dot.style.cssText = 'position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#f56c6c;border:2px solid #fff;box-sizing:content-box;pointer-events:none;';
+      btn.appendChild(dot);
+    } else if (!has && dot) {
+      dot.remove();
+    }
+    btn.title = has
+      ? ('Nexus 工具箱(For EU) · 发现新版本 v' + latest + '（点开可更新）')
+      : 'Nexus 工具箱(For EU) · 设置（可单独开关每个功能）';
+  }
+
+  function refreshGearBadge(doc) {
+    const d = doc || document;
+    const btn = d.getElementById(GEAR_ID);
+    if (btn) applyGearBadge(btn, d);
+  }
+
+  function showUpdateToast(version, win, doc) {
+    const d = doc || document;
+    if (!version || !d.body) return;
+    try {
+      if (sessionStorage.getItem(UPDATE_TOAST_KEY) === version) return;   // 本次会话已提示过
+      sessionStorage.setItem(UPDATE_TOAST_KEY, version);
+    } catch (e) { /* 隐私模式：顶多每次多提示一遍 */ }
+
+    const old = d.getElementById('gnx-update-toast');
+    if (old) old.remove();
+
+    const host = d.createElement('div');
+    host.id = 'gnx-update-toast';
+    host.style.cssText = 'position:fixed;right:16px;bottom:72px;z-index:999997;width:286px;box-sizing:border-box;background:#fff;border-left:4px solid #409eff;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:12px 14px;font:13px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1f2937;';
+
+    const title = d.createElement('div');
+    title.textContent = 'Nexus 工具箱 v' + version + ' 可用';
+    title.style.cssText = 'font-weight:700;color:#111827;';
+    const text = d.createElement('div');
+    text.textContent = '点右下角 ⚙ 打开面板，可一键更新。';
+    text.style.cssText = 'color:#6b7280;margin-top:2px;';
+
+    const actions = d.createElement('div');
+    actions.style.cssText = 'display:flex;justify-content:flex-end;gap:8px;margin-top:8px;';
+    const later = d.createElement('button');
+    later.type = 'button';
+    later.textContent = '稍后';
+    later.style.cssText = 'padding:5px 12px;border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:6px;font-size:12px;cursor:pointer;';
+    later.addEventListener('click', () => host.remove());
+    const go = d.createElement('button');
+    go.type = 'button';
+    go.textContent = '去更新';
+    go.style.cssText = 'padding:5px 12px;border:none;background:#409eff;color:#fff;border-radius:6px;font-size:12px;cursor:pointer;';
+    go.addEventListener('click', () => {
+      host.remove();
+      openSettingsPanel(win || window, d);
+    });
+    actions.appendChild(later); actions.appendChild(go);
+    host.appendChild(title); host.appendChild(text); host.appendChild(actions);
+    d.body.appendChild(host);
+    setTimeout(() => { if (host.isConnected) host.remove(); }, 20000);
+  }
+
+  /* ---------- 更新：面板里的展示 ---------- */
+
+  function effectiveUpdateResult() {
+    if (updateResult) return updateResult;
+    const stored = storedLatestVersion();
+    if (!stored) return null;
+    return {
+      at: Number(S['update.lastCheckAt'] || 0), local: LOCAL_VERSION, remote: stored,
+      hasUpdate: cmpVersion(stored, LOCAL_VERSION) > 0, ahead: cmpVersion(LOCAL_VERSION, stored) > 0,
+      source: '', error: '', installUrl: UPDATE_SCRIPT_URL, installOpenedAt: 0, stored: true,
+    };
+  }
+
+  function updateStatusLine(res, running) {
+    if (running) return '正在检查远端版本…';
+    if (!res) return '尚未检查' + (S['update.lastCheckAt'] ? '（上次：' + fmtCheckTime(S['update.lastCheckAt']) + '）' : '');
+    if (res.error) return '检查失败 · ' + fmtCheckTime(res.at);
+    if (res.hasUpdate) return '发现新版本 v' + res.remote + ' · ' + fmtCheckTime(res.at);
+    if (res.ahead) return '已是最新（远端 v' + res.remote + ' 比本地旧）· ' + fmtCheckTime(res.at);
+    return '已是最新版本 · ' + fmtCheckTime(res.at);
+  }
+
+  function copyText(text, btn) {
+    const done = (ok) => {
+      if (!btn) return;
+      const old = btn.textContent;
+      btn.textContent = ok ? '已复制' : '复制失败';
+      setTimeout(() => { btn.textContent = old; }, 1500);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
+        return;
+      }
+    } catch (e) { /* 走下面的兜底 */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      done(!!ok);
+    } catch (e2) { done(false); }
+  }
+
+  function reloadPage(win) {
+    showDialog({
+      type: 'warn',
+      message: '刷新后当前页面未保存的内容会丢失。\n如果新版本已经装好，确定现在刷新？',
+      confirmText: '刷新',
+      cancelText: '取消',
+    }).then((ok) => {
+      if (!ok) return;
+      try { (win.top || win).location.reload(); return; } catch (e) { /* 跨域 frame */ }
+      try { win.location.reload(); } catch (e2) { /* 忽略 */ }
+    });
+  }
+
+  // 打开 .user.js：油猴会拦截并直接拉起「安装 / 更新」页
+  function openInstaller(win, doc, res) {
+    const url = installUrlOf(res);
+    let opened = null;
+    try { opened = win.open(url, '_blank'); } catch (e) { opened = null; }
+    if (opened) { try { opened.opener = null; } catch (e) { /* 跨域忽略 */ } }
+    if (res) res.installOpenedAt = Date.now();
+    refreshUpdateUi();
+    if (!opened) {
+      // 弹窗被拦：把地址摆出来，用户可复制到地址栏打开（同样会拉起安装页）
+      showDialog({
+        type: 'warn',
+        message: '新窗口被浏览器拦下了。\n请复制下面的地址，粘贴到地址栏打开完成安装：\n' + url,
+      });
+    }
+  }
+
+  function buildUpdateCard(win, doc, res) {
+    const card = doc.createElement('div');
+    card.style.cssText = 'margin:12px 0 2px;padding:12px 14px;border:1px solid #bfdbfe;background:#f5faff;border-radius:10px;';
+
+    const title = doc.createElement('div');
+    title.textContent = '发现新版本 v' + res.remote + '（当前 v' + res.local + '）';
+    title.style.cssText = 'font-weight:700;color:#1d4ed8;';
+    card.appendChild(title);
+
+    const meta = doc.createElement('div');
+    meta.textContent = (res.source ? '来源：' + res.source + ' · ' : '') + '检查于 ' + fmtCheckTime(res.at)
+      + (res.stored ? '（本次会话尚未重新检查）' : '');
+    meta.style.cssText = 'font-size:12px;color:#6b7280;margin-top:2px;';
+    card.appendChild(meta);
+
+    const actions = doc.createElement('div');
+    actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;';
+
+    const go = doc.createElement('button');
+    go.type = 'button';
+    go.textContent = '立即更新';
+    go.style.cssText = 'padding:7px 14px;border:none;background:#409eff;color:#fff;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;';
+    go.addEventListener('click', () => openInstaller(win, doc, res));
+    actions.appendChild(go);
+
+    const log = doc.createElement('a');
+    log.href = UPDATE_CHANGELOG_URL;
+    log.target = '_blank';
+    log.rel = 'noreferrer noopener';
+    log.textContent = '更新说明';
+    log.style.cssText = 'display:inline-flex;align-items:center;padding:7px 12px;border:1px solid #d1d5db;border-radius:8px;color:#374151;text-decoration:none;font-size:13px;background:#fff;';
+    actions.appendChild(log);
+
+    const copy = doc.createElement('button');
+    copy.type = 'button';
+    copy.textContent = '复制下载链接';
+    copy.style.cssText = 'padding:7px 12px;border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:8px;font-size:13px;cursor:pointer;';
+    copy.addEventListener('click', () => copyText(installUrlOf(res), copy));
+    actions.appendChild(copy);
+    card.appendChild(actions);
+
+    const note = doc.createElement('div');
+    note.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12px;color:#6b7280;line-height:1.7;';
+    const noteText = doc.createElement('span');
+    noteText.style.cssText = 'flex:1 1 220px;';
+    if (res.installOpenedAt) {
+      noteText.textContent = '已在另一个标签页打开安装页：点「安装 / 更新」确认，装好后点右边按钮刷新本页即可生效。';
+      const reload = doc.createElement('button');
+      reload.type = 'button';
+      reload.textContent = '刷新页面';
+      reload.style.cssText = 'flex:none;padding:3px 10px;border:1px solid #409eff;background:#fff;color:#409eff;border-radius:6px;font-size:12px;cursor:pointer;';
+      reload.addEventListener('click', () => reloadPage(win));
+      note.appendChild(noteText); note.appendChild(reload);
+    } else {
+      noteText.textContent = '会打开 .user.js 地址，油猴直接弹出安装页；点「安装 / 更新」确认后，刷新本页生效。';
+      note.appendChild(noteText);
+    }
+    card.appendChild(note);
+    return card;
+  }
+
+  function buildUpdateError(doc, res) {
+    const box = doc.createElement('div');
+    box.style.cssText = 'margin:12px 0 2px;padding:10px 12px;border:1px solid #fecaca;background:#fff5f5;border-radius:10px;font-size:12px;color:#b91c1c;line-height:1.7;';
+    box.textContent = '检查失败：' + (res.error || '未知错误') + '。可能是网络 / 代理 / CDN 不可达，可稍后重试。';
+    return box;
+  }
+
+  function renderUpdateBox(box, win, doc) {
+    if (!box || !box.parentNode) return;
+    box.textContent = '';
+    const running = !!updateRun;
+    const res = effectiveUpdateResult();
+
+    const row = doc.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #f3f4f6;';
+
+    const left = doc.createElement('div');
+    const ver = doc.createElement('div');
+    ver.textContent = '当前版本 v' + LOCAL_VERSION;
+    ver.style.cssText = 'color:#374151;';
+    const sub = doc.createElement('div');
+    sub.textContent = updateStatusLine(res, running);
+    sub.style.cssText = 'font-size:12px;color:#9ca3af;margin-top:2px;';
+    left.appendChild(ver); left.appendChild(sub);
+
+    const btn = doc.createElement('button');
+    btn.type = 'button';
+    btn.textContent = running ? '检查中…' : '检查更新';
+    btn.style.cssText = 'flex:none;padding:6px 14px;border:1px solid #409eff;background:#fff;color:#409eff;border-radius:8px;font-size:13px;cursor:pointer;'
+      + (running ? 'opacity:.55;cursor:default;' : '');
+    if (running) {
+      btn.disabled = true;
+    } else {
+      btn.addEventListener('click', () => {
+        checkForUpdate({ manual: true }).catch(() => {});
+        renderUpdateBox(box, win, doc);   // 立刻切到「检查中…」
+      });
+    }
+    row.appendChild(left); row.appendChild(btn);
+    box.appendChild(row);
+
+    if (res && res.hasUpdate) box.appendChild(buildUpdateCard(win, doc, res));
+    else if (res && res.error) box.appendChild(buildUpdateError(doc, res));
+  }
+
+  function refreshUpdateUi() {
+    const ctx = updateBoxRef;
+    if (ctx && ctx.box && ctx.box.isConnected) renderUpdateBox(ctx.box, ctx.win, ctx.doc);
+    refreshGearBadge(ctx ? ctx.doc : document);
+  }
+
+  // 启动时自动查一次（每 24h 最多一次，只在顶层页面跑，避免每个 iframe 各查一遍）
+  function scheduleAutoUpdateCheck(win, doc) {
+    if (!S.enabled || !S['update.autoCheck']) return;
+    if (win.top !== win) return;
+    const last = Number(S['update.lastCheckAt'] || 0);
+    if (last && Date.now() - last < UPDATE_CHECK_INTERVAL) return;
+    win.setTimeout(() => {
+      checkForUpdate({ manual: false }).then((r) => {
+        if (r && r.hasUpdate) showUpdateToast(r.remote, win, doc);
+      }).catch(() => { /* 自动检查失败静默 */ });
+    }, 4000);
+  }
 
   /* =========================================================================
    * 11. 新增预留单：「添加行Beta」——用 /stock-availability/page 跨仓库加明细行
@@ -2861,6 +3360,7 @@
       childList: true,
       subtree: true,
     });
+    scheduleAutoUpdateCheck(win, doc);
   }
 
   start(window, document);
