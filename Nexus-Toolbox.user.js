@@ -2,7 +2,7 @@
 // @name         Nexus Toolbox(For EU)
 // @name:zh-CN   Nexus Toolbox(For EU)
 // @namespace    goodwe.nexus.toolbox
-// @version      1.0.7
+// @version      1.0.8
 // @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
 // @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
 // @author       Ryan
@@ -42,7 +42,7 @@
     'update.lastCheckAt': 0,       // 上次检查更新时间戳
     'update.latestVersion': '',    // 上次查到的远端版本（用来点 ⚙ 红点 / 跨页面提示）
     orgName: 'GoodWe Europe GmbH',
-    betaOrgCode: '',                // 添加行Beta 上次选的库存组织 code；空 = 按 orgName 动态解析（不写死 code）
+    betaOrgCode: '',                // 添加行Beta 上次选的库存组织 code；空 = 未选择（不按名称/旧 code 猜默认）
     availMin: '1',
     availMax: '999999',
     defaultMaterial: 'NBG8000-07-00P',
@@ -92,43 +92,20 @@
   const MAX_OFFER = '9999999';    // 可用量筛选上界（与抓包一致）
 
   /* ---- 库存组织（orgCode → 名称）：运行时动态获取 ----
-   * 「库存组织编码」下拉的选项来自系统字典 crm_sales_organization，组织会调整
-   *（例如欧盟组织从 010501 迁到 0128，旧 code 只剩带 * 的历史项），
-   * 因此不再把 code/名称固化在脚本里。每次打开相关弹窗时重新取：
-   *   1) 优先读页面自己的字典缓存 sessionStorage.dictCache（与页面同源、即时）；
-   *   2) 缓存缺失/过期时请求 /system/dict-data/simple-list 再过滤该字典；
-   *   3) 请求失败时退回上一次成功结果（含过期缓存），避免功能不可用。
+   * 「库存组织编码」下拉的选项来自系统字典 crm_sales_organization，组织会调整，
+   * 因此不把 code/名称固化在脚本里。每次用到时直接请求当前字典；取不到就报错，
+   * 不再回退旧缓存、旧 code 或全局默认组织。
+   * 订单相关操作（挪用公共库存）只认订单自身的 salesOrganization。
    */
   const ORG_DICT_TYPE = 'crm_sales_organization';
-  const ORG_CACHE_TTL = 60 * 1000;
-  let orgOptionsCache = null;     // 最近一次成功拿到的 [{code,name}]
-  let orgOptionsCacheAt = 0;
   let orgOptionsLoading = null;
-
-  const normalizeOrgName = (name) => String(name == null ? '' : name).replace(/^\*+/, '').trim();
 
   function toOrgOption(item) {
     if (!item || item.value == null || String(item.value) === '') return null;
     return { code: String(item.value), name: String(item.label == null ? '' : item.label) };
   }
 
-  function orgOptionsFromDictCache(allowExpired) {
-    try {
-      const raw = sessionStorage.getItem('dictCache');
-      if (!raw) return null;
-      const wrap = JSON.parse(raw);
-      if (!wrap || !wrap.v) return null;
-      if (!allowExpired && wrap.e && Date.now() > Number(wrap.e)) return null;
-      const dict = JSON.parse(wrap.v);
-      const list = (dict[ORG_DICT_TYPE] || []).map(toOrgOption).filter(Boolean);
-      return list.length ? list : null;
-    } catch (e) { return null; }
-  }
-
   async function fetchOrgOptions() {
-    const cached = orgOptionsFromDictCache(false);
-    if (cached) return cached;
-    if (orgOptionsCache && Date.now() - orgOptionsCacheAt < ORG_CACHE_TTL) return orgOptionsCache;
     if (orgOptionsLoading) return orgOptionsLoading;
     orgOptionsLoading = api('GET', API_BASE + '/system/dict-data/simple-list').then((j) => {
       const list = (j && j.data || [])
@@ -136,41 +113,14 @@
         .map(toOrgOption)
         .filter(Boolean);
       if (!list.length) throw new Error('库存组织字典（' + ORG_DICT_TYPE + '）为空');
-      orgOptionsCache = list;
-      orgOptionsCacheAt = Date.now();
       return list;
-    }).catch((err) => {
-      // 接口失败：退回上一次成功结果 / 过期字典缓存
-      if (orgOptionsCache && orgOptionsCache.length) return orgOptionsCache;
-      const stale = orgOptionsFromDictCache(true);
-      if (stale) { orgOptionsCache = stale; return stale; }
-      throw err;
     }).finally(() => { orgOptionsLoading = null; });
     return orgOptionsLoading;
   }
 
-  // 选默认组织：优先用记住的 code；code 失效时按 orgName 名称匹配（按字典顺序取第一个同名项，
-  // 字典里保留的历史 code 也照常可用，避免默认跳到一个还没有库存的新组织），都不匹配则取字典第一项。
-  // preferredCode 传 '' 表示忽略已记住的组织，只按 orgName 名称匹配（「挪用公共库存」用）。
-  function resolveDefaultOrg(options, preferredCode) {
-    const list = options || [];
-    if (!list.length) return null;
-    const wantedCode = String(preferredCode === undefined ? (S.betaOrgCode || '') : (preferredCode || ''));
-    if (wantedCode) {
-      const saved = list.find((o) => o.code === wantedCode);
-      if (saved) return saved;
-    }
-    const wantedName = normalizeOrgName(S.orgName);
-    if (wantedName) {
-      const byName = list.find((o) => normalizeOrgName(o.name) === wantedName);
-      if (byName) return byName;
-    }
-    return list[0];
-  }
-
   function orgNameOf(code, options) {
     const key = String(code == null ? '' : code);
-    const hit = (options || orgOptionsCache || []).find((o) => o.code === key);
+    const hit = (options || []).find((o) => o.code === key);
     return hit ? hit.name : '';
   }
 
@@ -512,6 +462,7 @@
   }
 
   async function selectOrganization(win, doc) {
+    if (!S.orgName) throw new Error('未配置库存组织，请先在 ⚙ 面板选择');
     const formItem = await waitFor(win, () => [...doc.querySelectorAll('.el-form-item')]
       .find((item) => item.textContent.includes('库存组织编码')));
     const select = formItem.querySelector('.el-select');
@@ -992,11 +943,15 @@
   // GET /admin-api/crm/order/get?id=<详情页 url 上的订单 id> → data.reservationType
   const RESERVATION_TYPE_OK = 1;     // 1=预留单（crm_reservation_type 字典）
 
-  async function getSrcReservationType() {
+  // ---------------- 源预留单 ----------------
+  // 一次取全量订单数据：预留类型校验、销售组织（salesOrganization）都以这份数据为准。
+  // 不再为了「类型」单独取一次、再在别处用默认组织去猜。
+  async function getSrcOrder() {
     const srcId = getSrcOrderId();
     if (!srcId) throw new Error('无法从地址栏解析源订单 id');
-    const order = (await api('GET', API_BASE + '/crm/order/get?id=' + encodeURIComponent(srcId))).data || {};
-    return order.reservationType;
+    const order = (await api('GET', API_BASE + '/crm/order/get?id=' + encodeURIComponent(srcId))).data;
+    if (!order) throw new Error('未获取到源预留单信息');
+    return order;
   }
 
   // 把类型编号翻成中文（crm_reservation_type 字典，如 1=预留单、2=工厂单），拿不到就退回编号
@@ -1266,11 +1221,12 @@
   }
 
   // ---------------- 库存可用量弹窗 ----------------
-  async function openStockModal(materialNo, productName, initialQty) {
-    // 每次打开都按当前字典解析默认库存组织（不再写死 010501）
+  // orgCode 必须由调用方传入当前订单的 salesOrganization；这里不再解析任何默认组织。
+  async function openStockModal(materialNo, productName, initialQty, orgCode) {
+    const orderOrgCode = String(orgCode == null ? '' : orgCode).trim();
+    if (!orderOrgCode) throw new Error('缺少当前订单的销售组织（salesOrganization），无法查询库存');
     const orgOptions = await fetchOrgOptions();
-    const defaultOrg = resolveDefaultOrg(orgOptions, '');
-    const orgCode = defaultOrg ? defaultOrg.code : '';
+    const orgLabel = orgNameOf(orderOrgCode, orgOptions);
     return new Promise(function (resolve) {
       const overlay = document.createElement('div');
       overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;';
@@ -1279,7 +1235,11 @@
       box.innerHTML =
         '<style>.gnx-stock-row:hover{background:#f5f7fa;}</style>' +
         '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #eee;">' +
-          '<strong>库存可用量</strong>' +
+          '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
+            '<strong>库存可用量</strong>' +
+            '<span style="font-size:12px;color:#909399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">销售组织：'
+              + escHtml(orgLabel || orderOrgCode) + '（' + escHtml(orderOrgCode) + '）</span>' +
+          '</div>' +
           '<button data-close style="border:none;background:none;font-size:22px;cursor:pointer;color:#666;">&times;</button>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:#fafafa;border-bottom:1px solid #eee;font-size:13px;">' +
@@ -1318,7 +1278,7 @@
       box.querySelector('[data-cancel]').addEventListener('click', function () { overlay.remove(); resolve({ canceled: true }); });
 
       function buildQuery() {
-        const parts = ['pageNo=1', 'pageSize=10', 'orgCode=' + encodeURIComponent(orgCode), 'materialNo=' + encodeURIComponent(materialNo)];
+        const parts = ['pageNo=1', 'pageSize=10', 'orgCode=' + encodeURIComponent(orderOrgCode), 'materialNo=' + encodeURIComponent(materialNo)];
         const type = box.querySelector('[data-type]').value;
         const batch = box.querySelector('[data-batch]').value.trim();
         parts.push('columnFilters%5B0%5D.column=availability&columnFilters%5B0%5D.values%5B0%5D=1&columnFilters%5B0%5D.values%5B1%5D=' + MAX_OFFER + '&columnFilters%5B0%5D.mode=BETWEEN');
@@ -1426,11 +1386,15 @@
   }
 
   // ---------------- 核心：创建并提交 ----------------
-  async function createAndSubmit(stock, row, product, applyQty, targetItemId) {
-    const srcId = getSrcOrderId();
-    if (!srcId) throw new Error('无法从地址栏解析源订单 id');
-    const src = (await api('GET', API_BASE + '/crm/order/get?id=' + srcId)).data || {};
-    product = product || await getProductInfo(stock.materialNo);
+  // src 必须由 moveStockMain 传入当前源预留单；销售组织只认 src.salesOrganization，不做任何默认回退。
+  async function createAndSubmit(stock, row, product, applyQty, targetItemId, src) {
+    if (!src) throw new Error('缺少源预留单信息，已停止建单');
+    const salesOrganization = String(src.salesOrganization == null ? '' : src.salesOrganization).trim();
+    if (!salesOrganization) throw new Error('源预留单缺少销售组织（salesOrganization），已停止建单');
+    if (String(stock.orgCode == null ? '' : stock.orgCode).trim() !== salesOrganization) {
+      throw new Error('选中库存行的组织（' + (stock.orgCode || '空') + '）与订单销售组织（' + salesOrganization + '）不一致，已停止操作');
+    }
+    if (!product) throw new Error('缺少产品信息，已停止建单');
 
     // ★ 申请数量校验：默认用选中行预留数量；若（手动改后的）申请数量 > 可用量 或 > 预留数量 则提交失败
     if (applyQty == null || isNaN(applyQty)) applyQty = row.reserveQty || 1;
@@ -1439,13 +1403,6 @@
     const reserve = (row.reserveQty != null) ? Number(row.reserveQty) : Number(applyQty);
     if (Number(applyQty) > reserve) throw new Error('申请数量不能超过预留数量(预留数量 ' + reserve + ')，提交失败');
     applyQty = Number(applyQty);
-
-    // 销售组织：优先沿用源预留单；源单没带时按当前字典解析默认组织（不再写死 010501）
-    let salesOrganization = src.salesOrganization;
-    if (!salesOrganization) {
-      const defaultOrg = resolveDefaultOrg(await fetchOrgOptions(), '');
-      salesOrganization = defaultOrg ? defaultOrg.code : '';
-    }
 
     const body = {
       reservationNo: newReservationNo(),              // ★ 预留单号=时间戳
@@ -1580,15 +1537,20 @@
     try {
       // ★ 前置校验：只有「预留单」(reservationType === 1) 才允许挪用公共库存。
       //   必须在弹窗/建单之前拦住——否则会白填一遍库存再在提交/挪单环节炸掉，甚至留下脏数据。
-      let resType = null;
+      //   同时取当前订单的 salesOrganization，后续库存查询与建单都只认它，绝不回退到全局默认组织。
+      let src = null;
       try {
-        resType = await getSrcReservationType();
+        src = await getSrcOrder();
       } catch (e) {
         await showAlert('操作失败：' + (e && e.message ? e.message : String(e)), 'error');
         return;
       }
-      if (String(resType) !== String(RESERVATION_TYPE_OK)) {
-        await showAlert('操作失败：不支持该类型的订单（预留类型：' + await reservationTypeText(resType) + '）', 'error');
+      if (String(src.reservationType) !== String(RESERVATION_TYPE_OK)) {
+        await showAlert('操作失败：不支持该类型的订单（预留类型：' + await reservationTypeText(src.reservationType) + '）', 'error');
+        return;
+      }
+      if (!src.salesOrganization) {
+        await showAlert('操作失败：当前订单缺少销售组织（salesOrganization），无法查询库存。', 'error');
         return;
       }
 
@@ -1603,12 +1565,10 @@
       if (!row.materialNo) { await showAlert('无法读取该行的物料编码。', 'warn'); return; }
       const targetItemId = getSelectedItemId(checked[0], body.table);   // ★ 选中行的“预留单明细号”，找不到会抛错
 
-      const product = await getProductInfo(row.materialNo).catch(function () {
-        return { productName: '', model: '', warranty: 10, standardWarranty: 10, spareWarranty: 0 };
-      });
-      const stock = await openStockModal(row.materialNo, product.productName, row.reserveQty);   // ★ 初始申请数量=该行预留数量
+      const product = await getProductInfo(row.materialNo);
+      const stock = await openStockModal(row.materialNo, product.productName, row.reserveQty, src.salesOrganization);   // ★ 初始申请数量=该行预留数量；组织=当前订单 salesOrganization
       if (!stock || stock.canceled) return;
-      const res = await createAndSubmit(stock.rec, row, product, stock.qty, targetItemId);   // ★ qty 为输入框(自动/手动)最终值
+      const res = await createAndSubmit(stock.rec, row, product, stock.qty, targetItemId, src);   // ★ qty 为输入框(自动/手动)最终值
       // ⚠ 必须 await：原来的 alert() 是阻塞的，靠它保证「用户确认后」才刷新表格。
       await showAlert('挪库成功', 'success');
       console.log('[Nexus 挪用公共库存] 完成', { row: row, stock: stock, result: res });
@@ -2246,27 +2206,36 @@
       label.style.cssText = 'color:#374151;';
       const sel = doc.createElement('select');
       sel.style.cssText = 'max-width:240px;padding:6px 8px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;';
-      const names = [];
-      const addOption = (name) => {
-        const text = String(name == null ? '' : name);
-        if (!text || names.includes(text)) return;
-        names.push(text);
-        const op = doc.createElement('option'); op.value = text; op.textContent = text;
-        sel.appendChild(op);
-      };
-      // 先放当前配置值，避免异步取字典期间下拉为空
-      addOption(S.orgName);
-      sel.value = S.orgName;
+      sel.disabled = true;
+      sel.innerHTML = '<option value="">加载中…</option>';
       sel.addEventListener('change', () => { S.orgName = sel.value; saveSettings(); });
-      // 组织列表来自系统字典（动态；失败时保留当前值）
+      // 组织列表只来自当前字典；不保留字典里已不存在的旧名称
       fetchOrgOptions().then((orgs) => {
-        const current = S.orgName;
         sel.innerHTML = '';
-        names.length = 0;
-        orgs.forEach((o) => addOption(o.name));
-        addOption(current);
-        sel.value = current;
-      }).catch(() => {});
+        orgs.forEach((o) => {
+          const op = doc.createElement('option');
+          op.value = o.name;
+          op.textContent = o.name;
+          sel.appendChild(op);
+        });
+        const names = orgs.map((o) => o.name);
+        if (!names.includes(S.orgName)) {
+          const ph = doc.createElement('option');
+          ph.value = '';
+          ph.textContent = '请重新选择库存组织';
+          ph.disabled = true;
+          ph.selected = true;
+          sel.insertBefore(ph, sel.firstChild);
+          sel.value = '';
+        } else {
+          sel.value = S.orgName;
+        }
+        sel.disabled = false;
+      }).catch((err) => {
+        sel.innerHTML = '<option value="">组织字典加载失败</option>';
+        sel.disabled = true;
+        console.warn('[Nexus 设置] 库存组织字典加载失败', err);
+      });
       row.appendChild(label); row.appendChild(sel);
       return row;
     };
@@ -2445,7 +2414,7 @@
     try { return (typeof GM_info !== 'undefined') ? GM_info : null; } catch (e) { return null; }
   })();
   // ⚠ 兜底值：拿不到 GM_info（例如手动注入调试）时用，改版本号时与头部 @version 一起改
-  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.0.7';
+  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.0.8';
 
   let updateRun = null;       // 进行中的检查（Promise），防重复点击
   let updateResult = null;    // 本 frame 最近一次检查结果
@@ -3028,8 +2997,9 @@
   async function openAddRowBetaDialog(win) {
     // 每次打开弹窗都重新取库存组织字典（组织会调整，不能沿用写死的 code/名称）
     const orgOptions = await fetchOrgOptions();
-    const defaultOrg = resolveDefaultOrg(orgOptions);
-    const defaultOrgCode = defaultOrg ? defaultOrg.code : '';
+    // 只沿用上次明确选过的 code；失效就要求重新选，不按名称/旧 code 猜默认组织
+    const savedBetaOrgCode = String(S.betaOrgCode || '');
+    const defaultOrgCode = orgOptions.some((o) => o.code === savedBetaOrgCode) ? savedBetaOrgCode : '';
     return new Promise(function (resolve) {
       const doc = win.document;
       const overlay = doc.createElement('div');
@@ -3049,6 +3019,7 @@
         + '</div>'
         + '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#fafafa;border-bottom:1px solid #ebeef5;font-size:13px;">'
         + '<label>库存组织&nbsp;<select data-org style="height:30px;max-width:260px;padding:0 6px;border:1px solid #dcdfe6;border-radius:4px;">'
+        + '<option value="" disabled' + (defaultOrgCode ? '' : ' selected') + '>请选择库存组织</option>'
         + orgOptions.map((o) => '<option value="' + escHtml(o.code) + '">' + escHtml(o.name) + '</option>').join('')
         + '</select></label>'
         + '<label>物料编码&nbsp;<input data-material placeholder="请输入物料编码" style="width:170px;height:30px;padding:0 8px;border:1px solid #dcdfe6;border-radius:4px;"></label>'
@@ -3105,10 +3076,10 @@
       let betaTotal = 0;
       function close() { overlay.remove(); }
 
-      // 库存组织：默认 = 记住的 code（失效/已废弃时按名称迁移到新 code）
+      // 库存组织：只认上次明确选过的 code；没有就不选，等用户自己选
       const orgSel = box.querySelector('[data-org]');
       orgSel.value = defaultOrgCode;
-      const currentOrgCode = () => orgSel.value || defaultOrgCode;
+      const currentOrgCode = () => orgSel.value || '';
 
       function renderRows(list) {
         betaLastList = list || [];
@@ -3166,9 +3137,16 @@
 
       function load(keepSelection) {
         const tb = box.querySelector('tbody');
+        const orgCode = currentOrgCode();
+        if (!orgCode) {
+          tb.innerHTML = '<tr><td colspan="15" style="padding:24px;text-align:center;color:#e6a23c;">请先选择库存组织</td></tr>';
+          betaTotal = 0;
+          renderPager();
+          return;
+        }
         tb.innerHTML = '<tr><td colspan="15" style="padding:24px;text-align:center;color:#909399;">查询中…</td></tr>';
         const url = buildAddRowBetaUrl({
-          orgCode: currentOrgCode(),
+          orgCode,
           materialNo: box.querySelector('[data-material]').value.trim(),
           warehouseName: box.querySelector('[data-warehouse]').value.trim(),
           batchNo: box.querySelector('[data-batch]').value.trim(),
