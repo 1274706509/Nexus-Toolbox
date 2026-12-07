@@ -2,7 +2,7 @@
 // @name         Nexus Toolbox(For EU)
 // @name:zh-CN   Nexus Toolbox(For EU)
 // @namespace    goodwe.nexus.toolbox
-// @version      1.0.8
+// @version      1.0.9
 // @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
 // @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
 // @author       Ryan
@@ -2405,7 +2405,6 @@
   const UPDATE_SCRIPT_URL = UPDATE_CDN + 'Nexus-Toolbox.user.js';
   const UPDATE_RAW_URL = 'https://raw.githubusercontent.com/' + UPDATE_REPO + '/' + UPDATE_BRANCH + '/Nexus-Toolbox.user.js';
   const UPDATE_PURGE_URL = 'https://purge.jsdelivr.net/gh/' + UPDATE_REPO + '@' + UPDATE_BRANCH + '/Nexus-Toolbox.user.js';
-  const UPDATE_CHANGELOG_URL = 'https://github.com/' + UPDATE_REPO + '/blob/' + UPDATE_BRANCH + '/CHANGELOG.md';
   const UPDATE_CHECK_INTERVAL = 24 * 60 * 60 * 1000;   // 自动检查最小间隔
   const UPDATE_TOAST_KEY = 'gnx_update_toast_version';  // 同一版本每次会话只提示一次
 
@@ -2414,7 +2413,7 @@
     try { return (typeof GM_info !== 'undefined') ? GM_info : null; } catch (e) { return null; }
   })();
   // ⚠ 兜底值：拿不到 GM_info（例如手动注入调试）时用，改版本号时与头部 @version 一起改
-  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.0.8';
+  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.0.9';
 
   let updateRun = null;       // 进行中的检查（Promise），防重复点击
   let updateResult = null;    // 本 frame 最近一次检查结果
@@ -2682,31 +2681,6 @@
     return '已是最新版本 · ' + fmtCheckTime(res.at);
   }
 
-  function copyText(text, btn) {
-    const done = (ok) => {
-      if (!btn) return;
-      const old = btn.textContent;
-      btn.textContent = ok ? '已复制' : '复制失败';
-      setTimeout(() => { btn.textContent = old; }, 1500);
-    };
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
-        return;
-      }
-    } catch (e) { /* 走下面的兜底 */ }
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand('copy');
-      ta.remove();
-      done(!!ok);
-    } catch (e2) { done(false); }
-  }
-
   function reloadPage(win) {
     showDialog({
       type: 'warn',
@@ -2747,8 +2721,7 @@
     card.appendChild(title);
 
     const meta = doc.createElement('div');
-    meta.textContent = (res.source ? '来源：' + res.source + ' · ' : '') + '检查于 ' + fmtCheckTime(res.at)
-      + (res.stored ? '（本次会话尚未重新检查）' : '');
+    meta.textContent = '检查于 ' + fmtCheckTime(res.at) + (res.stored ? '（本次会话尚未重新检查）' : '');
     meta.style.cssText = 'font-size:12px;color:#6b7280;margin-top:2px;';
     card.appendChild(meta);
 
@@ -2761,21 +2734,6 @@
     go.style.cssText = 'padding:7px 14px;border:none;background:#409eff;color:#fff;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;';
     go.addEventListener('click', () => openInstaller(win, doc, res));
     actions.appendChild(go);
-
-    const log = doc.createElement('a');
-    log.href = UPDATE_CHANGELOG_URL;
-    log.target = '_blank';
-    log.rel = 'noreferrer noopener';
-    log.textContent = '更新说明';
-    log.style.cssText = 'display:inline-flex;align-items:center;padding:7px 12px;border:1px solid #d1d5db;border-radius:8px;color:#374151;text-decoration:none;font-size:13px;background:#fff;';
-    actions.appendChild(log);
-
-    const copy = doc.createElement('button');
-    copy.type = 'button';
-    copy.textContent = '复制下载链接';
-    copy.style.cssText = 'padding:7px 12px;border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:8px;font-size:13px;cursor:pointer;';
-    copy.addEventListener('click', () => copyText(installUrlOf(res), copy));
-    actions.appendChild(copy);
     card.appendChild(actions);
 
     const note = doc.createElement('div');
