@@ -2,9 +2,9 @@
 // @name         Nexus Toolbox(For EU)
 // @name:zh-CN   Nexus Toolbox(For EU)
 // @namespace    goodwe.nexus.toolbox
-// @version      1.1.0
-// @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
-// @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
+// @version      1.1.1
+// @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在制·在途总可用量，可只统计GE仓库）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
+// @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在制·在途总可用量，可只统计GE仓库）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
 // @author       Ryan
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzQwOWVmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsOCkgc2NhbGUoMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz48cGF0aCBkPSJNMTkuNCAxNWExLjY1IDEuNjUgMCAwIDAgLjMzIDEuODJsLjA2LjA2YTIgMiAwIDAgMSAwIDIuODMgMiAyIDAgMCAxLTIuODMgMGwtLjA2LS4wNmExLjY1IDEuNjUgMCAwIDAtMS44Mi0uMzMgMS42NSAxLjY1IDAgMCAwLTEgMS41MVYyMWEyIDIgMCAwIDEtMiAyIDIgMiAwIDAgMS0yLTJ2LS4wOUExLjY1IDEuNjUgMCAwIDAgOSAxOS40YTEuNjUgMS42NSAwIDAgMC0xLjgyLjMzbC0uMDYuMDZhMiAyIDAgMCAxLTIuODMgMCAyIDIgMCAwIDEgMC0yLjgzbC4wNi0uMDZhMS42NSAxLjY1IDAgMCAwIC4zMy0xLjgyIDEuNjUgMS42NSAwIDAgMC0xLjUxLTFIM2EyIDIgMCAwIDEtMi0yIDIgMiAwIDAgMSAyLTJoLjA5QTEuNjUgMS42NSAwIDAgMCA0LjYgOWExLjY1IDEuNjUgMCAwIDAtLjMzLTEuODJsLS4wNi0uMDZhMiAyIDAgMCAxIDAtMi44MyAyIDIgMCAwIDEgMi44MyAwbC4wNi4wNmExLjY1IDEuNjUgMCAwIDAgMS44Mi4zM0g5YTEuNjUgMS42NSAwIDAgMCAxLTEuNTFWM2EyIDIgMCAwIDEgMi0yIDIgMiAwIDAgMSAyIDJ2LjA5YTEuNjUgMS42NSAwIDAgMCAxIDEuNTEgMS42NSAxLjY1IDAgMCAwIDEuODItLjMzbC4wNi0uMDZhMiAyIDAgMCAxIDIuODMgMCAyIDIgMCAwIDEgMCAyLjgzbC0uMDYuMDZhMS42NSAxLjY1IDAgMCAwLS4zMyAxLjgyVjlhMS42NSAxLjY1IDAgMCAwIDEuNTEgMUgyMWEyIDIgMCAwIDEgMiAyIDIgMiAwIDAgMS0yIDJoLS4wOWExLjY1IDEuNjUgMCAwIDAtMS41MSAxeiIvPjwvZz48L3N2Zz4=
 // @match        https://crm.goodwe.com:2001/*
@@ -30,6 +30,8 @@
     'stock.autoOrg': true,         // 库存可用量：自动选择库存组织
     'stock.autoFilter': true,      // 库存可用量：自动筛选可用量
     'stock.sortOptimize': true,    // 库存可用量：排序优化（按预计入库时间整体排序）
+    'stock.summary': true,         // 库存可用量：物料库存汇总（在库/在制/在途）
+    'stock.geOnly': true,          // 库存可用量汇总：只统计仓库名称含 GE 的仓库
     'res.hideZeroQty': true,       // 预留明细：隐藏预留数量为0的行
     'res.weekTooltip': true,       // 预留单详情：预计入库时间悬停显示 ISO 周数
     'res.statusFilter': true,      // 预留明细：库存状态客户端筛选
@@ -175,7 +177,11 @@
   function decodeStored(key) {
     try {
       const value = JSON.parse(localStorage.getItem(key));
-      return JSON.parse(value.v);
+      if (!value) return '';
+      const raw = value.v;
+      if (typeof raw !== 'string') return raw == null ? '' : String(raw);
+      // 正常是 JSON 字符串（带引号）；页面刷新 token 的瞬间也可能直接存明文
+      try { return JSON.parse(raw); } catch (e) { return raw; }
     } catch (e) { return ''; }
   }
 
@@ -191,7 +197,9 @@
   }
 
   // 统一请求：走页面原生 fetch（同源，自动带 Cookie / Origin / Referer）
-  async function api(method, path, body) {
+  // 页面会在后台刷新 token；刷新瞬间脚本可能拿到旧 token 而收到 401。
+  // GET 请求遇到 401 时等 500ms 重新取一次 token 再试，避免汇总偶发不出来。
+  async function api(method, path, body, retried) {
     const headers = {
       Authorization: 'Bearer ' + getAccessToken(),
       'tenant-id': TENANT_ID,
@@ -203,7 +211,13 @@
     let j; const text = await res.text();
     try { j = JSON.parse(text); } catch (e) { j = { raw: text, code: -1 }; }
     if (res.status >= 400) throw new Error('HTTP ' + res.status + ': ' + text.slice(0, 300));
-    if (j && j.code !== 0) throw new Error('接口返回code=' + j.code + ' msg=' + (j.msg || '') + ' ' + JSON.stringify(j).slice(0, 200));
+    if (j && j.code !== 0) {
+      if (j.code === 401 && !retried && method === 'GET') {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        return api(method, path, body, true);
+      }
+      throw new Error('接口返回code=' + j.code + ' msg=' + (j.msg || '') + ' ' + JSON.stringify(j).slice(0, 200));
+    }
     return j;
   }
 
@@ -532,6 +546,313 @@
       restorePopups(doc);
       console.warn('[Nexus 自动筛选]', error);
     }
+  }
+
+  /* =========================================================================
+   * 4.5 库存可用量：物料库存汇总（在库 / 在制 / 在途）
+   *
+   * 需求：用户主动点击「搜索」后，在界面上汇总该物料在当前「库存组织编码」
+   * 下的三个总可用量：在库、在制、在途。只保留三个数字，其余信息不展示。
+   *
+   * 实现要点：
+   *   1) 数据源：/crm/stock-availability/page（type IN 在库/在制/在途），
+   *      每页 200 条逐页拉全，不依赖当前表格的类型/可用量筛选与分页；
+   *   2) 库存组织：跟随页面上「库存组织编码」的当前选择 —— 名称经
+   *      crm_sales_organization 字典换成 code；页面自身搜索请求里的
+   *      orgCode 作为兜底（字典名称重复时优先用页面实际请求的组织）；
+   *   3) 口径：只统计 availability > 0 的行（与「自动筛选可用量」1~999999
+   *      的可见口径一致，负可用量不计入）；
+   *   4) 「只展示GE仓库库存」（默认开）：剔除仓库名称不含「GE」的仓库；
+   *   5) 展示：搜索表单「导出」按钮右侧的一行「汇总 在库/在制/在途」，字号与页面一致。
+   * =======================================================================*/
+
+  const SUMMARY_ID = 'gnx-stock-summary';
+  const SUMMARY_TYPES = ['在库', '在制', '在途'];
+
+  function summaryState(win) {
+    if (!win.__gnxStockSummary) {
+      win.__gnxStockSummary = {
+        installed: false,
+        seq: 0,
+        data: null,        // 最近一次「搜索」的结果：{ materialNo, orgName, orgCode, ge, all }
+        lastReq: null,     // 页面自身搜索请求里的 { materialNo, orgCode }（组织字典取不到时兜底）
+        orgOptions: null,  // 组织字典缓存（name → code）
+      };
+    }
+    return win.__gnxStockSummary;
+  }
+
+  function fmtQty(n) {
+    const v = Number(n || 0);
+    return new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 }).format(v);
+  }
+
+  // 读取页面上的「物料编码 / 库存组织编码」当前值（每轮重读，兼容 Vue 重渲染）
+  function readStockForm(doc) {
+    const input = [...doc.querySelectorAll('input')]
+      .find((item) => item.placeholder === '请输入物料编码');
+    const materialNo = input ? String(input.value || '').trim() : '';
+    const formItem = [...doc.querySelectorAll('.el-form-item')]
+      .find((item) => item.textContent.includes('库存组织编码'));
+    const select = formItem ? formItem.querySelector('.el-select') : null;
+    let orgName = '';
+    if (select) {
+      // 已选项：Element Plus 各版本可能放在 .el-select__placeholder（无 is-transparent）
+      // 或其它 .el-select__selected-item 里；输入框壳/占位文案都排除掉。
+      const texts = [...select.querySelectorAll('.el-select__selected-item')]
+        .filter((item) => !item.classList.contains('is-transparent'))
+        .map((item) => item.textContent.trim())
+        .filter((text) => text && !/^请选择/.test(text));
+      orgName = texts.length ? texts[texts.length - 1] : '';
+    }
+    return { input: input, materialNo: materialNo, orgName: orgName };
+  }
+
+  // 组织名称 → orgCode：字典精确匹配；名称重复 / 字典取不到时用页面请求兜底
+  async function resolveSummaryOrg(state, orgName, materialNo) {
+    if (!state.orgOptions) {
+      try { state.orgOptions = await fetchOrgOptions(); } catch (e) { state.orgOptions = null; }
+    }
+    const options = state.orgOptions || [];
+    // 兜底只认「同一个物料」的页面请求，避免物料换了还沿用上一次搜索的组织
+    const last = state.lastReq && state.lastReq.materialNo === materialNo ? state.lastReq : null;
+    if (!orgName) return last ? last.orgCode : '';
+    const hits = options.filter((o) => o.name === orgName);
+    if (hits.length === 1) return hits[0].code;
+    if (hits.length > 1) {
+      if (last && hits.some((o) => o.code === last.orgCode)) return last.orgCode;
+      return hits[0].code;
+    }
+    // 字典里没有同名项：只有页面请求确实用的这个组织名称时才沿用它的 code
+    if (last && orgNameOf(last.orgCode, options) === orgName) return last.orgCode;
+    return '';
+  }
+
+  function buildSummaryUrl(orgCode, materialNo, pageNo) {
+    const parts = [
+      'pageNo=' + pageNo,
+      'pageSize=200',
+      'orgCode=' + encodeURIComponent(orgCode),
+      'materialNo=' + encodeURIComponent(materialNo),
+      'columnFilters%5B0%5D.column=type',
+    ];
+    SUMMARY_TYPES.forEach((type, index) => {
+      parts.push('columnFilters%5B0%5D.values%5B' + index + '%5D=' + encodeURIComponent(type));
+    });
+    parts.push('columnFilters%5B0%5D.mode=IN');
+    return API_BASE + '/crm/stock-availability/page?' + parts.join('&');
+  }
+
+  // 拉全该物料在指定组织下的 在库/在制/在途 行
+  async function fetchSummaryRows(orgCode, materialNo, seq, state) {
+    const rows = [];
+    let total = Infinity;
+    for (let pageNo = 1; pageNo <= 50; pageNo++) {
+      const res = await api('GET', buildSummaryUrl(orgCode, materialNo, pageNo));
+      if (seq !== state.seq) return null;   // 已被更新的一次统计取代
+      const data = (res && res.data) || {};
+      const list = data.list || data.records || [];
+      rows.push(...list);
+      total = Number(data.total == null ? rows.length : data.total);
+      if (!list.length || rows.length >= total) break;
+    }
+    return rows;
+  }
+
+  // 一次遍历同时算出「仅GE仓库」和「全部仓库」两套汇总：
+  // 用户切换「只展示GE仓库库存」时直接换显示，不再重新请求/计算
+  function summarizeStockRows(rows) {
+    const ge = { '在库': 0, '在制': 0, '在途': 0 };
+    const all = { '在库': 0, '在制': 0, '在途': 0 };
+    (rows || []).forEach((row) => {
+      const type = String((row && row.type) || '').trim();
+      if (!Object.prototype.hasOwnProperty.call(all, type)) return;
+      const value = Number(row && row.availability);
+      if (!isFinite(value) || value <= 0) return;   // 只统计可用量>0（与自动筛选口径一致）
+      all[type] += value;
+      if (String((row && row.warehouseName) || '').toUpperCase().includes('GE')) ge[type] += value;
+    });
+    return { ge: ge, all: all };
+  }
+
+  function findStockTable(doc) {
+    return [...doc.querySelectorAll('.el-table')].find((table) => {
+      const heads = [...table.querySelectorAll('thead th')]
+        .map((th) => th.textContent.replace(/\s+/g, ' ').trim());
+      return heads.includes('可用量') && heads.includes('物料编码');
+    }) || null;
+  }
+
+  // 汇总栏：放在搜索表单「导出」按钮右侧，与按钮同一行并垂直居中
+  function ensureSummaryBar(win, doc) {
+    const existing = doc.getElementById(SUMMARY_ID);
+    if (existing && existing.isConnected) return existing;
+
+    const bar = doc.createElement('div');
+    bar.id = SUMMARY_ID;
+    bar.style.cssText = 'display:flex;align-items:baseline;flex:none;gap:16px;margin-left:18px;'
+      + 'font-size:14px;font-family:inherit;line-height:1.5;color:#606266;white-space:nowrap;';
+    bar.innerHTML = '<span style="color:#389e0d;font-weight:700;">汇总</span>'
+      + SUMMARY_TYPES.map((type) => '<span style="display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;">'
+        + type + ' <b data-val="' + type + '" style="color:#389e0d;font-size:14px;font-weight:600;'
+        + 'font-variant-numeric:tabular-nums;">—</b></span>').join('');
+
+    const form = doc.querySelector('form.stock-availability-search');
+    if (form) {
+      const exportBtn = [...form.querySelectorAll('button')]
+        .find((btn) => (btn.innerText || '').trim() === '导出');
+      const content = exportBtn && exportBtn.closest('.el-form-item__content');
+      if (content) {
+        content.appendChild(bar);
+        return bar;
+      }
+      if (form.parentElement) {
+        form.parentElement.appendChild(bar);
+        return bar;
+      }
+    }
+    // 兜底：搜索表单结构变化时，仍放在明细表上方
+    const table = findStockTable(doc);
+    if (!table || !table.parentNode) return null;
+    table.parentNode.insertBefore(bar, table);
+    return bar;
+  }
+
+  function removeSummaryBar(doc) {
+    const bar = doc.getElementById(SUMMARY_ID);
+    if (bar) bar.remove();
+  }
+
+  // 只改三个数字；值相同时不写 DOM，避免 MutationObserver 自己触发重绘
+  function renderSummaryValues(win, doc, state) {
+    if (!state.data) return;
+    const bar = ensureSummaryBar(win, doc);
+    if (!bar) return;
+    const sums = S['stock.geOnly'] ? state.data.ge : state.data.all;
+    SUMMARY_TYPES.forEach((type) => {
+      const el = bar.querySelector('[data-val="' + type + '"]');
+      const text = fmtQty(sums[type]);
+      if (el && el.textContent !== text) el.textContent = text;
+    });
+  }
+
+  // 表单被用户改动 / 开始新一轮搜索：作废旧结果并收起汇总栏
+  function invalidateSummary(win, doc) {
+    const state = summaryState(win);
+    state.seq++;
+    state.data = null;
+    removeSummaryBar(doc);
+  }
+
+  // 用户点「搜索」后执行一次：拉全数据，同时算好 GE / 全部两套汇总并缓存
+  async function runSummarySearch(win, doc) {
+    if (!TARGET_RE.test(win.location.href) || !featureOn('stock.summary')) return;
+    const state = summaryState(win);
+    const form = readStockForm(doc);
+    const materialNo = form.materialNo;
+    if (!materialNo) return;
+
+    const seq = ++state.seq;
+    const orgCode = await resolveSummaryOrg(state, form.orgName, materialNo);
+    if (seq !== state.seq || !orgCode) return;
+    try {
+      const rows = await fetchSummaryRows(orgCode, materialNo, seq, state);
+      if (seq !== state.seq || !rows) return;
+      // 请求期间用户又改了表单：丢弃本次结果
+      const nowForm = readStockForm(doc);
+      if (nowForm.materialNo !== materialNo || nowForm.orgName !== form.orgName) return;
+      const totals = summarizeStockRows(rows);
+      state.data = {
+        materialNo: materialNo,
+        orgName: form.orgName,
+        orgCode: orgCode,
+        ge: totals.ge,
+        all: totals.all,
+      };
+      renderSummaryValues(win, doc, state);
+    } catch (error) {
+      console.warn('[Nexus 库存汇总]', error);
+    }
+  }
+
+  // 只认用户对原生「搜索」按钮的真实点击（isTrusted）：
+  // 脚本自动填值、自动搜索、以及输入框实时输入都不会触发计算。
+  function installSummaryTrigger(win, doc, state) {
+    if (state.installed) return;
+    state.installed = true;
+
+    // 记录页面自身搜索请求里的 orgCode/materialNo，组织字典取不到时兜底
+    const originalOpen = win.XMLHttpRequest.prototype.open;
+    win.XMLHttpRequest.prototype.open = function (...args) {
+      try {
+        const url = String(args[1] || '');
+        if (url.includes('/admin-api/crm/stock-availability/page')) {
+          const parsed = new URL(url, win.location.origin);
+          const materialNo = parsed.searchParams.get('materialNo') || '';
+          if (materialNo) {
+            state.lastReq = {
+              materialNo: materialNo,
+              orgCode: parsed.searchParams.get('orgCode') || '',
+            };
+          }
+        }
+      } catch (e) { /* 忽略非法 URL */ }
+      return originalOpen.apply(this, args);
+    };
+
+    const isSearchButton = (el) => {
+      const btn = el && el.closest ? el.closest('button') : null;
+      if (!btn || (btn.innerText || '').trim() !== '搜索' || !visible(btn)) return false;
+      const form = btn.closest('form');
+      return !!form && !!form.querySelector('input[placeholder="请输入物料编码"]');
+    };
+
+    doc.addEventListener('click', (event) => {
+      if (!event.isTrusted) return;
+      if (isSearchButton(event.target)) {
+        invalidateSummary(win, doc);
+        // 等页面先处理完本次点击，再读表单里的最终值
+        win.setTimeout(() => { runSummarySearch(win, doc).catch(() => {}); }, 0);
+        return;
+      }
+      // 点汇总栏本身（看数字）不能把汇总弄没
+      if (event.target && event.target.closest && event.target.closest('#' + SUMMARY_ID)) return;
+      // 只认「重置」；导出等按钮不改变查询条件，不应收起汇总
+      const btn = event.target && event.target.closest ? event.target.closest('button') : null;
+      if (btn && (btn.innerText || '').trim() === '重置') invalidateSummary(win, doc);
+    }, true);
+
+    // 物料编码变化（含清除按钮）：立即收起旧结果
+    doc.addEventListener('input', (event) => {
+      const target = event.target;
+      if (target && target.matches && target.matches('input[placeholder="请输入物料编码"]')) {
+        invalidateSummary(win, doc);
+      }
+    }, true);
+
+    // 库存组织变化：收起旧结果
+    doc.addEventListener('change', (event) => {
+      const target = event.target;
+      const item = target && target.closest ? target.closest('.el-form-item') : null;
+      if (item && (item.innerText || '').includes('库存组织编码')) invalidateSummary(win, doc);
+    }, true);
+  }
+
+  // 对外入口：安装一次性的搜索触发器；已有结果且表单没变时只刷新显示
+  function applyStockSummary(win, doc) {
+    if (!TARGET_RE.test(win.location.href) || !featureOn('stock.summary')) {
+      removeSummaryBar(doc);
+      return;
+    }
+    const state = summaryState(win);
+    installSummaryTrigger(win, doc, state);
+    if (!state.data) { removeSummaryBar(doc); return; }
+    const form = readStockForm(doc);
+    if (form.materialNo !== state.data.materialNo || form.orgName !== state.data.orgName) {
+      invalidateSummary(win, doc);
+      return;
+    }
+    renderSummaryValues(win, doc, state);
   }
 
   /* =========================================================================
@@ -2125,6 +2446,7 @@
         restorePopups(document);
       } catch (e) { /* 忽略 */ }
       try { teardownCopyUpgrade(document); } catch (e) { /* 忽略 */ }
+      try { removeSummaryBar(doc); } catch (e) { /* 忽略 */ }
       ensureGearButton(win, doc);
       return;
     }
@@ -2133,6 +2455,7 @@
     try { resyncReservation(); } catch (e) { /* 忽略 */ }
     try { applyMoveButtonPlacement(); } catch (e) { /* 忽略 */ }
     try { applyCopyUpgrade(win, doc); } catch (e) { /* 忽略 */ }
+    try { applyStockSummary(win, doc); } catch (e) { /* 忽略 */ }
     ensureGearButton(win, doc);
   }
 
@@ -2202,6 +2525,33 @@
         left.appendChild(h);
       }
       row.appendChild(left); row.appendChild(makeSwitch(path));
+      return row;
+    };
+
+    // 复选框行（用于「只展示GE仓库库存」这类默认勾选的选择框）
+    const showCheckbox = (labelText, path, hint) => {
+      const row = doc.createElement('label');
+      row.style.cssText = 'display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #f3f4f6;cursor:pointer;';
+      const cb = doc.createElement('input');
+      cb.type = 'checkbox'; cb.checked = !!S[path];
+      cb.style.cssText = 'flex:none;width:16px;height:16px;margin:2px 0 0;accent-color:#409eff;cursor:pointer;';
+      const left = doc.createElement('div');
+      const label = doc.createElement('div');
+      label.textContent = labelText;
+      label.style.cssText = 'color:#374151;';
+      left.appendChild(label);
+      if (hint) {
+        const h = doc.createElement('div');
+        h.textContent = hint;
+        h.style.cssText = 'font-size:12px;color:#9ca3af;margin-top:2px;';
+        left.appendChild(h);
+      }
+      row.appendChild(cb); row.appendChild(left);
+      cb.addEventListener('change', () => {
+        S[path] = cb.checked;
+        saveSettings();
+        applyEverything(win, doc);
+      });
       return row;
     };
 
@@ -2298,6 +2648,8 @@
     body.appendChild(autoRow);
 
     body.appendChild(showToggle('排序优化', 'stock.sortOptimize', '按预计入库时间对全部数据整体排序（点该列表头可切换升降序）'));
+    body.appendChild(showToggle('物料库存汇总', 'stock.summary', '点「搜索」后在「导出」按钮旁汇总该物料在库/在制/在途的总可用量'));
+    body.appendChild(showCheckbox('只展示GE仓库库存', 'stock.geOnly', '汇总时剔除仓库名称不含「GE」的仓库；取消勾选则统计全部仓库'));
 
     // —— 预留单 ——
     body.appendChild(moduleHeader('预留单', false));
@@ -2435,7 +2787,7 @@
     try { return (typeof GM_info !== 'undefined') ? GM_info : null; } catch (e) { return null; }
   })();
   // ⚠ 兜底值：拿不到 GM_info（例如手动注入调试）时用，改版本号时与头部 @version 一起改
-  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.1.0';
+  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.1.1';
 
   let updateRun = null;       // 进行中的检查（Promise），防重复点击
   let updateResult = null;    // 本 frame 最近一次检查结果
@@ -3279,9 +3631,18 @@
       if (featureOn('stock.sortOptimize') && win.__gwGlobalArrivalSort) {
         try { win.__gwGlobalArrivalSort.bind(); } catch (e) { /* 忽略 */ }
       }
+      // 物料库存汇总（在库/在制/在途）：物料编码有值时显示
+      applyStockSummary(win, doc);
     } else {
       // 离开目标路由时清除旧状态，确保复用同一个内嵌 window 再次进入时会重跑
       delete win.__gwFilterState;
+      // 同时作废汇总缓存：下次进页面必须重新点「搜索」才会再展示
+      const summary = win.__gnxStockSummary;
+      if (summary && (summary.data || doc.getElementById(SUMMARY_ID))) {
+        invalidateSummary(win, doc);
+      } else {
+        removeSummaryBar(doc);
+      }
     }
 
     if (RESERVATION_RE.test(win.location.href)) {
