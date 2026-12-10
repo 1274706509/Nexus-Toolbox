@@ -2,9 +2,9 @@
 // @name         Nexus Toolbox(For EU)
 // @name:zh-CN   Nexus Toolbox(For EU)
 // @namespace    goodwe.nexus.toolbox
-// @version      1.1.1
-// @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在制·在途总可用量，可只统计GE仓库）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
-// @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在制·在途总可用量，可只统计GE仓库）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
+// @version      1.1.2
+// @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在途·在制总可用量，可只统计GE仓库/仓库名称列加宽）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
+// @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在途·在制总可用量，可只统计GE仓库/仓库名称列加宽）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
 // @author       Ryan
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzQwOWVmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsOCkgc2NhbGUoMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz48cGF0aCBkPSJNMTkuNCAxNWExLjY1IDEuNjUgMCAwIDAgLjMzIDEuODJsLjA2LjA2YTIgMiAwIDAgMSAwIDIuODMgMiAyIDAgMCAxLTIuODMgMGwtLjA2LS4wNmExLjY1IDEuNjUgMCAwIDAtMS44Mi0uMzMgMS42NSAxLjY1IDAgMCAwLTEgMS41MVYyMWEyIDIgMCAwIDEtMiAyIDIgMiAwIDAgMS0yLTJ2LS4wOUExLjY1IDEuNjUgMCAwIDAgOSAxOS40YTEuNjUgMS42NSAwIDAgMC0xLjgyLjMzbC0uMDYuMDZhMiAyIDAgMCAxLTIuODMgMCAyIDIgMCAwIDEgMC0yLjgzbC4wNi0uMDZhMS42NSAxLjY1IDAgMCAwIC4zMy0xLjgyIDEuNjUgMS42NSAwIDAgMC0xLjUxLTFIM2EyIDIgMCAwIDEtMi0yIDIgMiAwIDAgMSAyLTJoLjA5QTEuNjUgMS42NSAwIDAgMCA0LjYgOWExLjY1IDEuNjUgMCAwIDAtLjMzLTEuODJsLS4wNi0uMDZhMiAyIDAgMCAxIDAtMi44MyAyIDIgMCAwIDEgMi44MyAwbC4wNi4wNmExLjY1IDEuNjUgMCAwIDAgMS44Mi4zM0g5YTEuNjUgMS42NSAwIDAgMCAxLTEuNTFWM2EyIDIgMCAwIDEgMi0yIDIgMiAwIDAgMSAyIDJ2LjA5YTEuNjUgMS42NSAwIDAgMCAxIDEuNTEgMS42NSAxLjY1IDAgMCAwIDEuODItLjMzbC4wNi0uMDZhMiAyIDAgMCAxIDIuODMgMCAyIDIgMCAwIDEgMCAyLjgzbC0uMDYuMDZhMS42NSAxLjY1IDAgMCAwLS4zMyAxLjgyVjlhMS42NSAxLjY1IDAgMCAwIDEuNTEgMUgyMWEyIDIgMCAwIDEgMiAyIDIgMiAwIDAgMS0yIDJoLS4wOWExLjY1IDEuNjUgMCAwIDAtMS41MSAxeiIvPjwvZz48L3N2Zz4=
 // @match        https://crm.goodwe.com:2001/*
@@ -30,8 +30,9 @@
     'stock.autoOrg': true,         // 库存可用量：自动选择库存组织
     'stock.autoFilter': true,      // 库存可用量：自动筛选可用量
     'stock.sortOptimize': true,    // 库存可用量：排序优化（按预计入库时间整体排序）
-    'stock.summary': true,         // 库存可用量：物料库存汇总（在库/在制/在途）
+    'stock.summary': true,         // 库存可用量：物料库存汇总（在库/在途/在制）
     'stock.geOnly': true,          // 库存可用量汇总：只统计仓库名称含 GE 的仓库
+    'stock.wideWarehouse': true,   // 库存可用量：放宽「仓库名称」列
     'res.hideZeroQty': true,       // 预留明细：隐藏预留数量为0的行
     'res.weekTooltip': true,       // 预留单详情：预计入库时间悬停显示 ISO 周数
     'res.statusFilter': true,      // 预留明细：库存状态客户端筛选
@@ -552,10 +553,10 @@
    * 4.5 库存可用量：物料库存汇总（在库 / 在制 / 在途）
    *
    * 需求：用户主动点击「搜索」后，在界面上汇总该物料在当前「库存组织编码」
-   * 下的三个总可用量：在库、在制、在途。只保留三个数字，其余信息不展示。
+   * 下的三个总可用量：在库、在途、在制。只保留三个数字，其余信息不展示。
    *
    * 实现要点：
-   *   1) 数据源：/crm/stock-availability/page（type IN 在库/在制/在途），
+   *   1) 数据源：/crm/stock-availability/page（type IN 在库/在途/在制），
    *      每页 200 条逐页拉全，不依赖当前表格的类型/可用量筛选与分页；
    *   2) 库存组织：跟随页面上「库存组织编码」的当前选择 —— 名称经
    *      crm_sales_organization 字典换成 code；页面自身搜索请求里的
@@ -563,11 +564,11 @@
    *   3) 口径：只统计 availability > 0 的行（与「自动筛选可用量」1~999999
    *      的可见口径一致，负可用量不计入）；
    *   4) 「只展示GE仓库库存」（默认开）：剔除仓库名称不含「GE」的仓库；
-   *   5) 展示：搜索表单「导出」按钮右侧的一行「汇总 在库/在制/在途」，字号与页面一致。
+   *   5) 展示：搜索表单「导出」按钮右侧的一行「汇总 在库/在途/在制」，字号与页面一致。
    * =======================================================================*/
 
   const SUMMARY_ID = 'gnx-stock-summary';
-  const SUMMARY_TYPES = ['在库', '在制', '在途'];
+  const SUMMARY_TYPES = ['在库', '在途', '在制'];
 
   function summaryState(win) {
     if (!win.__gnxStockSummary) {
@@ -643,7 +644,7 @@
     return API_BASE + '/crm/stock-availability/page?' + parts.join('&');
   }
 
-  // 拉全该物料在指定组织下的 在库/在制/在途 行
+  // 拉全该物料在指定组织下的 在库/在途/在制 行
   async function fetchSummaryRows(orgCode, materialNo, seq, state) {
     const rows = [];
     let total = Infinity;
@@ -853,6 +854,110 @@
       return;
     }
     renderSummaryValues(win, doc, state);
+  }
+
+  /* =========================================================================
+   * 4.6 库存可用量：放宽「仓库名称」列
+   *   直接改 Element Plus Table 组件里的列宽并 doLayout()，让组件自己重算
+   *   colgroup / 表格总宽 / 单元格宽度；DOM 上硬改会被下一次 layout 覆盖。
+   * =======================================================================*/
+
+  const WAREHOUSE_COL_WIDTH = 280;
+
+  function findStockTableComponent(win, doc) {
+    const cached = win.__gnxStockTableComp;
+    if (cached) {
+      const el = cached.vnode && cached.vnode.el;
+      if (el && el.isConnected && [...el.querySelectorAll('thead th')]
+        .some((th) => th.textContent.replace(/\s+/g, ' ').trim() === '仓库名称')) {
+        return cached;
+      }
+      win.__gnxStockTableComp = null;
+    }
+    // 找不到时限流，避免每个 DOM mutation 都深遍历一次
+    if (win.__gnxStockTableScanAt && Date.now() - win.__gnxStockTableScanAt < 1000) return null;
+    win.__gnxStockTableScanAt = Date.now();
+
+    const appEl = doc.querySelector('#app');
+    const app = appEl && appEl.__vue_app__;
+    const root = app && app._container && app._container._vnode;
+    if (!root) return null;
+    const stack = [root];
+    let visited = 0;
+    while (stack.length && visited < 400000) {
+      const vn = stack.pop(); visited++;
+      if (!vn) continue;
+      const comp = vn.component;
+      if (comp) {
+        const name = (comp.type && (comp.type.__name || comp.type.name)) || '';
+        if (name === 'ElTable' && comp.store && comp.setupState) {
+          const el = comp.vnode && comp.vnode.el;
+          if (el && el.querySelector && [...el.querySelectorAll('thead th')]
+            .some((th) => th.textContent.replace(/\s+/g, ' ').trim() === '仓库名称')) {
+            win.__gnxStockTableComp = comp;
+            return comp;
+          }
+        }
+        if (comp.subTree) stack.push(comp.subTree);
+      }
+      const children = vn.children;
+      if (Array.isArray(children)) {
+        for (let i = 0; i < children.length; i++) stack.push(children[i]);
+      } else if (children && typeof children === 'object' && typeof children.default === 'function') {
+        try {
+          const r = children.default();
+          if (Array.isArray(r)) for (let j = 0; j < r.length; j++) stack.push(r[j]);
+        } catch (e) { /* 忽略 */ }
+      }
+      if (vn.dynamicChildren) {
+        for (let k = 0; k < vn.dynamicChildren.length; k++) stack.push(vn.dynamicChildren[k]);
+      }
+      if (vn.suspense && vn.suspense.activeBranch) stack.push(vn.suspense.activeBranch);
+    }
+    return null;
+  }
+
+  function stockTableWarehouseColumn(comp) {
+    const states = comp && comp.store && comp.store.states;
+    const columns = states && states.columns && (states.columns.value || states.columns);
+    if (!columns) return null;
+    return columns.find((col) => col.label === '仓库名称' || col.property === 'warehouseName') || null;
+  }
+
+  function relayoutStockTable(comp) {
+    try { comp.store.updateColumns(); } catch (e) { /* 忽略 */ }
+    try { comp.setupState.doLayout(); } catch (e) { /* 忽略 */ }
+  }
+
+  function restoreWideWarehouseColumn(win) {
+    const comp = win.__gnxStockTableComp;
+    if (!comp) return;
+    const col = stockTableWarehouseColumn(comp);
+    const orig = comp.__gnxWarehouseWidth;
+    if (col && orig != null && Number(col.width) !== orig) {
+      col.width = orig;
+      relayoutStockTable(comp);
+    }
+  }
+
+  function applyWideWarehouseColumn(win, doc) {
+    if (!TARGET_RE.test(win.location.href) || !featureOn('stock.wideWarehouse')) {
+      restoreWideWarehouseColumn(win);
+      return;
+    }
+    const comp = findStockTableComponent(win, doc);
+    if (!comp) return;
+    const col = stockTableWarehouseColumn(comp);
+    if (!col) return;
+    if (comp.__gnxWarehouseWidth == null) comp.__gnxWarehouseWidth = Number(col.width) || 0;
+    const orig = comp.__gnxWarehouseWidth;
+    const target = Math.max(WAREHOUSE_COL_WIDTH, orig);
+    const width = Number(col.width) || 0;
+    // 只处理「原始宽度」和「目标宽度」；用户手动拖到其它宽度时尊重用户
+    if (width !== orig && width !== target) return;
+    if (width === target && Number(col.realWidth) === target) return;
+    col.width = target;
+    relayoutStockTable(comp);
   }
 
   /* =========================================================================
@@ -2447,6 +2552,7 @@
       } catch (e) { /* 忽略 */ }
       try { teardownCopyUpgrade(document); } catch (e) { /* 忽略 */ }
       try { removeSummaryBar(doc); } catch (e) { /* 忽略 */ }
+      try { restoreWideWarehouseColumn(win); } catch (e) { /* 忽略 */ }
       ensureGearButton(win, doc);
       return;
     }
@@ -2456,6 +2562,7 @@
     try { applyMoveButtonPlacement(); } catch (e) { /* 忽略 */ }
     try { applyCopyUpgrade(win, doc); } catch (e) { /* 忽略 */ }
     try { applyStockSummary(win, doc); } catch (e) { /* 忽略 */ }
+    try { applyWideWarehouseColumn(win, doc); } catch (e) { /* 忽略 */ }
     ensureGearButton(win, doc);
   }
 
@@ -2648,8 +2755,9 @@
     body.appendChild(autoRow);
 
     body.appendChild(showToggle('排序优化', 'stock.sortOptimize', '按预计入库时间对全部数据整体排序（点该列表头可切换升降序）'));
-    body.appendChild(showToggle('物料库存汇总', 'stock.summary', '点「搜索」后在「导出」按钮旁汇总该物料在库/在制/在途的总可用量'));
+    body.appendChild(showToggle('物料库存汇总', 'stock.summary', '点「搜索」后在「导出」按钮旁汇总该物料在库/在途/在制的总可用量'));
     body.appendChild(showCheckbox('只展示GE仓库库存', 'stock.geOnly', '汇总时剔除仓库名称不含「GE」的仓库；取消勾选则统计全部仓库'));
+    body.appendChild(showToggle('放宽仓库名称列', 'stock.wideWarehouse', '把「仓库名称」列默认加宽到 280px（表格可横向滚动）'));
 
     // —— 预留单 ——
     body.appendChild(moduleHeader('预留单', false));
@@ -2787,7 +2895,7 @@
     try { return (typeof GM_info !== 'undefined') ? GM_info : null; } catch (e) { return null; }
   })();
   // ⚠ 兜底值：拿不到 GM_info（例如手动注入调试）时用，改版本号时与头部 @version 一起改
-  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.1.1';
+  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.1.2';
 
   let updateRun = null;       // 进行中的检查（Promise），防重复点击
   let updateResult = null;    // 本 frame 最近一次检查结果
@@ -3631,8 +3739,10 @@
       if (featureOn('stock.sortOptimize') && win.__gwGlobalArrivalSort) {
         try { win.__gwGlobalArrivalSort.bind(); } catch (e) { /* 忽略 */ }
       }
-      // 物料库存汇总（在库/在制/在途）：物料编码有值时显示
+      // 物料库存汇总（在库/在途/在制）：物料编码有值时显示
       applyStockSummary(win, doc);
+      // 放宽「仓库名称」列
+      applyWideWarehouseColumn(win, doc);
     } else {
       // 离开目标路由时清除旧状态，确保复用同一个内嵌 window 再次进入时会重跑
       delete win.__gwFilterState;
@@ -3643,6 +3753,7 @@
       } else {
         removeSummaryBar(doc);
       }
+      restoreWideWarehouseColumn(win);
     }
 
     if (RESERVATION_RE.test(win.location.href)) {
