@@ -2,20 +2,30 @@
 // @name         Nexus Toolbox(For EU)
 // @name:zh-CN   Nexus Toolbox(For EU)
 // @namespace    goodwe.nexus.toolbox
-// @version      1.1.2
-// @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在途·在制总可用量，可只统计GE仓库/仓库名称列加宽）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
-// @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在途·在制总可用量，可只统计GE仓库/仓库名称列加宽）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
+// @version      1.1.3
+// @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在途·在制总可用量，可只统计GE仓库/仓库名称列加宽）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）、OA下载（预留单详情「复制」旁新增「下载」：配置 OA 账号密码后按订单编号精确搜索，搜到才显示，可选 PI/BPO 的 PDF/DOC；优先复用浏览器中的 OA 会话，仅在会话过期时才自动登录刷新，密码可切换明文；账号密码本地保存，脚本更新不丢失）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
+// @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在途·在制总可用量，可只统计GE仓库/仓库名称列加宽）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）、OA下载（预留单详情「复制」旁新增「下载」：配置 OA 账号密码后按订单编号精确搜索，搜到才显示，可选 PI/BPO 的 PDF/DOC；优先复用浏览器中的 OA 会话，仅在会话过期时才自动登录刷新，密码可切换明文；账号密码本地保存，脚本更新不丢失）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
 // @author       Ryan
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzQwOWVmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsOCkgc2NhbGUoMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz48cGF0aCBkPSJNMTkuNCAxNWExLjY1IDEuNjUgMCAwIDAgLjMzIDEuODJsLjA2LjA2YTIgMiAwIDAgMSAwIDIuODMgMiAyIDAgMCAxLTIuODMgMGwtLjA2LS4wNmExLjY1IDEuNjUgMCAwIDAtMS44Mi0uMzMgMS42NSAxLjY1IDAgMCAwLTEgMS41MVYyMWEyIDIgMCAwIDEtMiAyIDIgMiAwIDAgMS0yLTJ2LS4wOUExLjY1IDEuNjUgMCAwIDAgOSAxOS40YTEuNjUgMS42NSAwIDAgMC0xLjgyLjMzbC0uMDYuMDZhMiAyIDAgMCAxLTIuODMgMCAyIDIgMCAwIDEgMC0yLjgzbC4wNi0uMDZhMS42NSAxLjY1IDAgMCAwIC4zMy0xLjgyIDEuNjUgMS42NSAwIDAgMC0xLjUxLTFIM2EyIDIgMCAwIDEtMi0yIDIgMiAwIDAgMSAyLTJoLjA5QTEuNjUgMS42NSAwIDAgMCA0LjYgOWExLjY1IDEuNjUgMCAwIDAtLjMzLTEuODJsLS4wNi0uMDZhMiAyIDAgMCAxIDAtMi44MyAyIDIgMCAwIDEgMi44MyAwbC4wNi4wNmExLjY1IDEuNjUgMCAwIDAgMS44Mi4zM0g5YTEuNjUgMS42NSAwIDAgMCAxLTEuNTFWM2EyIDIgMCAwIDEgMi0yIDIgMiAwIDAgMSAyIDJ2LjA5YTEuNjUgMS42NSAwIDAgMCAxIDEuNTEgMS42NSAxLjY1IDAgMCAwIDEuODItLjMzbC4wNi0uMDZhMiAyIDAgMCAxIDIuODMgMCAyIDIgMCAwIDEgMCAyLjgzbC0uMDYuMDZhMS42NSAxLjY1IDAgMCAwLS4zMyAxLjgyVjlhMS42NSAxLjY1IDAgMCAwIDEuNTEgMUgyMWEyIDIgMCAwIDEgMiAyIDIgMiAwIDAgMS0yIDJoLS4wOWExLjY1IDEuNjUgMCAwIDAtMS41MSAxeiIvPjwvZz48L3N2Zz4=
 // @match        https://crm.goodwe.com:2001/*
 // @run-at       document-idle
-// @grant        none
+// @grant        GM_xmlhttpRequest
+// @grant        unsafeWindow
+// @connect      oa.goodwe.com
+// @connect      its.goodwe.com
 // @updateURL    https://cdn.jsdelivr.net/gh/1274706509/Nexus-Toolbox@main/Nexus-Toolbox.meta.js
 // @downloadURL  https://cdn.jsdelivr.net/gh/1274706509/Nexus-Toolbox@main/Nexus-Toolbox.user.js
 // ==/UserScript==
 
 (function () {
   'use strict';
+
+  // 新增 GM_xmlhttpRequest 权限后，油猴会把脚本放进沙箱运行。
+  // 页面级的 DOM / 请求 / 存储都显式走真实 window，避免原有 XHR/fetch/sessionStorage 钩子失效。
+  const PAGE_WIN = (() => {
+    try { return (typeof unsafeWindow !== 'undefined' && unsafeWindow) ? unsafeWindow : window; }
+    catch (e) { return window; }
+  })();
 
   /* =========================================================================
    * 0. 常量与设置
@@ -40,6 +50,9 @@
     'move.warehouseBypass': true,  // 跨库挪单：未选仓库免校验 + 去掉必填红星
     'create.addRowBeta': true,     // 新增预留单：「添加行Beta」（用 page 接口跨仓库加明细行）
     'copy.upgrade': true,          // 预留单/实单备货：「复制」升级为 复制主表/复制全部
+    'oa.download': true,           // 预留单详情：OA 下载（PI/BPO），仅在 OA 搜索到该订单时显示
+    'oa.username': '',             // OA 登录账号（与设置一起存本地，脚本更新后仍保留）
+    'oa.password': '',             // OA 登录密码（与设置一起存本地，脚本更新后仍保留）
     'update.autoCheck': true,      // 启动时自动检查更新（每 24h 最多一次）
     // —— 参数项（非开关，不在面板里暴露） ——
     'update.lastCheckAt': 0,       // 上次检查更新时间戳
@@ -56,7 +69,7 @@
     const out = Object.assign({}, DEFAULTS);
     // 迁移旧设置（同名参数 + 旧开关名映射到新的模块化键名）
     try {
-      const raw = localStorage.getItem(LEGACY_KEY);
+      const raw = PAGE_WIN.localStorage.getItem(LEGACY_KEY);
       if (raw) {
         const old = JSON.parse(raw) || {};
         if (old.autoFilter !== undefined) out['stock.autoFilter'] = !!old.autoFilter;
@@ -69,7 +82,7 @@
       }
     } catch (e) { /* 忽略 */ }
     try {
-      const raw = localStorage.getItem(SETTINGS_KEY);
+      const raw = PAGE_WIN.localStorage.getItem(SETTINGS_KEY);
       if (raw) {
         const cur = JSON.parse(raw) || {};
         Object.keys(DEFAULTS).forEach((k) => { if (cur[k] !== undefined) out[k] = cur[k]; });
@@ -81,7 +94,7 @@
   const S = loadSettings();
 
   function saveSettings() {
-    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(S)); } catch (e) { /* 忽略 */ }
+    try { PAGE_WIN.localStorage.setItem(SETTINGS_KEY, JSON.stringify(S)); } catch (e) { /* 忽略 */ }
   }
 
   const featureOn = (k) => !!S.enabled && !!S[k];
@@ -177,7 +190,7 @@
 
   function decodeStored(key) {
     try {
-      const value = JSON.parse(localStorage.getItem(key));
+      const value = JSON.parse(PAGE_WIN.localStorage.getItem(key));
       if (!value) return '';
       const raw = value.v;
       if (typeof raw !== 'string') return raw == null ? '' : String(raw);
@@ -187,9 +200,9 @@
   }
 
   function getAccessToken() {
-    if (localStorage.getItem('ACCESS_TOKEN')) return decodeStored('ACCESS_TOKEN');
+    if (PAGE_WIN.localStorage.getItem('ACCESS_TOKEN')) return decodeStored('ACCESS_TOKEN');
     try {
-      const raw = localStorage.getItem('ACCESS_TOKEN') || '';
+      const raw = PAGE_WIN.localStorage.getItem('ACCESS_TOKEN') || '';
       if (!raw) return '';
       const obj = JSON.parse(raw);
       if (obj && obj.v !== undefined) { const t = JSON.parse(obj.v); return typeof t === 'string' ? t : String(t); }
@@ -208,7 +221,7 @@
     };
     const opts = { method: method, headers: headers, credentials: 'include' };
     if (body !== undefined) opts.body = JSON.stringify(body);
-    const res = await fetch(path, opts);
+    const res = await PAGE_WIN.fetch(path, opts);
     let j; const text = await res.text();
     try { j = JSON.parse(text); } catch (e) { j = { raw: text, code: -1 }; }
     if (res.status >= 400) throw new Error('HTTP ' + res.status + ': ' + text.slice(0, 300));
@@ -247,7 +260,7 @@
     if (style) return;
     const el = doc.createElement('style');
     el.id = 'gw-silent-style';
-    el.textContent = silentCss(!window.__gwBypassActive);
+    el.textContent = silentCss(!PAGE_WIN.__gwBypassActive);
     head.appendChild(el);
   }
 
@@ -258,7 +271,7 @@
 
   // 放行窗口内不得把「跨库挪单」弹窗一起藏掉（否则自动化会把用户正在用的弹窗弄没）
   function setBypassActive(on) {
-    window.__gwBypassActive = !!on;
+    PAGE_WIN.__gwBypassActive = !!on;
     const style = document.getElementById('gw-silent-style');
     if (style) style.textContent = silentCss(!on);
   }
@@ -1118,7 +1131,7 @@
 
   // 关闭「库存状态筛选」时：移除注入的筛选入口，并把列名文本还原
   function cleanupStatusFilter(doc) {
-    if (typeof window.__gwStatusAllowed !== 'undefined') window.__gwStatusAllowed = null;
+    if (typeof PAGE_WIN.__gwStatusAllowed !== 'undefined') PAGE_WIN.__gwStatusAllowed = null;
     const panel = doc.getElementById('gw-status-panel');
     if (panel) panel.remove();
     doc.querySelectorAll('.gw-status-trigger').forEach((trigger) => {
@@ -1341,9 +1354,9 @@
     const doc = document;
     if (S.enabled && featureOn('res.statusFilter') && featureOn('res.weekTooltip')) return;
     if (!S.enabled || !featureOn('res.statusFilter')) cleanupStatusFilter(doc);
-    if (!S.enabled || !featureOn('res.weekTooltip')) applyWeekTooltip(window, doc);
+    if (!S.enabled || !featureOn('res.weekTooltip')) applyWeekTooltip(PAGE_WIN, doc);
     const table = findReservationTable(doc);
-    if (table) applyRowVisibility(window, table);
+    if (table) applyRowVisibility(PAGE_WIN, table);
   }
 
   /* =========================================================================
@@ -1360,7 +1373,7 @@
   }
 
   function getSrcOrderId() {
-    const m = location.pathname.match(/\/crm\/reservation\/detail\/(\d+)/);
+    const m = PAGE_WIN.location.pathname.match(/\/crm\/reservation\/detail\/(\d+)/);
     return m ? m[1] : null;
   }
 
@@ -1946,7 +1959,7 @@
       }
     } catch (e) { /* 走兜底 */ }
 
-    location.reload();
+    PAGE_WIN.location.reload();
     return false;
   }
 
@@ -2063,7 +2076,7 @@
   }
 
   function applyMoveButtonPlacement() {
-    if (!featureOn('move.crossMove') || !RESERVATION_RE.test(location.href)) {
+    if (!featureOn('move.crossMove') || !RESERVATION_RE.test(PAGE_WIN.location.href)) {
       const wrap = document.getElementById('gnx-controls');
       if (wrap) wrap.remove();
       return false;
@@ -2092,8 +2105,8 @@
   }
 
   function setupMoveButton() {
-    if (window.__gnxMoveBtnReady) return;
-    window.__gnxMoveBtnReady = true;
+    if (PAGE_WIN.__gnxMoveBtnReady) return;
+    PAGE_WIN.__gnxMoveBtnReady = true;
     applyMoveButtonPlacement();
     // 持久监听：SPA 切换 / 详情页重绘导致控件被清掉时自动补回（不断开）
     new MutationObserver(function () { applyMoveButtonPlacement(); })
@@ -2210,8 +2223,8 @@
   // 说明：包装器常驻安装、只判断行为开关，所以开关能随时开/关，不需要重新打补丁，
   //       也不会与「排序优化」对 XHR.open 的包装互相覆盖。
   (function installRequestHooks() {
-    const prevOpen = window.XMLHttpRequest.prototype.open;
-    window.XMLHttpRequest.prototype.open = function (method, url) {
+    const prevOpen = PAGE_WIN.XMLHttpRequest.prototype.open;
+    PAGE_WIN.XMLHttpRequest.prototype.open = function (method, url) {
       const on = featureOn('move.warehouseBypass');
       const u = String(url);
       if (on && bypassActive && u.indexOf(SEARCH_API) >= 0) {
@@ -2227,8 +2240,8 @@
       return prevOpen.apply(this, arguments);
     };
 
-    const prevFetch = window.fetch;
-    window.fetch = function (input, init) {
+    const prevFetch = PAGE_WIN.fetch;
+    PAGE_WIN.fetch = function (input, init) {
       const on = featureOn('move.warehouseBypass');
       const u = (typeof input === 'string') ? input : (input && input.url) || '';
       if (on && bypassActive && u.indexOf(SEARCH_API) >= 0) {
@@ -2281,7 +2294,7 @@
   let starTimer = null;
   new MutationObserver(function () {
     if (starTimer) return;
-    starTimer = window.setTimeout(function () { starTimer = null; removeRequiredStar(); }, 150);
+    starTimer = PAGE_WIN.setTimeout(function () { starTimer = null; removeRequiredStar(); }, 150);
   }).observe(document.body, { childList: true, subtree: true });
   removeRequiredStar();
 
@@ -2298,14 +2311,22 @@
   const COPY_DATA_KEY = { 1: 'RESERVATION_COPY_DATA', 3: 'ACTUAL_ORDER_COPY_DATA' };
 
   let _copyDetailCache = null;      // { id, data }
+  let _copyDetailPending = null;    // { id, promise }：OA 与复制共用同一次 order/get
 
   async function loadOrderDetail() {
     const id = getSrcOrderId();
     if (!id) throw new Error('无法从地址栏解析订单 id');
     if (_copyDetailCache && _copyDetailCache.id === id) return _copyDetailCache.data;
-    const j = await api('GET', API_BASE + '/crm/order/get?id=' + encodeURIComponent(id));
-    _copyDetailCache = { id: id, data: (j && j.data) || {} };
-    return _copyDetailCache.data;
+    if (_copyDetailPending && _copyDetailPending.id === id) return _copyDetailPending.promise;
+    const promise = api('GET', API_BASE + '/crm/order/get?id=' + encodeURIComponent(id)).then((j) => {
+      const data = (j && j.data) || {};
+      _copyDetailCache = { id: id, data: data };
+      return data;
+    }).finally(() => {
+      if (_copyDetailPending && _copyDetailPending.promise === promise) _copyDetailPending = null;
+    });
+    _copyDetailPending = { id: id, promise: promise };
+    return promise;
   }
 
   // 订单明细行 → 创建页 form.items 的条目形状（与「添加行Beta」的 onSuccess 行结构一致）
@@ -2341,7 +2362,7 @@
 
   // 一次性拦截 sessionStorage.setItem：把 items 塞进页面即将写入的复制数据
   function withCopyItems(key, items) {
-    const proto = Storage.prototype;
+    const proto = PAGE_WIN.Storage.prototype;
     const orig = proto.setItem;
     let done = false;
     const restore = () => { if (!done) { done = true; proto.setItem = orig; } };
@@ -2527,6 +2548,691 @@
   }
 
   /* =========================================================================
+   * 8.6 OA 下载：PI / BPO（跨系统联动）
+   *
+   * 流程：
+   *   1) 预留单详情读取订单编号（reservationNo），例如 D186261215-2；
+   *   2) 通过 GM_xmlhttpRequest 带着 OA 登录态，在 OA「查询流程」用
+   *      requestname = 订单编号:<订单号>, 精确搜索；只有流程标题精确匹配该
+   *      订单号时，才在 Nexus 页面「复制」旁显示「下载」；
+   *      （不把 loadForm 放在显示按钮之前：该接口实测约 3s，会把按钮拖慢）
+   *   3) 点击「下载」出现 PI/BPO 的 PDF/DOC 四个菜单项，走 OA 下载接口取文件。
+   *   4) PI 所需的 chqy/fplx 在后台预取 loadForm，点击 PI 时如果尚未返回则等待；
+   *      BPO 只依赖流程 id，不等待 loadForm。
+   *
+   * OA 登录：
+   *   - 优先复用浏览器中已有的 OA 会话（cookie），不主动登录，避免每次启动都占时间；
+   *   - 只有 OA 接口明确返回登录过期（errorCode=002 / 登录超时）时，才用账号密码重登一次并重试；
+   *   - 登录失败弹窗；用户名/密码错误时提示去 ⚙ 设置界面更新；
+   *   - 账号密码与其它设置一起存 localStorage，脚本更新不会清空。
+   * =======================================================================*/
+
+  const OA_BASE = 'https://oa.goodwe.com:8088';
+  const OA_ITS_BASE = 'https://its.goodwe.com:9999';
+  const OA_ITS_TOKEN = 'E891A1DD88F646AFA8889BB0A925BFBC';   // OA 下载页自身使用的固定 token
+  const OA_DOWNLOAD_BTN_ID = 'gnx-oa-download-btn';
+  const OA_DOWNLOAD_MENU_ATTR = 'data-gnx-oa-menu';
+  const OA_LOGIN_RETRY_GAP = 60 * 1000;
+  const OA_DOWNLOAD_OPTIONS = [
+    { cmd: 'pi-pdf', label: 'PI (PDF)', kind: 'PI', type: '1', ext: 'pdf' },
+    { cmd: 'pi-doc', label: 'PI (DOC)', kind: 'PI', type: '0', ext: 'docx' },
+    { cmd: 'bpo-pdf', label: 'BPO (PDF)', kind: 'BPO', type: '1', ext: 'pdf' },
+    { cmd: 'bpo-doc', label: 'BPO (DOC)', kind: 'BPO', type: '0', ext: 'docx' },
+  ];
+
+  let oaLoginInFlight = null;
+  let oaLoginFailure = null;       // { key, at, error }：失败后的短冷却，避免一次启动连打两次登录
+  let oaLoginErrorAt = 0;
+  let oaLoginErrorMsg = '';
+  let oaDownloading = false;
+  let _oaBtn = null;
+  let _oaMenu = null;
+  const oaCheck = {
+    generation: 0,
+    orderId: '',
+    orderNo: '',
+    credsKey: '',
+    status: 'idle',                // idle | checking | ready | notfound | error
+    requestId: '',
+    at: 0,
+    error: null,
+    inFlight: null,
+  };
+
+  function oaHasCreds() {
+    return String(S['oa.username'] || '').trim() !== '' && String(S['oa.password'] || '') !== '';
+  }
+
+  function oaCredsKey() {
+    return String(S['oa.username'] || '').trim() + '\u0001' + String(S['oa.password'] || '');
+  }
+
+  // GM_xmlhttpRequest（需要 @grant；@grant none 时给了明确报错，避免静默失败）
+  function gmHttp(opts) {
+    return new Promise(function (resolve, reject) {
+      var fn = null;
+      try { fn = (typeof GM_xmlhttpRequest === 'function') ? GM_xmlhttpRequest : null; } catch (e) { fn = null; }
+      if (!fn) {
+        reject(new Error('未授予 GM_xmlhttpRequest 权限，请重新安装脚本'));
+        return;
+      }
+      var done = false;
+      var finish = function (cb, value) {
+        if (done) return;
+        done = true;
+        cb(value);
+      };
+      try {
+        fn({
+          method: opts.method || 'GET',
+          url: opts.url,
+          headers: opts.headers || {},
+          data: opts.data,
+          timeout: opts.timeout || 30000,
+          responseType: opts.responseType || 'text',
+          onload: function (res) { finish(resolve, res); },
+          onerror: function (err) {
+            finish(reject, new Error('网络请求失败' + (err && err.error ? '：' + err.error : '')));
+          },
+          ontimeout: function () { finish(reject, new Error('网络请求超时')); },
+          onabort: function () { finish(reject, new Error('网络请求已取消')); },
+        });
+      } catch (e) {
+        finish(reject, e instanceof Error ? e : new Error(String(e)));
+      }
+    });
+  }
+
+  function gmText(res) {
+    if (res && typeof res.responseText === 'string') return res.responseText;
+    if (res && typeof res.response === 'string') return res.response;
+    return '';
+  }
+
+  function oaHeaders(extra) {
+    return Object.assign({
+      'Content-Type': 'application/x-www-form-urlencoded; charset=utf-8',
+      'X-Requested-With': 'XMLHttpRequest',
+      'Accept': '*/*',
+      'Referer': OA_BASE + '/wui/index.html',
+    }, extra || {});
+  }
+
+  function oaLoginFailureMessage(err) {
+    var msg = (err && err.message) ? String(err.message) : String(err || '');
+    if (err && err.oaNeedCreds) {
+      return '尚未配置 OA 账号密码。\n请到右下角 ⚙ 设置界面 →「OA 下载」填写。';
+    }
+    var tip = '请到右下角 ⚙ 设置界面 →「OA 下载」检查 OA 账号密码或账号状态。';
+    if (err && err.wrongPassword) tip = '请到右下角 ⚙ 设置界面 →「OA 下载」更新 OA 账号和密码。';
+    return 'OA 登录失败：' + (msg || '未知原因') + '\n' + tip;
+  }
+
+  function notifyOaLoginFailure(err) {
+    if (PAGE_WIN !== PAGE_WIN.top) return;
+    var msg = oaLoginFailureMessage(err);
+    var now = Date.now();
+    if (oaLoginErrorMsg === msg && now - oaLoginErrorAt < 30000) return;
+    oaLoginErrorMsg = msg;
+    oaLoginErrorAt = now;
+    showDialog({ type: 'warn', title: 'OA 登录失败', message: msg }).catch(function () {});
+  }
+
+  async function oaLoginRaw() {
+    if (!oaHasCreds()) {
+      var need = new Error('未配置 OA 账号密码');
+      need.oaNeedCreds = true;
+      throw need;
+    }
+    var payload = new URLSearchParams({
+      islanguid: '7',
+      loginid: String(S['oa.username'] || '').trim(),
+      userpassword: String(S['oa.password'] || ''),
+      dynamicPassword: '',
+      tokenAuthKey: '',
+      validatecode: '',
+      validateCodeKey: '',
+      logintype: '1',
+      messages: '',
+      isie: 'false',
+      appid: '',
+      service: '',
+    }).toString();
+    var res = await gmHttp({
+      method: 'POST',
+      url: OA_BASE + '/api/hrm/login/checkLogin',
+      headers: oaHeaders(),
+      data: payload,
+      timeout: 20000,
+    });
+    var text = gmText(res);
+    var j = null;
+    try { j = JSON.parse(text); } catch (e) { j = null; }
+    if (!j) {
+      var bad = new Error('OA 登录接口返回异常（HTTP ' + res.status + '）');
+      bad.oaLogin = true;
+      throw bad;
+    }
+    var ok = String(j.loginstatus) === 'true' || String(j.msgcode) === '0';
+    if (!ok) {
+      var msg = String(j.msg || j.message || '登录失败').trim();
+      var err = new Error(msg);
+      err.oaLogin = true;
+      err.wrongPassword = /用户名或密码|账号或密码|密码错误|密码不正确|密码不匹配|用户名不存在/.test(msg)
+        || String(j.msgcode) === '16';
+      throw err;
+    }
+    return j;
+  }
+
+  function oaLogin() {
+    if (oaLoginInFlight) return oaLoginInFlight;
+    var key = oaCredsKey();
+    if (oaLoginFailure && oaLoginFailure.key === key && Date.now() - oaLoginFailure.at < OA_LOGIN_RETRY_GAP) {
+      return Promise.reject(oaLoginFailure.error);
+    }
+    oaLoginInFlight = oaLoginRaw().then(function (j) {
+      oaLoginInFlight = null;
+      oaLoginFailure = null;
+      return j;
+    }, function (err) {
+      oaLoginInFlight = null;
+      oaLoginFailure = { key: key, at: Date.now(), error: err };
+      notifyOaLoginFailure(err);
+      throw err;
+    });
+    return oaLoginInFlight;
+  }
+
+  async function oaApi(method, path, params, retried) {
+    if (!oaHasCreds()) {
+      var needCreds = new Error('未配置 OA 账号密码');
+      needCreds.oaNeedCreds = true;
+      throw needCreds;
+    }
+    var data;
+    if (params != null) data = new URLSearchParams(params).toString();
+    else if (method === 'POST') data = '';
+    var res = await gmHttp({
+      method: method,
+      url: OA_BASE + path,
+      headers: oaHeaders(),
+      data: data,
+      timeout: 30000,
+    });
+    var text = gmText(res);
+    if (res.status >= 400) {
+      throw new Error('OA HTTP ' + res.status + (text ? '：' + text.slice(0, 120) : ''));
+    }
+    var j = null;
+    try { j = JSON.parse(text); } catch (e) { j = null; }
+    var looksLogin = !j && /id=["']loginid["']|登录密码|login\/checkLogin|用户登录/i.test(text);
+    var expired = looksLogin
+      || (j && (String(j.errorCode) === '002'
+        || (j.status === false && /登录.*(超时|过期)|未登录|重新登录/.test(String(j.msg || '')))));
+    if (expired) {
+      if (!retried) {
+        await oaLogin();
+        return oaApi(method, path, params, true);
+      }
+      var expiredErr = new Error('OA 登录信息已过期');
+      expiredErr.oaExpired = true;
+      throw expiredErr;
+    }
+    if (!j) throw new Error('OA 返回内容不是 JSON（HTTP ' + res.status + '）');
+    return j;
+  }
+
+  function oaOrderSearchParams(orderNo) {
+    return {
+      viewcondition: '0',
+      operBtnKey: 'batchSubmit',
+      belongPathTree: 'true',
+      fromwhere: 'queryIndex',
+      menuIds: '1,15',
+      menuPathIds: '1,15',
+      requestname: '订单编号:' + orderNo + ',',
+      workcode: '',
+      typeid: '',
+      workflowid: '',
+      requestlevel: '',
+      creatertype: '0',
+      ownerdepartmentid: '',
+      creatersubcompanyid: '',
+      createdateselect: '0',
+      createdatefrom: '',
+      createdateto: '',
+      recievedateselect: '0',
+      recievedatefrom: '',
+      recievedateto: '',
+      wfstatu: '0',
+      archivestyle: '0',
+      isdeleted: '0',
+      nodetype: '',
+      unophrmid: '',
+      docids: '',
+      hrmcreaterid: '',
+      crmids: '',
+      proids: '',
+    };
+  }
+
+  function oaEscapeRegExp(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function oaOrderNameMatches(name, orderNo) {
+    if (!name || !orderNo) return false;
+    var re = new RegExp('(^|[^A-Za-z0-9-])' + oaEscapeRegExp(orderNo) + '(?![A-Za-z0-9-])');
+    return re.test(String(name));
+  }
+
+  // 返回 { requestId } 或 null；只查 OA 搜索结果，不等 loadForm（实测约 3s）
+  async function oaFindOrderInOa(orderNo) {
+    var keyRes = await oaApi('POST', '/api/workflow/customQuery/getQueryResultKey', oaOrderSearchParams(orderNo));
+    var sessionkey = keyRes && keyRes.sessionkey;
+    if (!sessionkey) throw new Error('OA 搜索没有返回 sessionkey');
+    var dataRes = await oaApi('POST', '/api/ec/dev/table/datas', {
+      dataKey: sessionkey,
+      current: '1',
+      sortParams: '[]',
+    });
+    var rows = (dataRes && Array.isArray(dataRes.datas)) ? dataRes.datas : [];
+    var candidates = rows.filter(function (row) {
+      return row && row.requestid && oaOrderNameMatches(row.requestname, orderNo);
+    });
+    if (!candidates.length) return null;
+    // 有多个标题精确包含订单号的流程时，优先销售合同（下载按钮只挂在该表单上）
+    var chosen = candidates.find(function (row) {
+      return /销售合同/.test(String(row.workflowidspan || ''));
+    }) || candidates[0];
+    return { requestId: String(chosen.requestid) };
+  }
+
+  // chqy / fplx 只在下载 PI 时需要，点击下载时再取；拿到按钮后后台预取，不压住按钮显示
+  let oaFormCache = { requestId: '', promise: null };
+
+  function oaLoadFormInfo(requestId) {
+    var rid = String(requestId || '');
+    if (!rid) return Promise.reject(new Error('缺少 OA 流程 id'));
+    if (oaFormCache.requestId === rid && oaFormCache.promise) return oaFormCache.promise;
+    var promise = (async function () {
+      var form = await oaApi('POST', '/api/workflow/reqform/loadForm?requestid=' + encodeURIComponent(rid), null);
+      var main = (form && form.maindata) || {};
+      return {
+        requestId: rid,
+        orderNo: String((main.field15418 && main.field15418.value) || '').trim(),
+        chqy: String((main.field15420 && main.field15420.value) || '50'),
+        fplx: String((main.field19045 && main.field19045.value) || ''),
+      };
+    })();
+    oaFormCache = { requestId: rid, promise: promise };
+    promise.catch(function () {
+      if (oaFormCache.requestId === rid && oaFormCache.promise === promise) {
+        oaFormCache = { requestId: '', promise: null };
+      }
+    });
+    return promise;
+  }
+
+  function oaHeaderValue(headers, name) {
+    if (!headers) return '';
+    var re = new RegExp('^' + oaEscapeRegExp(name) + ':\\s*(.*)$', 'im');
+    var m = re.exec(String(headers));
+    return m ? m[1].trim() : '';
+  }
+
+  function oaFilenameFromHeaders(headers) {
+    var cd = oaHeaderValue(headers, 'content-disposition');
+    if (!cd) return '';
+    var m = /filename\*\s*=\s*(?:UTF-8'')?([^;]+)/i.exec(cd);
+    if (m) {
+      var utf8 = m[1].trim().replace(/^["']|["']$/g, '');
+      try { return decodeURIComponent(utf8); } catch (e) { return utf8; }
+    }
+    m = /filename\s*=\s*("([^"]+)"|([^;]+))/i.exec(cd);
+    if (m) return String(m[2] || m[3] || '').trim();
+    return '';
+  }
+
+  function oaSafeFilename(name) {
+    return String(name || '').replace(/[\\/:*?"<>|\r\n]/g, '_').trim();
+  }
+
+  async function oaBlobText(blob) {
+    try { if (blob && typeof blob.text === 'function') return await blob.text(); } catch (e) { /* 忽略 */ }
+    try {
+      return await new Promise(function (resolve) {
+        try {
+          var reader = new PAGE_WIN.FileReader();
+          reader.onload = function () { resolve(String(reader.result || '')); };
+          reader.onerror = function () { resolve(''); };
+          reader.readAsText(blob);
+        } catch (e) { resolve(''); }
+      });
+    } catch (e) { return ''; }
+  }
+
+  function oaSaveBlob(win, blob, filename) {
+    var url = win.URL.createObjectURL(blob);
+    var a = win.document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.style.display = 'none';
+    (win.document.body || win.document.documentElement).appendChild(a);
+    try { a.click(); } finally {
+      try { a.remove(); } catch (e) { /* 忽略 */ }
+      win.setTimeout(function () { try { win.URL.revokeObjectURL(url); } catch (e) { /* 忽略 */ } }, 30000);
+    }
+  }
+
+  function oaRemoveDownloadButton(doc) {
+    var d = doc || PAGE_WIN.document;
+    var btn = d.getElementById(OA_DOWNLOAD_BTN_ID);
+    if (btn) btn.remove();
+    if (_oaBtn && !_oaBtn.isConnected) _oaBtn = null;
+  }
+
+  function closeOaDownloadMenu() {
+    if (_oaMenu) _oaMenu.style.display = 'none';
+    if (_oaBtn) _oaBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function ensureOaDownloadMenu(doc) {
+    if (_oaMenu && _oaMenu.isConnected) return _oaMenu;
+    var pop = doc.createElement('div');
+    pop.className = 'el-popper is-pure is-light el-tooltip el-dropdown__popper';
+    pop.setAttribute(OA_DOWNLOAD_MENU_ATTR, '1');
+    pop.setAttribute('data-popper-placement', 'bottom');
+    pop.setAttribute('tabindex', '-1');
+    pop.setAttribute('role', 'tooltip');
+    pop.style.cssText = 'position:fixed;display:none;z-index:99999;';
+    pop.innerHTML = '<div class="el-scrollbar"><div class="el-scrollbar__wrap el-scrollbar__wrap--hidden-default">'
+      + '<div class="el-scrollbar__view el-dropdown__list">'
+      + '<ul class="el-dropdown-menu el-dropdown-menu--default" tabindex="-1" role="menu">'
+      + OA_DOWNLOAD_OPTIONS.map(function (o) {
+        return '<li data-el-collection-item="" aria-disabled="false" class="el-dropdown-menu__item" tabindex="-1" role="menuitem" data-oa-cmd="' + o.cmd + '">' + o.label + '</li>';
+      }).join('')
+      + '</ul></div></div></div>'
+      + '<span class="el-popper__arrow" data-popper-arrow=""></span>';
+    pop.addEventListener('click', function (e) {
+      var li = e.target && e.target.closest ? e.target.closest('[data-oa-cmd]') : null;
+      if (!li) return;
+      e.stopPropagation();
+      var cmd = li.getAttribute('data-oa-cmd');
+      closeOaDownloadMenu();
+      downloadOaFile(cmd, PAGE_WIN, PAGE_WIN.document).catch(function () {});
+    });
+    doc.body.appendChild(pop);
+    _oaMenu = pop;
+    return pop;
+  }
+
+  function openOaDownloadMenu(win, doc, btn) {
+    if (!btn || !oaCheck.requestId) return;
+    var menu = ensureOaDownloadMenu(doc);
+    menu.style.display = 'block';
+    var r = btn.getBoundingClientRect();
+    var vw = win.innerWidth || doc.documentElement.clientWidth || 1024;
+    var w = menu.offsetWidth || 120;
+    menu.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + 'px';
+    menu.style.top = (r.bottom + 12) + 'px';
+    btn.setAttribute('aria-expanded', 'true');
+  }
+
+  function oaDownloadButtonHtml() {
+    var downloadIcon = '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em"'
+      + ' viewBox="0 0 1024 1024" data-icon="ep:download" class="iconify iconify--ep">'
+      + '<path fill="currentColor" d="M160 832h704a32 32 0 1 1 0 64H160a32 32 0 1 1 0-64m384-253.696 236.288-236.288'
+      + 'a32 32 0 1 1 45.248 45.248L508.248 704.64a32 32 0 0 1-45.248 0L145.664 387.264'
+      + 'a32 32 0 0 1 45.248-45.248L427.2 578.304V128a32 32 0 0 1 64 0z"/></svg>';
+    return '<span class=""><i class="el-icon v-icon mr-5px" style="font-size: 16px;">'
+      + '<span class="mr-5px" style="font-size: 16px; height: 1em;">' + downloadIcon + '</span></i> 下载'
+      + '<i class="el-icon v-icon el-icon--right gnx-oa-arrow" style="font-size: 16px;">'
+      + '<span class="el-icon--right" style="font-size: 16px; height: 1em;">' + COPY_ARROW_SVG + '</span></i></span>';
+  }
+
+  function ensureOaDownloadButton(win, doc, copyBtn) {
+    if (!oaCheck.requestId || !copyBtn) return;
+    var btn = doc.getElementById(OA_DOWNLOAD_BTN_ID);
+    if (!btn) {
+      btn = doc.createElement('button');
+      btn.id = OA_DOWNLOAD_BTN_ID;
+      btn.type = 'button';
+      btn.className = copyBtn.className || 'el-button el-button--success el-button--default';
+      btn.setAttribute('aria-haspopup', 'menu');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.title = '从 OA 下载 PI / BPO';
+      btn.innerHTML = oaDownloadButtonHtml();
+    }
+    if (copyBtn.parentElement && (btn.parentElement !== copyBtn.parentElement || btn.previousElementSibling !== copyBtn)) {
+      copyBtn.parentElement.insertBefore(btn, copyBtn.nextSibling);
+    }
+    _oaBtn = btn;
+  }
+
+  function oaSpawnDownloadStep(win, doc, copyBtn) {
+    var orderId = getSrcOrderId();
+    if (!orderId) return;
+    var credsKey = oaCredsKey();
+    if (oaCheck.orderId !== orderId || oaCheck.credsKey !== credsKey) {
+      oaCheck.generation++;
+      oaCheck.orderId = orderId;
+      oaCheck.credsKey = credsKey;
+      oaCheck.orderNo = '';
+      oaCheck.status = 'idle';
+      oaCheck.requestId = '';
+      oaCheck.at = 0;
+      oaCheck.error = null;
+      oaCheck.inFlight = null;
+      closeOaDownloadMenu();
+      oaRemoveDownloadButton(doc);
+    }
+    if (oaCheck.status === 'ready') {
+      ensureOaDownloadButton(win, doc, copyBtn);
+      return;
+    }
+    if (oaCheck.status !== 'idle') return;
+
+    oaCheck.status = 'checking';
+    var gen = oaCheck.generation;
+    var inFlight = (async function () {
+      try {
+        var detail = await loadOrderDetail();
+        if (gen !== oaCheck.generation) return;
+        var orderNo = String((detail && detail.reservationNo) || '').trim();
+        if (!orderNo) throw new Error('订单编号为空，无法搜索 OA');
+        oaCheck.orderNo = orderNo;
+        var found = await oaFindOrderInOa(orderNo);
+        if (gen !== oaCheck.generation) return;
+        if (!found) {
+          oaCheck.status = 'notfound';
+          oaCheck.at = Date.now();
+          return;
+        }
+        oaCheck.status = 'ready';
+        oaCheck.requestId = found.requestId;
+        oaCheck.at = Date.now();
+        // 后台预热 chqy/fplx，点击 PI 时直接复用；不阻塞按钮显示
+        oaLoadFormInfo(found.requestId).catch(function () {});
+      } catch (err) {
+        if (gen !== oaCheck.generation) return;
+        oaCheck.status = 'error';
+        oaCheck.error = err;
+        oaCheck.at = Date.now();
+        console.warn('[Nexus OA 下载] 查询 OA 失败：', err && err.message ? err.message : err);
+      }
+    })();
+    oaCheck.inFlight = inFlight;
+    inFlight.then(function () {
+      if (oaCheck.inFlight === inFlight) oaCheck.inFlight = null;
+      if (gen === oaCheck.generation) {
+        win.setTimeout(function () {
+          applyOaDownload(win, doc).catch(function () {});
+        }, 0);
+      }
+    }, function () {
+      if (oaCheck.inFlight === inFlight) oaCheck.inFlight = null;
+    });
+  }
+
+  async function applyOaDownload(win, doc) {
+    if (!RESERVATION_RE.test(win.location.href)) {
+      closeOaDownloadMenu();
+      oaRemoveDownloadButton(doc);
+      return;
+    }
+    if (!featureOn('oa.download') || !oaHasCreds()) {
+      closeOaDownloadMenu();
+      oaRemoveDownloadButton(doc);
+      if (oaCheck.orderId || oaCheck.status !== 'idle') {
+        oaCheck.generation++;
+        oaCheck.orderId = '';
+        oaCheck.orderNo = '';
+        oaCheck.credsKey = '';
+        oaCheck.status = 'idle';
+        oaCheck.requestId = '';
+        oaCheck.error = null;
+        oaCheck.inFlight = null;
+      }
+      return;
+    }
+    var orderId = getSrcOrderId();
+    if (!orderId) return;
+    var copyBtn = findCopyButton(doc);
+    // 先发起 OA 查询（不必等复制按钮出现），按钮何时能插由页面 DOM 决定
+    oaSpawnDownloadStep(win, doc, copyBtn);
+    if (!copyBtn) {
+      oaRemoveDownloadButton(doc);
+      return;
+    }
+  }
+
+  function teardownOaDownload() {
+    closeOaDownloadMenu();
+    oaRemoveDownloadButton(PAGE_WIN.document);
+    oaCheck.generation++;
+    oaCheck.orderId = '';
+    oaCheck.orderNo = '';
+    oaCheck.credsKey = '';
+    oaCheck.status = 'idle';
+    oaCheck.requestId = '';
+    oaCheck.error = null;
+    oaCheck.inFlight = null;
+  }
+
+  function installOaDownloadCapture(win, doc) {
+    if (win.__gnxOaCapture) return;
+    win.__gnxOaCapture = true;
+    doc.addEventListener('click', function (e) {
+      if (!featureOn('oa.download')) return;
+      var btn = _oaBtn || doc.getElementById(OA_DOWNLOAD_BTN_ID);
+      if (!btn) return;
+      if (btn !== _oaBtn) _oaBtn = btn;
+      var menu = _oaMenu;
+      var open = menu && menu.style.display === 'block';
+      if (open && menu.contains(e.target)) return;                 // 菜单项自己处理
+      if (open && !btn.contains(e.target)) { closeOaDownloadMenu(); return; }
+      if (!btn.contains(e.target)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (open) closeOaDownloadMenu();
+      else openOaDownloadMenu(win, doc, btn);
+    }, true);
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeOaDownloadMenu();
+    }, true);
+    win.addEventListener('scroll', function () { closeOaDownloadMenu(); }, true);
+    win.addEventListener('resize', function () { closeOaDownloadMenu(); });
+  }
+
+  async function downloadOaFile(cmd, win, doc) {
+    var opt = null;
+    for (var i = 0; i < OA_DOWNLOAD_OPTIONS.length; i++) {
+      if (OA_DOWNLOAD_OPTIONS[i].cmd === cmd) { opt = OA_DOWNLOAD_OPTIONS[i]; break; }
+    }
+    if (!opt) return;
+    if (oaDownloading) return;
+    if (!oaCheck.requestId || !oaCheck.orderNo) {
+      await showDialog({ type: 'warn', title: 'OA 下载', message: 'OA 订单信息已失效，请刷新页面后重试。' });
+      return;
+    }
+    oaDownloading = true;
+    var btn = _oaBtn;
+    if (btn) { btn.disabled = true; btn.style.opacity = '.65'; }
+    try {
+      var params = new URLSearchParams();
+      params.set('id', oaCheck.requestId);
+      if (opt.kind === 'PI') {
+        var formInfo = await oaLoadFormInfo(oaCheck.requestId);
+        if (formInfo.orderNo && formInfo.orderNo !== oaCheck.orderNo) {
+          throw new Error('OA 订单编号不一致（' + formInfo.orderNo + '），已停止下载');
+        }
+        params.set('chqy', formInfo.chqy || '50');
+        params.set('ddbh', oaCheck.orderNo);
+        params.set('fplx', formInfo.fplx || '');
+        params.set('tag', '');
+        params.set('type', opt.type);
+      } else {
+        params.set('type', opt.type);
+      }
+      var api = opt.kind === 'PI' ? 'downloadPi' : 'downloadBpo';
+      var url = OA_ITS_BASE + '/api/gdw/other/saleOrder/' + api + '?' + params.toString();
+      var res = await gmHttp({
+        method: 'GET',
+        url: url,
+        headers: { token: OA_ITS_TOKEN },
+        responseType: 'blob',
+        timeout: 60000,
+      });
+      if (res.status !== 200) {
+        var detail = '';
+        try { detail = await oaBlobText(res.response); } catch (e) { /* 忽略 */ }
+        throw new Error('HTTP ' + res.status + (detail ? '：' + detail.slice(0, 200) : ''));
+      }
+      var blob = (res.response instanceof Blob) ? res.response : new Blob([res.response], { type: 'application/octet-stream' });
+      if (!blob || !blob.size) throw new Error('OA 返回了空文件');
+      var contentType = oaHeaderValue(res.responseHeaders, 'content-type') || blob.type || '';
+      if (contentType && !/octet-stream|pdf|officedocument|msword|zip/i.test(contentType)) {
+        var errText = await oaBlobText(blob);
+        throw new Error(errText ? ('OA 返回：' + errText.slice(0, 200)) : ('OA 返回内容不是文件（' + contentType + '）'));
+      }
+      var fallbackName = opt.kind + '-' + oaSafeFilename(oaCheck.orderNo) + '.' + opt.ext;
+      var filename = oaSafeFilename(oaFilenameFromHeaders(res.responseHeaders) || fallbackName) || fallbackName;
+      oaSaveBlob(win, blob, filename);
+    } catch (err) {
+      await showDialog({
+        type: 'error',
+        title: 'OA 下载失败',
+        message: '下载 ' + opt.label + ' 失败：' + ((err && err.message) ? err.message : String(err)),
+      });
+    } finally {
+      oaDownloading = false;
+      if (btn && btn.isConnected) {
+        btn.disabled = false;
+        btn.style.opacity = '';
+      }
+    }
+  }
+
+  function setupOaDownload(win, doc) {
+    if (!RESERVATION_RE.test(win.location.href)) return;
+    installOaDownloadCapture(win, doc);
+    if (win.__gnxOaDownloadReady) return;
+    win.__gnxOaDownloadReady = true;
+    var timer = null;
+    var run = function () {
+      if (timer) return;                       // 节流而不是防抖：页面持续变化时不把插入无限往后推
+      timer = win.setTimeout(function () {
+        timer = null;
+        applyOaDownload(win, doc).catch(function () {});
+      }, 60);
+    };
+    applyOaDownload(win, doc).catch(function () {});
+    new win.MutationObserver(run).observe(doc.body, { childList: true, subtree: true });
+  }
+
+  /* =========================================================================
    * 9. 设置面板（⚙）：每个功能一个开关，切换即生效
    * =======================================================================*/
 
@@ -2547,10 +3253,11 @@
         const w = document.getElementById('gnx-controls'); if (w) w.remove();
         const p = document.getElementById('gw-status-panel'); if (p) p.remove();
         cleanupStatusFilter(document);
-        applyWeekTooltip(window, document);
+        applyWeekTooltip(PAGE_WIN, document);
         restorePopups(document);
       } catch (e) { /* 忽略 */ }
       try { teardownCopyUpgrade(document); } catch (e) { /* 忽略 */ }
+      try { teardownOaDownload(); } catch (e) { /* 忽略 */ }
       try { removeSummaryBar(doc); } catch (e) { /* 忽略 */ }
       try { restoreWideWarehouseColumn(win); } catch (e) { /* 忽略 */ }
       ensureGearButton(win, doc);
@@ -2561,6 +3268,7 @@
     try { resyncReservation(); } catch (e) { /* 忽略 */ }
     try { applyMoveButtonPlacement(); } catch (e) { /* 忽略 */ }
     try { applyCopyUpgrade(win, doc); } catch (e) { /* 忽略 */ }
+    try { applyOaDownload(win, doc).catch(function () {}); } catch (e) { /* 忽略 */ }
     try { applyStockSummary(win, doc); } catch (e) { /* 忽略 */ }
     try { applyWideWarehouseColumn(win, doc); } catch (e) { /* 忽略 */ }
     ensureGearButton(win, doc);
@@ -2660,6 +3368,54 @@
         applyEverything(win, doc);
       });
       return row;
+    };
+
+    // OA 账号 / 密码输入块；密码默认 password，可勾选「显示密码」切到明文
+    const makeOaCredRow = () => {
+      const wrap = doc.createElement('div');
+      wrap.style.cssText = 'padding:11px 0 4px;border-bottom:1px solid #f3f4f6;';
+      const makeField = (labelText, key, type, placeholder, autocomplete) => {
+        const row = doc.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;gap:10px;margin-bottom:8px;';
+        const label = doc.createElement('span');
+        label.textContent = labelText;
+        label.style.cssText = 'flex:none;width:64px;color:#374151;';
+        const input = doc.createElement('input');
+        input.type = type;
+        input.value = String(S[key] || '');
+        input.placeholder = placeholder;
+        input.autocomplete = autocomplete;
+        input.style.cssText = 'flex:1;min-width:0;padding:6px 8px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;';
+        input.addEventListener('input', () => {
+          S[key] = (key === 'oa.username') ? input.value.trim() : input.value;
+          saveSettings();
+        });
+        row.appendChild(label); row.appendChild(input);
+        return { row: row, input: input };
+      };
+      const user = makeField('OA 账号', 'oa.username', 'text', 'OA 登录账号', 'off');
+      const pass = makeField('OA 密码', 'oa.password', 'password', 'OA 登录密码', 'new-password');
+      wrap.appendChild(user.row);
+      wrap.appendChild(pass.row);
+
+      const showRow = doc.createElement('label');
+      showRow.style.cssText = 'display:flex;align-items:center;gap:6px;margin:0 0 6px 74px;font-size:12px;color:#6b7280;cursor:pointer;user-select:none;';
+      const showCb = doc.createElement('input');
+      showCb.type = 'checkbox';
+      showCb.style.cssText = 'margin:0;accent-color:#409eff;';
+      const showText = doc.createElement('span');
+      showText.textContent = '显示密码';
+      showCb.addEventListener('change', () => {
+        pass.input.type = showCb.checked ? 'text' : 'password';
+      });
+      showRow.appendChild(showCb); showRow.appendChild(showText);
+      wrap.appendChild(showRow);
+
+      const hint = doc.createElement('div');
+      hint.textContent = '账号密码保存在本机浏览器，脚本更新后仍会保留；优先复用浏览器中的 OA 会话，只有会话过期时才自动登录刷新。';
+      hint.style.cssText = 'font-size:12px;color:#9ca3af;line-height:1.6;';
+      wrap.appendChild(hint);
+      return wrap;
     };
 
     const moduleHeader = (text, isFirst) => {
@@ -2781,11 +3537,16 @@
     sizeSel.addEventListener('change', () => {
       S.pageSize = sizeSel.value; saveSettings();
       // 允许切换后重新应用一次（旧实现用 Set 去重，一次页面只设一次）
-      window.__gwPageSizeDone = new Set();
-      try { if (typeof window.__gwReservationApply === 'function') window.__gwReservationApply(); } catch (e) { /* 忽略 */ }
+      PAGE_WIN.__gwPageSizeDone = new Set();
+      try { if (typeof PAGE_WIN.__gwReservationApply === 'function') PAGE_WIN.__gwReservationApply(); } catch (e) { /* 忽略 */ }
     });
     sizeRow.appendChild(sizeLabel); sizeRow.appendChild(sizeSel);
     body.appendChild(sizeRow);
+
+    // —— OA 下载 ——
+    body.appendChild(moduleHeader('OA 下载', false));
+    body.appendChild(showToggle('PI / BPO 下载', 'oa.download', '预留单详情在「复制」旁显示「下载」；只有 OA 搜索到该订单时才出现'));
+    body.appendChild(makeOaCredRow());
 
     // —— 挪库存 / 跨库挪单 ——
     body.appendChild(moduleHeader('挪库存 · 跨库挪单', false));
@@ -2849,15 +3610,19 @@
 
   // 面板可能开在 iframe 里：把改动广播出去，外层 / 内嵌页各自重新同步一次
   function notifyPeers(message) {
-    try { window.postMessage(message, '*'); } catch (e) { /* 忽略 */ }
+    const origin = String((PAGE_WIN.location && PAGE_WIN.location.origin) || '');
+    try { PAGE_WIN.postMessage(message, origin && origin !== 'null' ? origin : '*'); } catch (e) { /* 忽略 */ }
   }
-  window.addEventListener('message', (event) => {
+  PAGE_WIN.addEventListener('message', (event) => {
     const data = event.data;
     if (!data || typeof data !== 'object' || data.type !== 'gnx-toolbox-settings-changed') return;
+    const origin = String(event.origin || '');
+    if (origin && origin !== 'null' && PAGE_WIN.location.origin && origin !== PAGE_WIN.location.origin) return;
     if (data.settings) {
       Object.keys(DEFAULTS).forEach((k) => { if (data.settings[k] !== undefined) S[k] = data.settings[k]; });
     }
-    try { runOnce(window, document); } catch (e) { /* 忽略 */ }
+    try { runOnce(PAGE_WIN, document); } catch (e) { /* 忽略 */ }
+    try { applyOaDownload(PAGE_WIN, document).catch(function () {}); } catch (e) { /* 忽略 */ }
     try { applyMoveButtonPlacement(); } catch (e) { /* 忽略 */ }
   });
 
@@ -2890,12 +3655,12 @@
   const UPDATE_CHECK_INTERVAL = 24 * 60 * 60 * 1000;   // 自动检查最小间隔
   const UPDATE_TOAST_KEY = 'gnx_update_toast_version';  // 同一版本每次会话只提示一次
 
-  // @grant none 时拿不到 GM_*，但 GM_info 仍由油猴注入（官方文档明确）
+  // GM_info 由油猴注入（官方文档明确）
   const GM_INFO = (() => {
     try { return (typeof GM_info !== 'undefined') ? GM_info : null; } catch (e) { return null; }
   })();
   // ⚠ 兜底值：拿不到 GM_info（例如手动注入调试）时用，改版本号时与头部 @version 一起改
-  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.1.2';
+  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.1.3';
 
   let updateRun = null;       // 进行中的检查（Promise），防重复点击
   let updateResult = null;    // 本 frame 最近一次检查结果
@@ -2943,7 +3708,7 @@
         ctrl = new AbortController();
         timer = setTimeout(() => { try { ctrl.abort(); } catch (e) { /* 忽略 */ } }, timeoutMs || 12000);
       }
-      const res = await fetch(url, {
+      const res = await PAGE_WIN.fetch(url, {
         method: 'GET',
         mode: 'cors',
         cache: 'no-store',
@@ -3053,17 +3818,17 @@
   function broadcastUpdate(out) {
     const msg = { type: 'gnx-toolbox-update', version: out.remote, at: out.at };
     const targets = [];
-    try { targets.push(window.top); } catch (e) { /* 忽略 */ }
-    try { targets.push(window.parent); } catch (e) { /* 忽略 */ }
-    targets.forEach((t) => { try { if (t && t !== window) t.postMessage(msg, '*'); } catch (e) { /* 忽略 */ } });
+    try { targets.push(PAGE_WIN.top); } catch (e) { /* 忽略 */ }
+    try { targets.push(PAGE_WIN.parent); } catch (e) { /* 忽略 */ }
+    targets.forEach((t) => { try { if (t && t !== PAGE_WIN) t.postMessage(msg, '*'); } catch (e) { /* 忽略 */ } });
   }
 
-  window.addEventListener('message', (event) => {
+  PAGE_WIN.addEventListener('message', (event) => {
     const d = event.data;
     if (!d || typeof d !== 'object' || d.type !== 'gnx-toolbox-update' || !d.version) return;
     // 只认同源 frame 的消息（file:// / 沙箱页 origin 为 null，跳过校验）
     const origin = String(event.origin || '');
-    if (origin && origin !== 'null' && window.location.origin && origin !== window.location.origin) return;
+    if (origin && origin !== 'null' && PAGE_WIN.location.origin && origin !== PAGE_WIN.location.origin) return;
     S['update.latestVersion'] = String(d.version);
     if (d.at) S['update.lastCheckAt'] = Number(d.at);
     saveSettings();
@@ -3102,8 +3867,8 @@
     const d = doc || document;
     if (!version || !d.body) return;
     try {
-      if (sessionStorage.getItem(UPDATE_TOAST_KEY) === version) return;   // 本次会话已提示过
-      sessionStorage.setItem(UPDATE_TOAST_KEY, version);
+      if (PAGE_WIN.sessionStorage.getItem(UPDATE_TOAST_KEY) === version) return;   // 本次会话已提示过
+      PAGE_WIN.sessionStorage.setItem(UPDATE_TOAST_KEY, version);
     } catch (e) { /* 隐私模式：顶多每次多提示一遍 */ }
 
     const old = d.getElementById('gnx-update-toast');
@@ -3133,7 +3898,7 @@
     go.style.cssText = 'padding:5px 12px;border:none;background:#409eff;color:#fff;border-radius:6px;font-size:12px;cursor:pointer;';
     go.addEventListener('click', () => {
       host.remove();
-      openSettingsPanel(win || window, d);
+      openSettingsPanel(win || PAGE_WIN, d);
     });
     actions.appendChild(later); actions.appendChild(go);
     host.appendChild(title); host.appendChild(text); host.appendChild(actions);
@@ -3766,6 +4531,8 @@
       applyMoveButtonPlacement();
       // 预留单详情·「复制」升级为 复制主表/复制全部（预留单、实单备货）
       setupCopyUpgrade(win, doc);
+      // 预留单详情·OA 下载（PI/BPO）：仅在 OA 搜到该订单时显示「下载」
+      setupOaDownload(win, doc);
       // 关掉的功能立刻恢复原样
       resyncReservation();
     }
@@ -3793,5 +4560,5 @@
     scheduleAutoUpdateCheck(win, doc);
   }
 
-  start(window, document);
+  start(PAGE_WIN, PAGE_WIN.document);
 })();
