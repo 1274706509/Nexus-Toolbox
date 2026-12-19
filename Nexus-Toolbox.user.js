@@ -1,18 +1,20 @@
 // ==UserScript==
 // @name         Nexus Toolbox(For EU)
-// @name:zh-CN   Nexus Toolbox(For EU)
 // @namespace    goodwe.nexus.toolbox
-// @version      1.1.3
-// @description  右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在途·在制总可用量，可只统计GE仓库/仓库名称列加宽）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）、OA下载（预留单详情「复制」旁新增「下载」：配置 OA 账号密码后按订单编号精确搜索，搜到才显示，可选 PI/BPO 的 PDF/DOC；优先复用浏览器中的 OA 会话，仅在会话过期时才自动登录刷新，密码可切换明文；账号密码本地保存，脚本更新不丢失）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
-// @description:zh-CN 右下角 ⚙ 打开面板，每个功能都有独立开关，可即时开启/关闭（无需刷新）：库存可用量（自动选组织/自动筛可用量/排序优化/物料库存汇总：在库·在途·在制总可用量，可只统计GE仓库/仓库名称列加宽）、预留单（隐藏预留数量为0的行/悬停ISO周数/库存状态筛选/默认每页条数）、挪库存（挪用公共库存按钮，含创建→提交→跨库挪单→撤回→删除闭环）、跨库挪单（去除仓库必选限制）、新增预留单（「添加行Beta」：用库存可用量(page)接口跨仓库搜索并加明细行，库存组织可选；预留单/实单备货的「复制」升级为复制主表/复制全部）、OA下载（预留单详情「复制」旁新增「下载」：配置 OA 账号密码后按订单编号精确搜索，搜到才显示，可选 PI/BPO 的 PDF/DOC；优先复用浏览器中的 OA 会话，仅在会话过期时才自动登录刷新，密码可切换明文；账号密码本地保存，脚本更新不丢失）。设置存本地，并自动继承旧脚本原有设置；⚙ 面板内可「检查更新」，发现新版本一键拉起油猴安装页。
+// @version      1.1.5
+// @description  Nexus EU 常用增强工具：库存可用量、预留单、挪库存、新增预留单、OA 下载、发票明细、发票查询；各项功能可在 ⚙ 面板独立开关。
 // @author       Ryan
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzQwOWVmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsOCkgc2NhbGUoMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz48cGF0aCBkPSJNMTkuNCAxNWExLjY1IDEuNjUgMCAwIDAgLjMzIDEuODJsLjA2LjA2YTIgMiAwIDAgMSAwIDIuODMgMiAyIDAgMCAxLTIuODMgMGwtLjA2LS4wNmExLjY1IDEuNjUgMCAwIDAtMS44Mi0uMzMgMS42NSAxLjY1IDAgMCAwLTEgMS41MVYyMWEyIDIgMCAwIDEtMiAyIDIgMiAwIDAgMS0yLTJ2LS4wOUExLjY1IDEuNjUgMCAwIDAgOSAxOS40YTEuNjUgMS42NSAwIDAgMC0xLjgyLjMzbC0uMDYuMDZhMiAyIDAgMCAxLTIuODMgMCAyIDIgMCAwIDEgMC0yLjgzbC4wNi0uMDZhMS42NSAxLjY1IDAgMCAwIC4zMy0xLjgyIDEuNjUgMS42NSAwIDAgMC0xLjUxLTFIM2EyIDIgMCAwIDEtMi0yIDIgMiAwIDAgMSAyLTJoLjA5QTEuNjUgMS42NSAwIDAgMCA0LjYgOWExLjY1IDEuNjUgMCAwIDAtLjMzLTEuODJsLS4wNi0uMDZhMiAyIDAgMCAxIDAtMi44MyAyIDIgMCAwIDEgMi44MyAwbC4wNi4wNmExLjY1IDEuNjUgMCAwIDAgMS44Mi4zM0g5YTEuNjUgMS42NSAwIDAgMCAxLTEuNTFWM2EyIDIgMCAwIDEgMi0yIDIgMiAwIDAgMSAyIDJ2LjA5YTEuNjUgMS42NSAwIDAgMCAxIDEuNTEgMS42NSAxLjY1IDAgMCAwIDEuODItLjMzbC4wNi0uMDZhMiAyIDAgMCAxIDIuODMgMCAyIDIgMCAwIDEgMCAyLjgzbC0uMDYuMDZhMS42NSAxLjY1IDAgMCAwLS4zMyAxLjgyVjlhMS42NSAxLjY1IDAgMCAwIDEuNTEgMUgyMWEyIDIgMCAwIDEgMiAyIDIgMiAwIDAgMS0yIDJoLS4wOWExLjY1IDEuNjUgMCAwIDAtMS41MSAxeiIvPjwvZz48L3N2Zz4=
 // @match        https://crm.goodwe.com:2001/*
 // @run-at       document-idle
 // @grant        GM_xmlhttpRequest
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_deleteValue
 // @grant        unsafeWindow
 // @connect      oa.goodwe.com
 // @connect      its.goodwe.com
+// @connect      open.feishu.cn
 // @updateURL    https://cdn.jsdelivr.net/gh/1274706509/Nexus-Toolbox@main/Nexus-Toolbox.meta.js
 // @downloadURL  https://cdn.jsdelivr.net/gh/1274706509/Nexus-Toolbox@main/Nexus-Toolbox.user.js
 // ==/UserScript==
@@ -20,21 +22,14 @@
 (function () {
   'use strict';
 
-  // 新增 GM_xmlhttpRequest 权限后，油猴会把脚本放进沙箱运行。
-  // 页面级的 DOM / 请求 / 存储都显式走真实 window，避免原有 XHR/fetch/sessionStorage 钩子失效。
   const PAGE_WIN = (() => {
     try { return (typeof unsafeWindow !== 'undefined' && unsafeWindow) ? unsafeWindow : window; }
     catch (e) { return window; }
   })();
 
-  /* =========================================================================
-   * 0. 常量与设置
-   * =======================================================================*/
-
   const SETTINGS_KEY = 'goodwe_nexus_toolbox_settings';
   const LEGACY_KEY   = 'goodwe_gw_settings';   // 旧「Nexus tool」的设置键，用于一次性迁移
 
-  // 每个功能一个开关：true=启用
   const DEFAULTS = {
     enabled: true,                 // 总开关：关掉后脚本完全不介入页面（⚠ 齿轮仍保留，否则没法再打开）
     'stock.autoOrg': true,         // 库存可用量：自动选择库存组织
@@ -50,33 +45,30 @@
     'move.warehouseBypass': true,  // 跨库挪单：未选仓库免校验 + 去掉必填红星
     'create.addRowBeta': true,     // 新增预留单：「添加行Beta」（用 page 接口跨仓库加明细行）
     'copy.upgrade': true,          // 预留单/实单备货：「复制」升级为 复制主表/复制全部
+    'res.invoice': true,           // 预留单详情：「发票明细」标签页
+    'invoice.query': true,         // CRM 左侧菜单：「发票查询」（飞书文档搜索与下载）
     'oa.download': true,           // 预留单详情：OA 下载（PI/BPO），仅在 OA 搜索到该订单时显示
     'oa.username': '',             // OA 登录账号（与设置一起存本地，脚本更新后仍保留）
     'oa.password': '',             // OA 登录密码（与设置一起存本地，脚本更新后仍保留）
     'update.autoCheck': true,      // 启动时自动检查更新（每 24h 最多一次）
-    // —— 参数项（非开关，不在面板里暴露） ——
     'update.lastCheckAt': 0,       // 上次检查更新时间戳
     'update.latestVersion': '',    // 上次查到的远端版本（用来点 ⚙ 红点 / 跨页面提示）
     orgName: 'GoodWe Europe GmbH',
     betaOrgCode: '',                // 添加行Beta 上次选的库存组织 code；空 = 未选择（不按名称/旧 code 猜默认）
-    availMin: '1',
-    availMax: '999999',
     defaultMaterial: 'NBG8000-07-00P',
     pageSize: '50',
   };
 
   function loadSettings() {
     const out = Object.assign({}, DEFAULTS);
-    // 迁移旧设置（同名参数 + 旧开关名映射到新的模块化键名）
     try {
       const raw = PAGE_WIN.localStorage.getItem(LEGACY_KEY);
       if (raw) {
         const old = JSON.parse(raw) || {};
         if (old.autoFilter !== undefined) out['stock.autoFilter'] = !!old.autoFilter;
         if (old.globalSort !== undefined) out['stock.sortOptimize'] = !!old.globalSort;
-        // 旧键 showZeroQty 语义相反：展示0行 == 不隐藏0行
         if (old.showZeroQty !== undefined) out['res.hideZeroQty'] = !old.showZeroQty;
-        ['orgName', 'availMin', 'availMax', 'defaultMaterial', 'pageSize'].forEach((k) => {
+        ['orgName', 'defaultMaterial', 'pageSize'].forEach((k) => {
           if (old[k] !== undefined) out[k] = old[k];
         });
       }
@@ -99,21 +91,12 @@
 
   const featureOn = (k) => !!S.enabled && !!S[k];
 
-  /* =========================================================================
-   * 1. 通用工具
-   * =======================================================================*/
-
   const API_BASE  = 'https://crm.goodwe.com:2001/admin-api';
   const TENANT_ID = '1';
   const MAX_OFFER = '9999999';    // 可用量筛选上界（与抓包一致）
+  const STOCK_FILTER_MIN = '1';       // 自动筛选可用量固定下界，不再由用户配置
+  const STOCK_FILTER_MAX = '999999';  // 自动筛选可用量固定上界
 
-  /* ---- 库存组织（orgCode → 名称）：运行时动态获取 ----
-   * 「库存组织编码」下拉的选项来自系统字典 crm_sales_organization，组织会调整，
-   * 因此不把 code/名称固化在脚本里。每次用到时直接请求当前字典；取不到就报错，
-   * 不再回退旧缓存、旧 code 或全局默认组织。
-   * 订单相关操作（挪用公共库存）默认使用订单自身的 salesOrganization，
-   * 弹窗里允许手动切换其他组织。
-   */
   const ORG_DICT_TYPE = 'crm_sales_organization';
   let orgOptionsLoading = null;
 
@@ -161,7 +144,6 @@
     el.dispatchEvent(new win.MouseEvent('click', { bubbles: true, cancelable: true, view: win }));
   }
 
-  // 给受控 input 赋值（绕过 Vue 的 value 拦截）
   function setInputValue(win, input, value) {
     const setter = Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, 'value').set;
     setter.call(input, value);
@@ -179,13 +161,11 @@
   function todayStr() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
   function newReservationNo() { return 'TS' + Date.now(); }
 
-  // 库存行的 expectStockTime 可能是 epoch 毫秒数，转成 YYYY-MM-DD
   function fmtDate(v) {
     if (v == null || v === '') return null;
     if (typeof v === 'number') { const d = new Date(v); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
     return String(v);
   }
-  // 仅当值为非空字符串时才返回，否则 null（避免把数量/数字误当单号）
   function strOrNull(v) { return (typeof v === 'string' && v.trim() !== '') ? v : null; }
 
   function decodeStored(key) {
@@ -194,7 +174,6 @@
       if (!value) return '';
       const raw = value.v;
       if (typeof raw !== 'string') return raw == null ? '' : String(raw);
-      // 正常是 JSON 字符串（带引号）；页面刷新 token 的瞬间也可能直接存明文
       try { return JSON.parse(raw); } catch (e) { return raw; }
     } catch (e) { return ''; }
   }
@@ -210,9 +189,6 @@
     } catch (e) { return ''; }
   }
 
-  // 统一请求：走页面原生 fetch（同源，自动带 Cookie / Origin / Referer）
-  // 页面会在后台刷新 token；刷新瞬间脚本可能拿到旧 token 而收到 401。
-  // GET 请求遇到 401 时等 500ms 重新取一次 token 再试，避免汇总偶发不出来。
   async function api(method, path, body, retried) {
     const headers = {
       Authorization: 'Bearer ' + getAccessToken(),
@@ -238,10 +214,6 @@
   const TARGET_RE      = /stock-availability/;          // 库存可用量页
   const RESERVATION_RE = /crm\/reservation\/detail\//;  // 预留单详情页
   const CREATE_RE      = /crm\/reservation\/(create|edit)\b/;  // 新增/编辑预留单页（含「添加行」）
-
-  /* =========================================================================
-   * 2. 静默层：临时隐藏所有会弹出的浮层（自动化过程不可见）
-   * =======================================================================*/
 
   const HIDE_CSS = [
     '.el-select-dropdown, .el-popper, .el-overlay, .el-dialog {',
@@ -269,17 +241,12 @@
     if (style) style.remove();
   }
 
-  // 放行窗口内不得把「跨库挪单」弹窗一起藏掉（否则自动化会把用户正在用的弹窗弄没）
   function setBypassActive(on) {
     PAGE_WIN.__gwBypassActive = !!on;
     const style = document.getElementById('gw-silent-style');
     if (style) style.textContent = silentCss(!on);
   }
   setBypassActive(false);
-
-  /* =========================================================================
-   * 3. 库存可用量：排序优化（按预计入库时间整体重排）
-   * =======================================================================*/
 
   function installGlobalArrivalSort(win, doc) {
     if (win.__gwGlobalArrivalSort) return win.__gwGlobalArrivalSort;
@@ -336,7 +303,6 @@
     }
 
     function render() {
-      // 只在库存可用量路由改写表格；进入其它页面（如预留单详情）后不得污染其数据
       if (!TARGET_RE.test(win.location.href)) return;
       if (!featureOn('stock.sortOptimize')) return;
       if (!state.active || !state.rows.length) return;
@@ -357,12 +323,10 @@
         const tr = bodyRows[index]; if (!tr) return;
         columns.forEach((column, colIndex) => {
           if (!column.prop) return;
-          // 类名优先定位（抗列拖拽/隐藏）；类名缺失才退回表头序号
           const cell = (column.cls && tr.querySelector('.' + column.cls)) || tr.children[colIndex];
           const content = cell?.querySelector('.cell');
           if (content) {
             const nextValue = formatValue(column.prop, row);
-            // 只有内容确实变化时才写 DOM，避免 MutationObserver 自己触发无限重绘
             if (content.textContent !== nextValue) content.textContent = nextValue;
           }
         });
@@ -420,8 +384,6 @@
         return `${parsed.pathname}?${parsed.searchParams.toString()}`;
       } catch (e) { return String(url); }
     };
-    // 判断是否带筛选条件（而非页面默认的全量查询）。只有带筛选的查询才值得自动重排，
-    // 否则页面首次/重开的默认查询会触发“全量拉取整个数据集”，导致极慢。
     const hasFilters = (url) => {
       try {
         const p = new URL(url, win.location.origin);
@@ -437,12 +399,8 @@
         state.baseUrl = url;
         state.queryKey = nextQueryKey;
         if (changed) {
-          // 重置排序状态，等待新的结果再重排
           state.active = false;
           state.rows = [];
-          // 仅在「带筛选条件」的查询（用户/自动化搜索）时自动重新加载并排序；
-          // 页面默认的无筛选查询不自动全量加载（交给自动化去设置筛选后触发），
-          // 自动化运行期间也无需重复触发（自动化自身会 activate）。
           if (hasFilters(url) && !(win.__gwFilterState && win.__gwFilterState.running)) {
             state.activate();
           }
@@ -480,10 +438,6 @@
     return state;
   }
 
-  /* =========================================================================
-   * 4. 库存可用量：自动选组织 / 自动筛可用量
-   * =======================================================================*/
-
   function initializeMaterialNo(win, doc) {
     const input = [...doc.querySelectorAll('input')]
       .find((item) => item.placeholder === '请输入物料编码');
@@ -516,8 +470,8 @@
 
     const minInput = await waitFor(win, () => [...doc.querySelectorAll('input[placeholder="最小值"]')].find(visible));
     const maxInput = await waitFor(win, () => [...doc.querySelectorAll('input[placeholder="最大值"]')].find(visible));
-    setInputValue(win, minInput, S.availMin);
-    setInputValue(win, maxInput, S.availMax);
+    setInputValue(win, minInput, STOCK_FILTER_MIN);
+    setInputValue(win, maxInput, STOCK_FILTER_MAX);
 
     const popup = minInput.closest('.el-popper') || minInput.parentElement?.parentElement;
     const confirm = [...(popup || doc).querySelectorAll('button')]
@@ -526,7 +480,6 @@
     click(win, confirm);
   }
 
-  // 在指定 window/document 内执行一次静默自动化
   async function runAutomation(win, doc, state) {
     if (win.__gwFilterState !== state) return;
     state.running = true;
@@ -562,24 +515,6 @@
     }
   }
 
-  /* =========================================================================
-   * 4.5 库存可用量：物料库存汇总（在库 / 在制 / 在途）
-   *
-   * 需求：用户主动点击「搜索」后，在界面上汇总该物料在当前「库存组织编码」
-   * 下的三个总可用量：在库、在途、在制。只保留三个数字，其余信息不展示。
-   *
-   * 实现要点：
-   *   1) 数据源：/crm/stock-availability/page（type IN 在库/在途/在制），
-   *      每页 200 条逐页拉全，不依赖当前表格的类型/可用量筛选与分页；
-   *   2) 库存组织：跟随页面上「库存组织编码」的当前选择 —— 名称经
-   *      crm_sales_organization 字典换成 code；页面自身搜索请求里的
-   *      orgCode 作为兜底（字典名称重复时优先用页面实际请求的组织）；
-   *   3) 口径：只统计 availability > 0 的行（与「自动筛选可用量」1~999999
-   *      的可见口径一致，负可用量不计入）；
-   *   4) 「只展示GE仓库库存」（默认开）：剔除仓库名称不含「GE」的仓库；
-   *   5) 展示：搜索表单「导出」按钮右侧的一行「汇总 在库/在途/在制」，字号与页面一致。
-   * =======================================================================*/
-
   const SUMMARY_ID = 'gnx-stock-summary';
   const SUMMARY_TYPES = ['在库', '在途', '在制'];
 
@@ -601,7 +536,6 @@
     return new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 }).format(v);
   }
 
-  // 读取页面上的「物料编码 / 库存组织编码」当前值（每轮重读，兼容 Vue 重渲染）
   function readStockForm(doc) {
     const input = [...doc.querySelectorAll('input')]
       .find((item) => item.placeholder === '请输入物料编码');
@@ -611,8 +545,6 @@
     const select = formItem ? formItem.querySelector('.el-select') : null;
     let orgName = '';
     if (select) {
-      // 已选项：Element Plus 各版本可能放在 .el-select__placeholder（无 is-transparent）
-      // 或其它 .el-select__selected-item 里；输入框壳/占位文案都排除掉。
       const texts = [...select.querySelectorAll('.el-select__selected-item')]
         .filter((item) => !item.classList.contains('is-transparent'))
         .map((item) => item.textContent.trim())
@@ -622,13 +554,11 @@
     return { input: input, materialNo: materialNo, orgName: orgName };
   }
 
-  // 组织名称 → orgCode：字典精确匹配；名称重复 / 字典取不到时用页面请求兜底
   async function resolveSummaryOrg(state, orgName, materialNo) {
     if (!state.orgOptions) {
       try { state.orgOptions = await fetchOrgOptions(); } catch (e) { state.orgOptions = null; }
     }
     const options = state.orgOptions || [];
-    // 兜底只认「同一个物料」的页面请求，避免物料换了还沿用上一次搜索的组织
     const last = state.lastReq && state.lastReq.materialNo === materialNo ? state.lastReq : null;
     if (!orgName) return last ? last.orgCode : '';
     const hits = options.filter((o) => o.name === orgName);
@@ -637,7 +567,6 @@
       if (last && hits.some((o) => o.code === last.orgCode)) return last.orgCode;
       return hits[0].code;
     }
-    // 字典里没有同名项：只有页面请求确实用的这个组织名称时才沿用它的 code
     if (last && orgNameOf(last.orgCode, options) === orgName) return last.orgCode;
     return '';
   }
@@ -657,7 +586,6 @@
     return API_BASE + '/crm/stock-availability/page?' + parts.join('&');
   }
 
-  // 拉全该物料在指定组织下的 在库/在途/在制 行
   async function fetchSummaryRows(orgCode, materialNo, seq, state) {
     const rows = [];
     let total = Infinity;
@@ -673,8 +601,6 @@
     return rows;
   }
 
-  // 一次遍历同时算出「仅GE仓库」和「全部仓库」两套汇总：
-  // 用户切换「只展示GE仓库库存」时直接换显示，不再重新请求/计算
   function summarizeStockRows(rows) {
     const ge = { '在库': 0, '在制': 0, '在途': 0 };
     const all = { '在库': 0, '在制': 0, '在途': 0 };
@@ -697,7 +623,6 @@
     }) || null;
   }
 
-  // 汇总栏：放在搜索表单「导出」按钮右侧，与按钮同一行并垂直居中
   function ensureSummaryBar(win, doc) {
     const existing = doc.getElementById(SUMMARY_ID);
     if (existing && existing.isConnected) return existing;
@@ -725,7 +650,6 @@
         return bar;
       }
     }
-    // 兜底：搜索表单结构变化时，仍放在明细表上方
     const table = findStockTable(doc);
     if (!table || !table.parentNode) return null;
     table.parentNode.insertBefore(bar, table);
@@ -737,7 +661,6 @@
     if (bar) bar.remove();
   }
 
-  // 只改三个数字；值相同时不写 DOM，避免 MutationObserver 自己触发重绘
   function renderSummaryValues(win, doc, state) {
     if (!state.data) return;
     const bar = ensureSummaryBar(win, doc);
@@ -750,7 +673,6 @@
     });
   }
 
-  // 表单被用户改动 / 开始新一轮搜索：作废旧结果并收起汇总栏
   function invalidateSummary(win, doc) {
     const state = summaryState(win);
     state.seq++;
@@ -758,7 +680,6 @@
     removeSummaryBar(doc);
   }
 
-  // 用户点「搜索」后执行一次：拉全数据，同时算好 GE / 全部两套汇总并缓存
   async function runSummarySearch(win, doc) {
     if (!TARGET_RE.test(win.location.href) || !featureOn('stock.summary')) return;
     const state = summaryState(win);
@@ -772,7 +693,6 @@
     try {
       const rows = await fetchSummaryRows(orgCode, materialNo, seq, state);
       if (seq !== state.seq || !rows) return;
-      // 请求期间用户又改了表单：丢弃本次结果
       const nowForm = readStockForm(doc);
       if (nowForm.materialNo !== materialNo || nowForm.orgName !== form.orgName) return;
       const totals = summarizeStockRows(rows);
@@ -789,13 +709,10 @@
     }
   }
 
-  // 只认用户对原生「搜索」按钮的真实点击（isTrusted）：
-  // 脚本自动填值、自动搜索、以及输入框实时输入都不会触发计算。
   function installSummaryTrigger(win, doc, state) {
     if (state.installed) return;
     state.installed = true;
 
-    // 记录页面自身搜索请求里的 orgCode/materialNo，组织字典取不到时兜底
     const originalOpen = win.XMLHttpRequest.prototype.open;
     win.XMLHttpRequest.prototype.open = function (...args) {
       try {
@@ -825,18 +742,14 @@
       if (!event.isTrusted) return;
       if (isSearchButton(event.target)) {
         invalidateSummary(win, doc);
-        // 等页面先处理完本次点击，再读表单里的最终值
         win.setTimeout(() => { runSummarySearch(win, doc).catch(() => {}); }, 0);
         return;
       }
-      // 点汇总栏本身（看数字）不能把汇总弄没
       if (event.target && event.target.closest && event.target.closest('#' + SUMMARY_ID)) return;
-      // 只认「重置」；导出等按钮不改变查询条件，不应收起汇总
       const btn = event.target && event.target.closest ? event.target.closest('button') : null;
       if (btn && (btn.innerText || '').trim() === '重置') invalidateSummary(win, doc);
     }, true);
 
-    // 物料编码变化（含清除按钮）：立即收起旧结果
     doc.addEventListener('input', (event) => {
       const target = event.target;
       if (target && target.matches && target.matches('input[placeholder="请输入物料编码"]')) {
@@ -844,7 +757,6 @@
       }
     }, true);
 
-    // 库存组织变化：收起旧结果
     doc.addEventListener('change', (event) => {
       const target = event.target;
       const item = target && target.closest ? target.closest('.el-form-item') : null;
@@ -852,7 +764,6 @@
     }, true);
   }
 
-  // 对外入口：安装一次性的搜索触发器；已有结果且表单没变时只刷新显示
   function applyStockSummary(win, doc) {
     if (!TARGET_RE.test(win.location.href) || !featureOn('stock.summary')) {
       removeSummaryBar(doc);
@@ -869,12 +780,6 @@
     renderSummaryValues(win, doc, state);
   }
 
-  /* =========================================================================
-   * 4.6 库存可用量：放宽「仓库名称」列
-   *   直接改 Element Plus Table 组件里的列宽并 doLayout()，让组件自己重算
-   *   colgroup / 表格总宽 / 单元格宽度；DOM 上硬改会被下一次 layout 覆盖。
-   * =======================================================================*/
-
   const WAREHOUSE_COL_WIDTH = 280;
 
   function findStockTableComponent(win, doc) {
@@ -887,7 +792,6 @@
       }
       win.__gnxStockTableComp = null;
     }
-    // 找不到时限流，避免每个 DOM mutation 都深遍历一次
     if (win.__gnxStockTableScanAt && Date.now() - win.__gnxStockTableScanAt < 1000) return null;
     win.__gnxStockTableScanAt = Date.now();
 
@@ -966,20 +870,14 @@
     const orig = comp.__gnxWarehouseWidth;
     const target = Math.max(WAREHOUSE_COL_WIDTH, orig);
     const width = Number(col.width) || 0;
-    // 只处理「原始宽度」和「目标宽度」；用户手动拖到其它宽度时尊重用户
     if (width !== orig && width !== target) return;
     if (width === target && Number(col.realWidth) === target) return;
     col.width = target;
     relayoutStockTable(comp);
   }
 
-  /* =========================================================================
-   * 5. 预留单详情：预计入库时间悬停显示 ISO 周数
-   * =======================================================================*/
-
   const WEEK_TEXT = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
-  // yyyy-MM-dd → ISO8601 周数信息
   function getWeekInfo(dateStr) {
     const [year, month, day] = dateStr.split('-').map(Number);
     const date = new Date(Date.UTC(year, month - 1, day));
@@ -996,12 +894,10 @@
     return `${isoYear}年第${weekNum}周 ${WEEK_TEXT[date.getUTCDay()]}`;
   }
 
-  // 只处理「预计入库时间」列：按表头文字定位列（每次重扫，兼容列拖拽/隐藏），为单元格写入悬停提示
   function applyWeekTooltip(win, doc) {
     if (!RESERVATION_RE.test(win.location.href)) return;
 
     if (!featureOn('res.weekTooltip')) {
-      // 关闭时：只摘掉我们自己写上去的那部分
       doc.querySelectorAll('td[data-gnx-week]').forEach((td) => {
         td.removeAttribute('title');
         td.removeAttribute('data-gnx-week');
@@ -1025,7 +921,6 @@
     });
   }
 
-  // 为预留单详情建立一次性的扫表监听：初次 + DOM 变化（排序/筛选/分页/数据刷新）后防抖重扫
   function setupWeekTooltips(win, doc) {
     if (win.__gwWeekTooltipsReady) return;
     if (!RESERVATION_RE.test(win.location.href)) return;
@@ -1040,22 +935,13 @@
     }).observe(doc.body, { childList: true, subtree: true });
   }
 
-  /* =========================================================================
-   * 6. 预留明细：库存状态客户端筛选 + 隐藏预留数量为0的行 + 默认每页条数
-   * =======================================================================*/
-
   function findReservationTable(doc) {
-    // 预留明细标签页的表：同时含「国际仓库」与「库存状态」
     return [...doc.querySelectorAll('.el-table')].find((t) => {
       const ths = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
       return ths.includes('国际仓库') && ths.includes('库存状态');
     });
   }
 
-  // 列定位：表头文字 → { index, cls, hidden }。
-  // ⚠ 列顺序与显隐由用户在页面上控制（Element Plus 支持拖拽表头、列设置），
-  //    固定下标会串列：例如隐藏「批次号」后 cells[9] 变成「创建人」，把姓名当批次号提交。
-  //    统一用「表头文字 → el-table_N_column_M 类名」定位，类名缺失时才退回表头序号。
   const COLUMN_MAP_CACHE = new WeakMap();   // .el-table 根元素 → { sig, map }
 
   function tableRoot(el) {
@@ -1090,13 +976,11 @@
     return col ? col.index : -1;
   }
 
-  // 用列类名（el-table_N_column_M）定位单元格，避免列拖拽/隐藏导致串列
   function cellClass(table, text) {
     const col = columnMap(table).get(text);
     return col ? col.cls : '';
   }
 
-  // 取某列的单元格：类名优先（抗拖拽/隐藏），退化到表头序号
   function cellOf(table, tr, text) {
     const col = columnMap(table).get(text);
     if (!col) return null;
@@ -1112,7 +996,6 @@
     return td ? td.innerText.replace(/\s+/g, ' ').trim() : '';
   }
 
-  // 行长显隐：同时考虑「库存状态」筛选 与 「预留数量为0」隐藏
   function applyRowVisibility(win, table) {
     const statusCls = cellClass(table, '库存状态');
     const qtyCls = cellClass(table, '预留数量');
@@ -1129,7 +1012,6 @@
     });
   }
 
-  // 关闭「库存状态筛选」时：移除注入的筛选入口，并把列名文本还原
   function cleanupStatusFilter(doc) {
     if (typeof PAGE_WIN.__gwStatusAllowed !== 'undefined') PAGE_WIN.__gwStatusAllowed = null;
     const panel = doc.getElementById('gw-status-panel');
@@ -1153,7 +1035,6 @@
     const cell = th.querySelector('.cell') || th;
     let cfs = th.querySelector('.column-filter-sort');
     if (!cfs) {
-      // 严格复刻原生筛选列：column-filter-sort + 标签 span，避免图标污染列名
       cfs = doc.createElement('div');
       cfs.className = 'column-filter-sort';
       cfs.setAttribute('filterable', 'true');
@@ -1223,14 +1104,9 @@
     setTimeout(() => doc.addEventListener('click', onDoc, true), 0);
   }
 
-  // 判断分页控件是否属于指定表格所在的标签页容器。
-  // 关键：不能用「沿表格向上找第一个 el-pagination」——预留单详情的两张表在同一个
-  // el-tabs__content 下（预留单明细在前、预留明细在后），向上冒泡时先撞到的是
-  // 「预留单明细」分页；标签切换动画期间两张表同时可见，于是会把条数错设到预留单明细上。
   function belongsToTablePane(pag, table) {
     const pane = table.closest('.el-tab-pane');
     if (pane) return !!pane.contains(pag);
-    // 非标签页结构：退回到「表格与分页同处一个只含单个分页的容器」
     let node = table.parentElement;
     for (let i = 0; i < 6 && node; i++) {
       const pags = [...node.querySelectorAll('.el-pagination')].filter((p) => !p.closest('.el-table'));
@@ -1240,7 +1116,6 @@
     return true;
   }
 
-  // 找出属于指定表格所在标签页的分页控件（排除嵌套表格内部的分页）
   function pickPaginatorsIn(node, table) {
     const pane = table.closest('.el-tab-pane');
     return [...node.querySelectorAll('.el-pagination')]
@@ -1248,12 +1123,6 @@
       .filter((p) => !pane || p.closest('.el-tab-pane') === pane);
   }
 
-  // 找到与指定表格关联的分页控件。
-  // ⚠ 不能用「向上冒泡、遇到第一个 el-pagination 就返回」：预留单详情的两张表同处一个
-  // el-tabs__content（预留单明细在前、预留明细在后），冒泡到 el-tabs__content 时会先撞上
-  // 「预留单明细」的分页；而标签切换动画期间两张表同时可见，于是条数会被错设到预留单明细上。
-  // 正确做法：向上逐层找「恰好只有一个分页」的容器（= 该表格自己的分页区），
-  // 只有分页已被拆到更外层时才退回更靠上的兄弟容器。
   function findTablePagination(table) {
     let node = table;
     let fallback = null;
@@ -1268,10 +1137,6 @@
     return fallback;
   }
 
-  // 无感设置默认每页条数：仅处理「预留明细」表格关联的分页，不影响页面上的其它分页（如预留单明细）。
-  // 通过 hidePopups 隐藏所有浮层，因此打开下拉/点击选项的过程用户肉眼不可见。
-  // 幂等策略：以「分页控件元素」为标识记一次（表格/分页被重建 = 换了新元素 = 重新设一次），
-  // 所以每次打开或切回预留明细都能拿到 50 条/页，而用户在同一实例里的手动修改会被尊重。
   async function setDefaultPageSize(win, doc, want, table) {
     try {
       const target = String(want) + '条/页';
@@ -1295,7 +1160,6 @@
             click(win, opt);
             await sleep(win, 260);
           } else {
-            // 没找到目标选项（下拉已在别处打开/被静默层挡住）：撤掉本次标记，交给下一轮重试
             win.__gwPageSizeDone.delete(pag);
             doc.body.click();
           }
@@ -1323,7 +1187,6 @@
     if (!findReservationTable(doc)) return;
     win.__gwReservationReady = true;
     win.__gwReservationApply = () => applyReservationFeatures(win, doc);
-    // 防抖：等 Vue 渲染稳定后再一次性刷新，避免与排序重渲染竞态
     let timer = null;
     const debouncedApply = () => {
       if (timer) win.clearTimeout(timer);
@@ -1334,22 +1197,20 @@
     new win.MutationObserver(debouncedApply).observe(doc.body, { childList: true, subtree: true });
   }
 
-  // 「预留明细」标签页是否处于激活态（按钮只属于这个标签页）
   function isDetailTabActive() {
+    if (document.querySelector('.el-tabs.detail-tabs.gnx-invoice-mode')) return false;
     const tab = Array.from(document.querySelectorAll('.el-tabs__item')).filter(function (t) {
       return (t.innerText || '').trim() === '预留明细';
     })[0];
     return !!tab && tab.className.toString().indexOf('is-active') >= 0;
   }
 
-  // 「延期释放」按钮是否在 DOM 里（与「挪用公共库存」同一个容器）
   function hasDeferReleaseButton() {
     return Array.from(document.querySelectorAll('button')).some(function (b) {
       return (b.innerText || '').trim() === '延期释放';
     });
   }
 
-  // 关闭某个预留明细功能后，立即把页面恢复成“没被改过”的样子
   function resyncReservation() {
     const doc = document;
     if (S.enabled && featureOn('res.statusFilter') && featureOn('res.weekTooltip')) return;
@@ -1358,10 +1219,6 @@
     const table = findReservationTable(doc);
     if (table) applyRowVisibility(PAGE_WIN, table);
   }
-
-  /* =========================================================================
-   * 7. 「挪用公共库存」（原「Goodwe Nexus：挪库存」）
-   * =======================================================================*/
 
   function getQtyInput() { return document.getElementById('gnx-apply-qty'); }
   function setQtyInput(v) { const el = getQtyInput(); if (el) el.value = (v == null ? '' : String(v)); }
@@ -1377,15 +1234,8 @@
     return m ? m[1] : null;
   }
 
-  // ---------------- 预留类型（reservationType）前置校验 ----------------
-  // 「挪用公共库存」只对「预留单」（reservationType === 1）成立；其它类型（工厂单/实单备货/
-  // 退换货借机…）点了直接报错，不再走下去建单。来源与页面自身一致：
-  // GET /admin-api/crm/order/get?id=<详情页 url 上的订单 id> → data.reservationType
   const RESERVATION_TYPE_OK = 1;     // 1=预留单（crm_reservation_type 字典）
 
-  // ---------------- 源预留单 ----------------
-  // 一次取全量订单数据：预留类型校验、销售组织（salesOrganization）都以这份数据为准。
-  // 不再为了「类型」单独取一次、再在别处用默认组织去猜。
   async function getSrcOrder() {
     const srcId = getSrcOrderId();
     if (!srcId) throw new Error('无法从地址栏解析源订单 id');
@@ -1394,7 +1244,6 @@
     return order;
   }
 
-  // 把类型编号翻成中文（crm_reservation_type 字典，如 1=预留单、2=工厂单），拿不到就退回编号
   let _resTypeLabels = null;
   async function reservationTypeText(type) {
     if (type == null || type === '') return '未知';
@@ -1411,7 +1260,6 @@
     return label ? label + '(' + type + ')' : String(type);
   }
 
-  // 取产品信息（物料名称 productDesc、模型、质保）
   async function getProductInfo(materialNo) {
     const url = API_BASE + '/crm/product-v2/fuzzy-page?keyword=' + encodeURIComponent(materialNo) + '&pageNo=1&pageSize=20&countryCode=DE';
     const j = await api('GET', url);
@@ -1426,10 +1274,6 @@
     };
   }
 
-  // ---------------- 定位“预留明细”表（带选择框的那张） ----------------
-  // 判据：详情页里只有「预留明细」带「国际仓库」列（上面那张「预留单明细」没有），
-  // 所以认这一个表头就够，不必再靠 cells[0..3] 的固定下标猜。
-  // 兜底：万一「国际仓库」列被隐藏，退到「预留单明细号 + 预留数量」两列同时存在。
   const DETAIL_TABLE_HEADER = '国际仓库';
 
   function findDetailBody() {
@@ -1447,7 +1291,6 @@
       || pick((map) => map.has('预留单明细号') && map.has('预留数量'));
   }
 
-  // 勾选列：按 Element Plus 的 selection 列类名定位，列被挪走也不会读错
   function isRowChecked(tr) {
     const selectionTd = tr.querySelector('td.el-table-column--selection')
       || Array.from(tr.children).find((td) => td.querySelector('.el-checkbox, input[type=checkbox]'));
@@ -1458,19 +1301,6 @@
     return cb.className && cb.className.toString().indexOf('is-checked') >= 0;
   }
 
-  /* =========================================================================
-   * 6.5 自绘对话框（替代原生 alert）
-   *   为什么不用原生 alert：
-   *   1) 用户勾选「阻止此页面创建更多对话框」后，alert 会被静默吞掉——校验提示
-   *      无声消失，而挪用库存是写操作（建单→提交→挪单→撤回→删除），不能没有反馈；
-   *   2) 后台标签页/失焦状态下 alert 也会被浏览器抑制；
-   *   3) 原生弹窗标题栏是 crm.goodwe.com 的域名，4 步操作要弹好几次，观感也差。
-   *   ⚠ 语义必须保持「阻塞」：调用处一律 `await showDialog(...)`。
-   *      以「挪库成功」为例，原代码靠 alert 阻塞来保证 refreshPageData() 一定在用户
-   *      确认之后才执行；换成自动消失的 toast 会让表格在用户看清结果前就被重建。
-   *   样式直接复用页面的 Element Plus 变量，尽量与原生弹窗一致。
-   * =======================================================================*/
-
   const MODAL_ICONS = {
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
     success: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
@@ -1480,8 +1310,6 @@
   const MODAL_TITLES = { info: '提示', success: '成功', warn: '注意', error: '操作失败' };
   const MODAL_COLORS = { info: '#409eff', success: '#67c23a', warn: '#e6a23c', error: '#f56c6c' };
 
-  // 对话框自己的样式：同时带上 !important，保证不被静默层（.el-select-dropdown /
-  // .el-popper / .el-overlay）的 visibility:hidden 连坐
   function ensureDialogStyle(doc) {
     if (doc.getElementById('gnx-dialog-style')) return;
     const style = doc.createElement('style');
@@ -1532,9 +1360,6 @@
     (doc.head || doc.documentElement).appendChild(style);
   }
 
-  // 自绘对话框（Promise 版）：resolve(true)=确认，resolve(false)=取消/点遮罩/关闭
-  //   opts = { message, type: 'info'|'success'|'warn'|'error', title, confirmText, cancelText }
-  //   只传 message 时等价于原来的 alert()：只有标题、正文和「确定」。
   function showDialog(opts) {
     const o = (typeof opts === 'string') ? { message: opts } : (opts || {});
     const type = MODAL_TITLES[o.type] ? o.type : 'info';
@@ -1598,7 +1423,6 @@
       ok.textContent = o.confirmText || '确定';
       ok.addEventListener('click', function () { finish(true); });
 
-      // 遮罩点击 = 取消；有确认无取消时点遮罩等同关闭
       host.addEventListener('mousedown', function (e) { if (e.target === host) finish(false); });
       close.addEventListener('click', function () { finish(false); });
 
@@ -1613,21 +1437,16 @@
       host.appendChild(box);
       (doc.body || doc.documentElement).appendChild(host);
 
-      // 焦点留在宿主上，避免 Enter 被页面其它监听吃掉
       host.tabIndex = -1;
       try { host.focus({ preventScroll: true }); } catch (e) { /* 忽略 */ }
       doc.addEventListener('keydown', onKey, true);
     });
   }
 
-  // 语法糖：等价于原来的 alert(message)，但非阻塞且可 await
   function showAlert(message, type, title) {
     return showDialog({ message: message, type: type, title: title });
   }
 
-  // 读取某行：返回 { materialNo, reserveQty, model, warehouseName, batchNo }
-  // ⚠ 一律按表头文字 → 列类名读取，不再用固定下标：列被隐藏/拖动后，
-  //    cells[9] 这类取值会变成相邻列（例如把「创建人」当批次号写进建单 body）。
   function readRow(tr, table) {
     const t = table || tr.closest('table');
     if (!t) throw new Error('无法定位“预留明细”表格。');
@@ -1648,8 +1467,6 @@
     };
   }
 
-  // 从选中行读取“预留单明细号”列的值（用于 targetItemId）。找不到该列则直接报错，不继续。
-  // 同样按表头文字 → 列类名定位，列被拖拽/隐藏时不会读到别的列。
   function getSelectedItemId(tr, table) {
     const t = table || tr.closest('.el-table') || tr.closest('table');
     if (!t || !columnMap(t).has('预留单明细号')) {
@@ -1660,9 +1477,6 @@
     return v;
   }
 
-  // ---------------- 库存可用量弹窗 ----------------
-  // orderOrgCode 由调用方传入当前订单的 salesOrganization，作为下拉框默认值；
-  // 用户可以在弹窗内切换其他库存组织，查询与选中行都以当前下拉值为准。
   async function openStockModal(materialNo, productName, initialQty, orgCode) {
     const orderOrgCode = String(orgCode == null ? '' : orgCode).trim();
     if (!orderOrgCode) throw new Error('缺少当前订单的销售组织（salesOrganization），无法查询库存');
@@ -1772,7 +1586,6 @@
               box.querySelectorAll('tbody tr').forEach(function (r) { const rb = r.querySelector('span'); if (rb) { rb.style.background = ''; rb.style.borderColor = '#999'; } });
               const rb = tr.querySelector('span'); if (rb) { rb.style.background = '#409eff'; rb.style.borderColor = '#409eff'; }
               selected = rec;
-              // ★ 输入框 = min(选中行可用量, 申请数量基准(预留数量))：可用量更大时回升，但不超预留数量
               const base = (initialQty != null && !isNaN(initialQty)) ? Number(initialQty) : null;
               const avail = (rec && rec.availability != null) ? Number(rec.availability) : null;
               if (avail != null) {
@@ -1815,13 +1628,11 @@
     });
   }
 
-  // 取某订单下的明细行列表
   async function orderItems(orderId) {
     const j = await api('GET', API_BASE + '/crm/order/item/page?pageNo=1&pageSize=200&id=' + encodeURIComponent(orderId));
     return (j && j.data && (j.data.list || j.data.records)) || [];
   }
 
-  // 第二步：跨库挪单（move-item-v2）。sourceItemId=新订单明细行B，targetItemId=选中行“预留单明细号”，moveQuantity=申请数量
   async function doCrossWarehouseMove(orderBId, targetItemId, qty) {
     if (!targetItemId) throw new Error('缺少源订单明细行id（targetItemId）');
     const newItems = await orderItems(orderBId);
@@ -1835,29 +1646,22 @@
     return mv.data;
   }
 
-  // 第三步：撤回临时订单（删除前置，否则删除会失败）
   async function doWithdrawTempOrder(orderId) {
     const w = await api('PUT', API_BASE + '/crm/order/withdraw?id=' + encodeURIComponent(orderId));
     return w.data;
   }
 
-  // 第四步：删除临时订单（闭环）
   async function doDeleteTempOrder(orderId) {
     const d = await api('DELETE', API_BASE + '/crm/order/delete?id=' + encodeURIComponent(orderId));
     return d.data;
   }
 
-  // ---------------- 核心：创建并提交 ----------------
-  // 临时中转订单的 salesOrganization 必须取用户选中的库存行组织：
-  // 该订单要落在库存所属组织下，才能使用这个组织的仓库/库存。
-  // 默认未切换组织时，选中的就是订单同组织，因此与源订单一致。
   async function createAndSubmit(stock, row, product, applyQty, targetItemId, src) {
     if (!src) throw new Error('缺少源预留单信息，已停止建单');
     const salesOrganization = String(stock.orgCode == null ? '' : stock.orgCode).trim();
     if (!salesOrganization) throw new Error('选中库存行缺少库存组织，已停止建单');
     if (!product) throw new Error('缺少产品信息，已停止建单');
 
-    // ★ 申请数量校验：默认用选中行预留数量；若（手动改后的）申请数量 > 可用量 或 > 预留数量 则提交失败
     if (applyQty == null || isNaN(applyQty)) applyQty = row.reserveQty || 1;
     const avail = (stock.availability != null) ? Number(stock.availability) : Number(applyQty);
     if (Number(applyQty) > avail) throw new Error('可用库存不足：申请数量 ' + applyQty + ' > 可用量 ' + avail + '，提交失败');
@@ -1919,19 +1723,12 @@
     if (!created.data) throw new Error('创建订单失败（未返回订单id）：' + JSON.stringify(created).slice(0, 200));
     const newId = String(created.data);
     const sub = await api('PUT', API_BASE + '/crm/order/submit?id=' + encodeURIComponent(newId));
-    // ★ 第二步：跨库挪单（创建+提交订单B 后自动执行）
     const move = await doCrossWarehouseMove(newId, targetItemId, applyQty);
-    // ★ 第三步：撤回临时订单（删除前置）
     const wdr = await doWithdrawTempOrder(newId);
-    // ★ 第四步：删除临时订单（创建→提交→挪单→撤回→删除 完成闭环）
     const del = await doDeleteTempOrder(newId);
     return { newId: newId, submit: sub.data, move: move, withdraw: wdr.data, delete: del.data };
   }
 
-  // 让当前详情页重新取数并更新 DOM，且不刷新整个文档
-  // 1) 首选：直接点应用自带的 TagsView「刷新当前标签页」按钮（svg[data-icon="ep:refresh-right"]）
-  // 2) 备选：自己复刻 —— 先清 keep-alive 缓存，再走 /redirect/:path(.*) 重挂载组件
-  // 3) 兜底：都拿不到时退回整页 location.reload()
   function refreshPageData() {
     try {
       const root = document.querySelector('#v-tags-view') || document;
@@ -1963,10 +1760,6 @@
     return false;
   }
 
-  // 刷新后把标签页切回「预留明细」
-  //   ⚠ 关键：必须先等组件重建完成，再去判断/点击。一上来就查 is-active 的话，
-  //     那时 DOM 还是旧的、「预留明细」本来就处于激活态，会被误判成“已就位”直接返回，
-  //     重建完成后就停在默认的「预留单明细」。
   function findDetailTab() {
     return Array.from(document.querySelectorAll('.el-tabs__item')).filter(function (t) {
       return (t.innerText || '').trim() === '预留明细';
@@ -1979,7 +1772,6 @@
     if (tries > 0) setTimeout(function () { ensureDetailTab(tries - 1); }, 250);
   }
   function restoreDetailTab() {
-    // 拿旧组件的标签节点当锚点：它从文档里消失 == 组件已重建完成
     const oldTab = findDetailTab() || document.querySelector('.el-tabs__item');
     let waited = 0;
     (function waitRemount() {
@@ -1989,16 +1781,12 @@
     })();
   }
 
-  // ---------------- 挪库存主流程 ----------------
   let _busy = false;
   async function moveStockMain() {
     if (!featureOn('move.crossMove')) { await showAlert('「挪用公共库存」功能已在 Nexus 工具箱中关闭。', 'warn'); return; }
     if (_busy) { await showAlert('正在处理中，请稍候…'); return; }
     _busy = true;
     try {
-      // ★ 前置校验：只有「预留单」(reservationType === 1) 才允许挪用公共库存。
-      //   必须在弹窗/建单之前拦住——否则会白填一遍库存再在提交/挪单环节炸掉，甚至留下脏数据。
-      //   同时取当前订单的 salesOrganization，作为弹窗默认组织；建单的销售组织用用户选中的库存组织。
       let src = null;
       try {
         src = await getSrcOrder();
@@ -2030,10 +1818,8 @@
       const stock = await openStockModal(row.materialNo, product.productName, row.reserveQty, src.salesOrganization);   // ★ 初始申请数量=该行预留数量；默认组织=当前订单 salesOrganization，可在弹窗切换
       if (!stock || stock.canceled) return;
       const res = await createAndSubmit(stock.rec, row, product, stock.qty, targetItemId, src);   // ★ qty 为输入框(自动/手动)最终值
-      // ⚠ 必须 await：原来的 alert() 是阻塞的，靠它保证「用户确认后」才刷新表格。
       await showAlert('挪库成功', 'success');
       console.log('[Nexus 挪用公共库存] 完成', { row: row, stock: stock, result: res });
-      // ★ 任务成功后，让详情页重新取数并更新 DOM（不刷新整个文档）
       if (refreshPageData()) restoreDetailTab();
     } catch (err) {
       const msg = err && err.message ? err.message : String(err);
@@ -2044,7 +1830,6 @@
     }
   }
 
-  // ---------------- 注入控件（“挪用公共库存”按钮 + 申请数量输入框） ----------------
   function injectMoveButton() {
     let wrap = document.getElementById('gnx-controls');
     if (!wrap) {
@@ -2066,7 +1851,6 @@
     return wrap;
   }
 
-  // 「挪用公共库存」只在「预留明细」恰好选中 1 行时显示；0 行或多行都不显示
   function countCheckedDetailRows() {
     const body = findDetailBody();
     if (!body) return 0;
@@ -2081,14 +1865,11 @@
       if (wrap) wrap.remove();
       return false;
     }
-    // 按钮属于「预留明细」标签页：不在该标签页（或该容器还没渲染）时不要注入，
-    // 免得「延期释放」不存在时把按钮塞到别处去。
     if (!hasDeferReleaseButton() || !isDetailTabActive()) {
       const stale = document.getElementById('gnx-controls');
       if (stale) stale.remove();
       return false;
     }
-    // 仅在恰好选中 1 行时显示；未选 / 多选都隐藏
     if (countCheckedDetailRows() !== 1) {
       const stale = document.getElementById('gnx-controls');
       if (stale) stale.remove();
@@ -2108,10 +1889,8 @@
     if (PAGE_WIN.__gnxMoveBtnReady) return;
     PAGE_WIN.__gnxMoveBtnReady = true;
     applyMoveButtonPlacement();
-    // 持久监听：SPA 切换 / 详情页重绘导致控件被清掉时自动补回（不断开）
     new MutationObserver(function () { applyMoveButtonPlacement(); })
       .observe(document.body, { childList: true, subtree: true });
-    // 勾选变化时立即刷新（Element Plus 勾选只改 class/checked，不一定触发 childList）
     document.addEventListener('change', function (event) {
       const target = event.target;
       if (target && target.closest && target.closest('.el-table')) applyMoveButtonPlacement();
@@ -2122,13 +1901,8 @@
         setTimeout(applyMoveButtonPlacement, 0);
       }
     }, true);
-    // 兜底轮询：个别重绘不被 observer 捕获时，也能在 1s 内补回
     setInterval(applyMoveButtonPlacement, 1000);
   }
-
-  /* =========================================================================
-   * 8. 跨库挪单：未选仓库免校验 + 去掉必填红星
-   * =======================================================================*/
 
   const DUMMY_ID   = '__GNX_ANY__';
   const DUMMY_NAME = '不限仓库';
@@ -2140,7 +1914,6 @@
   let bypassFallbackTimer = null;
   let cachedPage = null;
 
-  // ---------- 定位页面组件实例（模板 ref 挂在它上面） ----------
   function findPageInst() {
     const appEl = document.querySelector('#app');
     const app = appEl && appEl.__vue_app__;
@@ -2173,7 +1946,6 @@
     return cachedPage;
   }
 
-  // ---------- 拿“仓库选择器”回调 onSuccess（父组件写 _ 的那段） ----------
   function onSuccessFn() {
     const page = pageInst();
     if (!page) return null;
@@ -2192,7 +1964,6 @@
     return true;
   }
 
-  // ---------- 「跨库挪单」弹窗与目标仓库显示值 ----------
   function findKuakDialog() {
     let dlg = null;
     document.querySelectorAll('.el-dialog').forEach(function (d) {
@@ -2210,7 +1981,6 @@
     return inp ? inp.value.trim() : null;
   }
 
-  // ---------- 复位：把目标仓库恢复置空 ----------
   function bypassReset() {
     bypassActive = false;
     setBypassActive(false);
@@ -2219,9 +1989,6 @@
   }
   function onRelevantDone() { if (bypassActive) bypassReset(); }
 
-  // ---------- 请求层：仅在放行窗口内剔除 warehouseId ----------
-  // 说明：包装器常驻安装、只判断行为开关，所以开关能随时开/关，不需要重新打补丁，
-  //       也不会与「排序优化」对 XHR.open 的包装互相覆盖。
   (function installRequestHooks() {
     const prevOpen = PAGE_WIN.XMLHttpRequest.prototype.open;
     PAGE_WIN.XMLHttpRequest.prototype.open = function (method, url) {
@@ -2256,7 +2023,6 @@
     };
   })();
 
-  // ---------- 捕获阶段监听「查询 / 确定」点击（唯一触发点） ----------
   document.addEventListener('click', function (e) {
     if (!featureOn('move.warehouseBypass')) return;
     const btn = e.target && e.target.closest && e.target.closest('button');
@@ -2267,10 +2033,8 @@
     const dlg = findKuakDialog();
     if (!dlg || !dlg.contains(btn)) return;     // 只认「跨库挪单」弹窗里的这两个按钮
 
-    // 情况1：用户已主动选择仓库 → 什么都不做
     if (warehouseDisplay()) return;
 
-    // 情况2：未选仓库 → 临时写入占位仓库让校验通过（不阻止默认行为，应用逻辑继续跑）
     if (!setWarehouse(DUMMY_ID, DUMMY_NAME)) return;
     bypassActive = true;
     setBypassActive(true);   // 同时让静默层不再连「跨库挪单」弹窗一起隐藏
@@ -2278,7 +2042,6 @@
     bypassFallbackTimer = setTimeout(bypassReset, FALLBACK_MS);
   }, true);
 
-  // ---------- 去掉「目标仓库」的必填红星（现已非必填） ----------
   function removeRequiredStar() {
     if (!featureOn('move.warehouseBypass')) return;
     const dlg = findKuakDialog();
@@ -2297,16 +2060,6 @@
     starTimer = PAGE_WIN.setTimeout(function () { starTimer = null; removeRequiredStar(); }, 150);
   }).observe(document.body, { childList: true, subtree: true });
   removeRequiredStar();
-
-  /* =========================================================================
-   * 8.5 「复制」升级：复制主表 / 复制全部
-   *   工厂单(reservationType=2)页面自带下拉；预留单(1)/实单备货(3)只有一个「复制」，
-   *   它内部走的是「只带表头」的那条逻辑。这里补一个「复制全部」：
-   *   - 复制主表：直接点原生按钮，完全走页面自己的逻辑（零风险）
-   *   - 复制全部：先按 order/get 取明细行，临时拦截一次 sessionStorage.setItem，
-   *     把 items 合并进页面即将写入的复制数据，再点原生按钮，页面照常跳转。
-   *   之所以拦截而不是自己拼 payload：表头字段有 30+ 个，跟着页面自己的实现走不会漏。
-   * =======================================================================*/
 
   const COPY_DATA_KEY = { 1: 'RESERVATION_COPY_DATA', 3: 'ACTUAL_ORDER_COPY_DATA' };
 
@@ -2329,7 +2082,6 @@
     return promise;
   }
 
-  // 订单明细行 → 创建页 form.items 的条目形状（与「添加行Beta」的 onSuccess 行结构一致）
   function mapOrderItemForCreate(it) {
     return {
       productCode: it.productCode || '',
@@ -2360,7 +2112,6 @@
     };
   }
 
-  // 一次性拦截 sessionStorage.setItem：把 items 塞进页面即将写入的复制数据
   function withCopyItems(key, items) {
     const proto = PAGE_WIN.Storage.prototype;
     const orig = proto.setItem;
@@ -2380,7 +2131,6 @@
     setTimeout(restore, 5000);   // 兜底：5 秒内没拦到就自动撤掉
   }
 
-  // 与工厂单按钮上的箭头完全一致（Element Plus ep:arrow-down）
   const COPY_ARROW_SVG = '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em"'
     + ' viewBox="0 0 1024 1024" data-icon="ep:arrow-down" class="iconify iconify--ep">'
     + '<path fill="currentColor" d="M831.872 340.864L512 652.672L192.128 340.864a30.59 30.59 0 0 0-42.752 0'
@@ -2398,7 +2148,6 @@
     }) || null;
   }
 
-  // 只补一个原生同款箭头，按钮本身的 DOM / 类名 / 宽度都不动
   function decorateCopyButton(btn) {
     if (btn.querySelector('.gnx-copy-arrow')) return;
     const icon = document.createElement('i');
@@ -2449,7 +2198,6 @@
     return pop;
   }
 
-  // 原生按钮自己的 click 逻辑（绕过我们的捕获拦截）
   function nativeCopy(btn) {
     btn.dataset.gnxBypass = '1';
     try { btn.click(); } finally { delete btn.dataset.gnxBypass; }
@@ -2547,29 +2295,9 @@
     new win.MutationObserver(run).observe(doc.body, { childList: true, subtree: true });
   }
 
-  /* =========================================================================
-   * 8.6 OA 下载：PI / BPO（跨系统联动）
-   *
-   * 流程：
-   *   1) 预留单详情读取订单编号（reservationNo），例如 D186261215-2；
-   *   2) 通过 GM_xmlhttpRequest 带着 OA 登录态，在 OA「查询流程」用
-   *      requestname = 订单编号:<订单号>, 精确搜索；只有流程标题精确匹配该
-   *      订单号时，才在 Nexus 页面「复制」旁显示「下载」；
-   *      （不把 loadForm 放在显示按钮之前：该接口实测约 3s，会把按钮拖慢）
-   *   3) 点击「下载」出现 PI/BPO 的 PDF/DOC 四个菜单项，走 OA 下载接口取文件。
-   *   4) PI 所需的 chqy/fplx 在后台预取 loadForm，点击 PI 时如果尚未返回则等待；
-   *      BPO 只依赖流程 id，不等待 loadForm。
-   *
-   * OA 登录：
-   *   - 优先复用浏览器中已有的 OA 会话（cookie），不主动登录，避免每次启动都占时间；
-   *   - 只有 OA 接口明确返回登录过期（errorCode=002 / 登录超时）时，才用账号密码重登一次并重试；
-   *   - 登录失败弹窗；用户名/密码错误时提示去 ⚙ 设置界面更新；
-   *   - 账号密码与其它设置一起存 localStorage，脚本更新不会清空。
-   * =======================================================================*/
-
   const OA_BASE = 'https://oa.goodwe.com:8088';
   const OA_ITS_BASE = 'https://its.goodwe.com:9999';
-  const OA_ITS_TOKEN = 'E891A1DD88F646AFA8889BB0A925BFBC';   // OA 下载页自身使用的固定 token
+  const OA_ITS_TOKEN = 'E891A1DD88F646AFA8889BB0A925BFBC';
   const OA_DOWNLOAD_BTN_ID = 'gnx-oa-download-btn';
   const OA_DOWNLOAD_MENU_ATTR = 'data-gnx-oa-menu';
   const OA_LOGIN_RETRY_GAP = 60 * 1000;
@@ -2607,7 +2335,6 @@
     return String(S['oa.username'] || '').trim() + '\u0001' + String(S['oa.password'] || '');
   }
 
-  // GM_xmlhttpRequest（需要 @grant；@grant none 时给了明确报错，避免静默失败）
   function gmHttp(opts) {
     return new Promise(function (resolve, reject) {
       var fn = null;
@@ -2745,11 +2472,6 @@
   }
 
   async function oaApi(method, path, params, retried) {
-    if (!oaHasCreds()) {
-      var needCreds = new Error('未配置 OA 账号密码');
-      needCreds.oaNeedCreds = true;
-      throw needCreds;
-    }
     var data;
     if (params != null) data = new URLSearchParams(params).toString();
     else if (method === 'POST') data = '';
@@ -2827,7 +2549,6 @@
     return re.test(String(name));
   }
 
-  // 返回 { requestId } 或 null；只查 OA 搜索结果，不等 loadForm（实测约 3s）
   async function oaFindOrderInOa(orderNo) {
     var keyRes = await oaApi('POST', '/api/workflow/customQuery/getQueryResultKey', oaOrderSearchParams(orderNo));
     var sessionkey = keyRes && keyRes.sessionkey;
@@ -2842,14 +2563,12 @@
       return row && row.requestid && oaOrderNameMatches(row.requestname, orderNo);
     });
     if (!candidates.length) return null;
-    // 有多个标题精确包含订单号的流程时，优先销售合同（下载按钮只挂在该表单上）
     var chosen = candidates.find(function (row) {
       return /销售合同/.test(String(row.workflowidspan || ''));
     }) || candidates[0];
     return { requestId: String(chosen.requestid) };
   }
 
-  // chqy / fplx 只在下载 PI 时需要，点击下载时再取；拿到按钮后后台预取，不压住按钮显示
   let oaFormCache = { requestId: '', promise: null };
 
   function oaLoadFormInfo(requestId) {
@@ -3053,7 +2772,6 @@
         oaCheck.status = 'ready';
         oaCheck.requestId = found.requestId;
         oaCheck.at = Date.now();
-        // 后台预热 chqy/fplx，点击 PI 时直接复用；不阻塞按钮显示
         oaLoadFormInfo(found.requestId).catch(function () {});
       } catch (err) {
         if (gen !== oaCheck.generation) return;
@@ -3100,7 +2818,6 @@
     var orderId = getSrcOrderId();
     if (!orderId) return;
     var copyBtn = findCopyButton(doc);
-    // 先发起 OA 查询（不必等复制按钮出现），按钮何时能插由页面 DOM 决定
     oaSpawnDownloadStep(win, doc, copyBtn);
     if (!copyBtn) {
       oaRemoveDownloadButton(doc);
@@ -3232,12 +2949,1640 @@
     new win.MutationObserver(run).observe(doc.body, { childList: true, subtree: true });
   }
 
-  /* =========================================================================
-   * 9. 设置面板（⚙）：每个功能一个开关，切换即生效
-   * =======================================================================*/
+  const INVOICE_TAB_ID = 'gnx-invoice-tab';
+  const INVOICE_PANE_ID = 'gnx-invoice-pane';
+  const INVOICE_STYLE_ID = 'gnx-invoice-style';
+  const OA_INVOICE_API = '/api/workflow/linkage/reqDataInputResult';
+  const FEISHU_API = 'https://open.feishu.cn/open-apis';
+  const FEISHU_APP_ID = 'cli_aaa8d21b68badbfd';
+  const FEISHU_NOTE_ORDER_ID = '2134345963113385986';
+  const FEISHU_NOTE_CIPHER_PREFIX = 'GNX1.';
+  const FEISHU_NOTE_AAD = 'gnx-feishu-app-secret:v1';
+  const FEISHU_NOTE_KEY_B64URL = 'C2N5ZNMF9p-08uRto4VeInKp4Urj6MAEUaBKBhqERhE';
+  const FEISHU_TOKEN_CACHE_KEY = 'gnx_feishu_tenant_token';
+  const FEISHU_TOKEN_REFRESH_MARGIN = 60;      // 提前 60 秒刷新，避免边界过期
+  const FEISHU_TOKEN_INVALID_CODES = [99991661, 99991663, 99991664, 99991665, 99991668];
+  let feishuToken = '';
+  let feishuTokenExpires = 0;
+  let feishuTokenPending = null;
+
+  function isFeishuTokenInvalidCode(code) {
+    return FEISHU_TOKEN_INVALID_CODES.indexOf(Number(code)) !== -1;
+  }
+
+  function readFeishuTokenCache() {
+    try {
+      if (typeof GM_getValue !== 'function') return null;
+      const raw = GM_getValue(FEISHU_TOKEN_CACHE_KEY, '');
+      if (!raw) return null;
+      const cached = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+      if (!cached || cached.v !== 1 || cached.appId !== FEISHU_APP_ID) return null;
+      const token = (typeof cached.token === 'string') ? cached.token : '';
+      const expiresAt = Number(cached.expiresAt);
+      if (!token || !Number.isFinite(expiresAt) || Date.now() >= expiresAt) return null;
+      return { token: token, expiresAt: expiresAt };
+    } catch (e) { return null; }
+  }
+
+  function writeFeishuTokenCache(token, expiresAt) {
+    try {
+      if (typeof GM_setValue !== 'function') return;
+      GM_setValue(FEISHU_TOKEN_CACHE_KEY, JSON.stringify({
+        v: 1, appId: FEISHU_APP_ID, token: token, expiresAt: expiresAt,
+      }));
+    } catch (e) { /* 持久化失败时仍使用内存缓存 */ }
+  }
+
+  function invalidateFeishuToken(token) {
+    if (!token) return;
+    if (feishuToken === token) { feishuToken = ''; feishuTokenExpires = 0; }
+    try {
+      if (typeof GM_getValue !== 'function' || typeof GM_deleteValue !== 'function') return;
+      const raw = GM_getValue(FEISHU_TOKEN_CACHE_KEY, '');
+      if (!raw) return;
+      const cached = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+      // 其他标签页可能已写入新 token，只删除确实失败的那一个
+      if (cached && cached.token === token) GM_deleteValue(FEISHU_TOKEN_CACHE_KEY);
+    } catch (e) { /* 忽略损坏或并发变更的缓存 */ }
+  }
+
+  function feishuBase64UrlToBytes(value) {
+    const normalized = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
+    const padded = normalized + '='.repeat((4 - normalized.length % 4) % 4);
+    const binary = atob(padded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  function feishuReadNoteCredential(remark) {
+    const text = String(remark == null ? '' : remark).trim();
+    if (!text) throw new Error('飞书应用凭证读取失败：凭据订单备注为空');
+    const compact = text.replace(/[\s\u200B-\u200D\uFEFF]+/g, '');
+    const markerIndex = compact.indexOf(FEISHU_NOTE_CIPHER_PREFIX);
+    if (markerIndex === -1) throw new Error('飞书应用凭证读取失败：订单备注中未找到 GNX1. 密文');
+    const match = /^GNX1\.([A-Za-z0-9_-]+)/.exec(compact.slice(markerIndex));
+    if (!match) throw new Error('飞书应用凭证读取失败：订单备注中的密文格式无效');
+    return match[1];
+  }
+
+  async function feishuDecryptNoteSecret(payload) {
+    const subtle = (PAGE_WIN.crypto && PAGE_WIN.crypto.subtle)
+      ? PAGE_WIN.crypto.subtle
+      : (typeof crypto !== 'undefined' && crypto.subtle ? crypto.subtle : null);
+    if (!subtle) throw new Error('当前浏览器不支持 Web Crypto');
+    const keyBytes = feishuBase64UrlToBytes(FEISHU_NOTE_KEY_B64URL);
+    const combined = feishuBase64UrlToBytes(payload);
+    if (keyBytes.byteLength !== 32 || combined.byteLength < 28) throw new Error('密文数据无效');
+    const key = await subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['decrypt']);
+    const plainBuffer = await subtle.decrypt({
+      name: 'AES-GCM',
+      iv: combined.slice(0, 12),
+      additionalData: new TextEncoder().encode(FEISHU_NOTE_AAD),
+    }, key, combined.slice(12));
+    const secret = new TextDecoder().decode(plainBuffer).trim();
+    if (!/^[A-Za-z0-9_-]{16,128}$/.test(secret)) throw new Error('解密结果格式无效');
+    return secret;
+  }
+
+  async function loadFeishuAppSecret() {
+    let j;
+    try {
+      j = await api('GET', API_BASE + '/crm/order/get?id=' + encodeURIComponent(FEISHU_NOTE_ORDER_ID));
+    } catch (err) {
+      const detail = (err && err.message) ? err.message : String(err || '');
+      throw new Error('飞书应用凭证读取失败：无法访问凭据订单' + (detail ? '（' + detail + '）' : ''));
+    }
+    const payload = feishuReadNoteCredential(j && j.data ? j.data.remark : '');
+    try {
+      return await feishuDecryptNoteSecret(payload);
+    } catch (err) {
+      throw new Error('飞书应用凭证解密失败：' + ((err && err.message) ? err.message : String(err || '')));
+    }
+  }
+
+  function feishuErrorFromResponse(prefix, res, data) {
+    let err;
+    if (data && data.code !== undefined) {
+      err = new Error(prefix + '：' + (data.msg || data.code));
+      err.feishuCode = Number(data.code);
+    } else {
+      err = new Error(prefix + '（HTTP ' + res.status + '）');
+    }
+    if (res.status === 401 || (data && isFeishuTokenInvalidCode(data.code))) err.feishuTokenInvalid = true;
+    return err;
+  }
+
+  async function feishuResponseJson(res) {
+    try {
+      if (res && res.response && typeof res.response.text === 'function') {
+        return JSON.parse(await res.response.text());
+      }
+      const text = gmText(res);
+      return text ? JSON.parse(text) : null;
+    } catch (e) { return null; }
+  }
+
+  async function feishuJson(path, body, token) {
+    const res = await gmHttp({
+      method: 'POST',
+      url: FEISHU_API + path,
+      headers: Object.assign({ 'Content-Type': 'application/json; charset=utf-8' },
+        token ? { Authorization: 'Bearer ' + token } : {}),
+      data: JSON.stringify(body),
+    });
+    let data = null;
+    try { data = JSON.parse(gmText(res)); } catch (e) { data = null; }
+    if (res.status < 200 || res.status >= 300) throw feishuErrorFromResponse('飞书请求失败', res, data);
+    if (!data || data.code === undefined) throw new Error('飞书返回格式异常');
+    if (data.code !== 0) throw feishuErrorFromResponse('飞书请求失败', res, data);
+    return data;
+  }
+
+  async function getFeishuToken() {
+    if (feishuToken && Date.now() < feishuTokenExpires) return feishuToken;
+    const cached = readFeishuTokenCache();
+    if (cached) {
+      feishuToken = cached.token;
+      feishuTokenExpires = cached.expiresAt;
+      return feishuToken;
+    }
+    if (!feishuTokenPending) {
+      feishuTokenPending = (async function () {
+        const appSecret = await loadFeishuAppSecret();
+        const data = await feishuJson('/auth/v3/tenant_access_token/internal', {
+          app_id: FEISHU_APP_ID, app_secret: appSecret,
+        });
+        if (!data.tenant_access_token) throw new Error('飞书未返回应用凭证');
+        feishuToken = data.tenant_access_token;
+        const ttlSeconds = Math.max(0, Number(data.expire || 7200) - FEISHU_TOKEN_REFRESH_MARGIN);
+        feishuTokenExpires = Date.now() + ttlSeconds * 1000;
+        if (ttlSeconds > 0) writeFeishuTokenCache(feishuToken, feishuTokenExpires);
+        return feishuToken;
+      })().finally(function () { feishuTokenPending = null; });
+    }
+    return feishuTokenPending;
+  }
+
+  async function findFeishuInvoice(invoiceNo, token) {
+    const matches = new Map();
+    const escaped = invoiceNo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const exact = new RegExp('(^|[^A-Za-z0-9])' + escaped + '($|[^A-Za-z0-9])', 'i');
+    const count = 50;
+    for (let offset = 0; offset < 1000; offset += count) {
+      const data = await feishuJson('/suite/docs-api/search/object', {
+        search_key: invoiceNo, count: count, offset: offset,
+      }, token);
+      const entities = (data.data && data.data.docs_entities) || [];
+      for (const item of entities) {
+        const title = String(item.title || '').replace(/<[^>]*>/g, '').trim();
+        const fileToken = item.docs_token || item.file_token;
+        if (fileToken && exact.test(title) && /\.pdf$/i.test(title)) {
+          matches.set(fileToken, { token: fileToken, title: title });
+        }
+      }
+      if (entities.length < count) break;
+    }
+    if (!matches.size) throw new Error('飞书中未找到对应的 PDF 发票');
+    if (matches.size > 1) throw new Error('找到多份同号 PDF，请在飞书中确认文件');
+    return matches.values().next().value;
+  }
+
+  async function downloadFeishuInvoice(invoiceNo, token) {
+    const file = await findFeishuInvoice(invoiceNo, token);
+    const res = await gmHttp({
+      url: FEISHU_API + '/drive/v1/files/' + encodeURIComponent(file.token) + '/download',
+      headers: { Authorization: 'Bearer ' + token },
+      responseType: 'blob', timeout: 60000,
+    });
+    if (res.status < 200 || res.status >= 300) {
+      throw feishuErrorFromResponse('飞书下载失败', res, await feishuResponseJson(res));
+    }
+    const blob = new Blob([res.response], { type: 'application/pdf' });
+    if (await blob.slice(0, 5).text() !== '%PDF-') throw new Error('飞书返回的文件不是 PDF');
+    return { blob: blob, filename: oaSafeFilename(file.title) || (invoiceNo + '.pdf') };
+  }
+
+  async function withFeishuTokenRetry(operation) {
+    const token = await getFeishuToken();
+    try {
+      return await operation(token);
+    } catch (err) {
+      if (!err || !err.feishuTokenInvalid) throw err;
+      // 缓存的 token 被服务端提前失效：清掉这一个 token，重新获取并重试一次
+      invalidateFeishuToken(token);
+      return operation(await getFeishuToken());
+    }
+  }
+
+  async function fetchInvoicePdf(invoiceNo) {
+    return withFeishuTokenRetry(function (token) {
+      return downloadFeishuInvoice(invoiceNo, token);
+    });
+  }
+
+  async function handleInvoiceAction(win, button) {
+    const invoiceNo = button.getAttribute('data-invoice-no') || '';
+    const action = button.getAttribute('data-gnx-invoice-action');
+    if (!invoiceNo || button.disabled || (action !== 'view' && action !== 'download')) return;
+    let tab = null;
+    if (action === 'view') {
+      // 在点击事件内打开标签，避免异步请求完成后被浏览器拦截。
+      tab = win.open('about:blank', '_blank');
+      if (!tab) {
+        await showDialog({ type: 'warn', title: '无法查看发票', message: '请允许此页面打开新标签页后重试。' });
+        return;
+      }
+      try {
+        tab.opener = null;
+        tab.document.title = '正在加载发票';
+        tab.document.body.textContent = '正在加载发票 PDF…';
+      } catch (e) { /* 忽略 */ }
+    }
+    button.disabled = true;
+    try {
+      const file = await fetchInvoicePdf(invoiceNo);
+      if (action === 'view') {
+        if (tab.closed) return;
+        const url = win.URL.createObjectURL(file.blob);
+        tab.location.replace(url);
+        win.setTimeout(function () { win.URL.revokeObjectURL(url); }, 300000);
+      } else {
+        oaSaveBlob(win, file.blob, file.filename);
+      }
+    } catch (err) {
+      if (tab && !tab.closed) tab.close();
+      await showDialog({
+        type: 'error', title: '发票操作失败',
+        message: invoiceNo + '：' + ((err && err.message) ? err.message : String(err)),
+      });
+    } finally {
+      button.disabled = false;
+    }
+  }
+  const invoiceState = {
+    active: false,
+    orderId: '',
+    orderNo: '',
+    status: 'idle',               // idle | loading | ready | error
+    rows: [],
+    error: '',
+    seq: 0,
+  };
+
+  function ensureInvoiceStyle(doc) {
+    if (doc.getElementById(INVOICE_STYLE_ID)) return;
+    const style = doc.createElement('style');
+    style.id = INVOICE_STYLE_ID;
+    style.textContent = [
+      '.el-tabs.detail-tabs.gnx-invoice-mode > .el-tabs__header .el-tabs__active-bar { opacity: 0 !important; }',
+      '.el-tabs.detail-tabs.gnx-invoice-mode > .el-tabs__header .el-tabs__item.is-active { color: rgb(48, 49, 51) !important; }',
+      '.gnx-invoice-hide-actions { display: none !important; }',
+      '.el-tabs.detail-tabs.gnx-invoice-mode > .el-tabs__content > .el-tab-pane { display: none !important; }',
+      '.el-tabs.detail-tabs.gnx-invoice-mode > .el-tabs__content > #gnx-invoice-pane { display: block !important; }',
+      '#gnx-invoice-tab { padding: 0 0 0 20px !important; cursor: pointer; user-select: none; }',
+      '#gnx-invoice-tab:hover, #gnx-invoice-tab.gnx-invoice-tab-active { color: rgb(64, 158, 255) !important; }',
+      '#gnx-invoice-tab .gnx-invoice-tab-text { position: relative; display: inline-block; height: 40px; line-height: 40px; }',
+      '#gnx-invoice-tab.gnx-invoice-tab-active .gnx-invoice-tab-text::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(64, 158, 255); }',
+      '#gnx-invoice-pane { padding-top: 10px; }',
+      '.gnx-invoice-status { padding: 28px 12px; text-align: center; color: rgb(144, 147, 153); font-size: 14px; }',
+      '.gnx-invoice-status--error { color: rgb(245, 108, 108); white-space: pre-wrap; }',
+      '.gnx-invoice-grid { display: grid; grid-template-columns: repeat(auto-fit, 300px); justify-content: center; align-items: stretch; gap: 16px; padding: 2px 0 4px; }',
+      '.gnx-invoice-card { box-sizing: border-box; width: 100%; max-width: 300px; min-width: 0; padding: 14px 16px 12px; background: rgb(255, 255, 255); border: 1px solid rgb(235, 238, 245); border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, .04); transition: border-color .15s, box-shadow .15s; }',
+      '.gnx-invoice-card:hover { border-color: rgb(198, 226, 255); box-shadow: 0 4px 12px rgba(64, 158, 255, .12); }',
+      '.gnx-invoice-card-label { color: rgb(144, 147, 153); font-size: 12px; line-height: 18px; }',
+      '.gnx-invoice-card-no { margin-top: 2px; color: rgb(48, 49, 51); font-size: 15px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }',
+      '.gnx-invoice-card-field + .gnx-invoice-card-field { margin-top: 10px; }',
+      '.gnx-invoice-card-amount { margin-top: 2px; color: rgb(48, 49, 51); font-size: 20px; font-weight: 600; line-height: 26px; font-variant-numeric: tabular-nums; }',
+      '.gnx-invoice-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 12px; }',
+      '.gnx-invoice-actions .el-button + .el-button { margin-left: 0; }',
+      '.gnx-invoice-footer { margin-top: 14px; text-align: center; color: rgb(144, 147, 153); font-size: 13px; }',
+      '@media (max-width: 330px) { .gnx-invoice-grid { grid-template-columns: minmax(0, 1fr); } .gnx-invoice-card { max-width: 100%; } }',
+    ].join('\n');
+    (doc.head || doc.documentElement).appendChild(style);
+  }
+
+  function invoiceAmountText(raw) {
+    if (raw == null) return '-';
+    const s = String(raw).trim();
+    if (!s) return '-';
+    const n = Number(s);
+    return Number.isFinite(n)
+      ? n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : s;
+  }
+
+  function invoicePaneHtml() {
+    if (invoiceState.status === 'loading') {
+      return '<div class="gnx-invoice-status" role="status">正在查询发票…</div>';
+    }
+    if (invoiceState.status === 'error') {
+      return '<div class="gnx-invoice-status gnx-invoice-status--error" role="status">发票查询失败：'
+        + escHtml(invoiceState.error || '未知错误') + '</div>';
+    }
+    if (invoiceState.status !== 'ready') {
+      return '<div class="gnx-invoice-status" role="status">点击「发票明细」查询发票</div>';
+    }
+    if (!invoiceState.rows.length) {
+      return '<div class="gnx-invoice-status" role="status">暂无发票</div>';
+    }
+    const cards = invoiceState.rows.map(function (row) {
+      const no = escHtml(row.invoiceNo);
+      return '<div class="gnx-invoice-card" data-invoice-no="' + no + '">'
+        + '<div class="gnx-invoice-card-field"><div class="gnx-invoice-card-label">发票号</div><div class="gnx-invoice-card-no">' + no + '</div></div>'
+        + '<div class="gnx-invoice-card-field"><div class="gnx-invoice-card-label">金额</div><div class="gnx-invoice-card-amount">' + escHtml(invoiceAmountText(row.amountRaw)) + '</div></div>'
+        + '<div class="gnx-invoice-actions">'
+        + '<button type="button" class="el-button el-button--primary el-button--small is-plain" data-gnx-invoice-action="view" data-invoice-no="' + no + '">查看</button>'
+        + '<button type="button" class="el-button el-button--success el-button--small is-plain" data-gnx-invoice-action="download" data-invoice-no="' + no + '">下载</button>'
+        + '</div>'
+        + '</div>';
+    }).join('');
+    return '<div class="gnx-invoice-grid">' + cards + '</div>'
+      + '<div class="gnx-invoice-footer">共 ' + invoiceState.rows.length + ' 张发票</div>';
+  }
+
+  function renderInvoicePane(doc) {
+    const pane = doc.getElementById(INVOICE_PANE_ID);
+    if (!pane) return;
+    pane.innerHTML = invoicePaneHtml();
+  }
+
+  function createInvoiceTab(doc) {
+    const tab = doc.createElement('div');
+    tab.id = INVOICE_TAB_ID;
+    tab.className = 'el-tabs__item is-top';
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', INVOICE_PANE_ID);
+    tab.setAttribute('aria-selected', 'false');
+    tab.tabIndex = -1;
+    const span = doc.createElement('span');
+    span.className = 'gnx-invoice-tab-text';
+    span.textContent = '发票明细';
+    tab.appendChild(span);
+    return tab;
+  }
+
+  function createInvoicePane(doc) {
+    const pane = doc.createElement('div');
+    pane.id = INVOICE_PANE_ID;
+    pane.className = 'el-tab-pane';
+    pane.setAttribute('role', 'tabpanel');
+    pane.setAttribute('aria-labelledby', INVOICE_TAB_ID);
+    pane.setAttribute('aria-hidden', 'true');
+    pane.style.display = 'none';
+    pane.innerHTML = invoicePaneHtml();
+    return pane;
+  }
+
+  function ensureInvoiceUi(doc) {
+    const tabs = doc.querySelector('.el-tabs.detail-tabs');
+    if (!tabs) return null;
+    const nav = tabs.querySelector('.el-tabs__nav');
+    const content = tabs.querySelector(':scope > .el-tabs__content');
+    if (!nav || !content) return null;
+
+    let tab = doc.getElementById(INVOICE_TAB_ID);
+    if (!tab || tab.parentElement !== nav) {
+      if (tab) tab.remove();
+      tab = createInvoiceTab(doc);
+      nav.appendChild(tab);
+    }
+    let pane = doc.getElementById(INVOICE_PANE_ID);
+    if (!pane || pane.parentElement !== content) {
+      if (pane) pane.remove();
+      pane = createInvoicePane(doc);
+      content.appendChild(pane);
+      renderInvoicePane(doc);
+    }
+    return { tabs: tabs, nav: nav, content: content, tab: tab, pane: pane };
+  }
+
+  function applyInvoiceTabState(doc) {
+    const tabs = doc.querySelector('.el-tabs.detail-tabs');
+    if (!tabs) return;
+    tabs.classList.toggle('gnx-invoice-mode', !!invoiceState.active);
+    const tab = doc.getElementById(INVOICE_TAB_ID);
+    if (tab) {
+      tab.classList.toggle('gnx-invoice-tab-active', !!invoiceState.active);
+      tab.setAttribute('aria-selected', invoiceState.active ? 'true' : 'false');
+      tab.tabIndex = invoiceState.active ? 0 : -1;
+    }
+    const nativeTabs = tabs.querySelectorAll('.el-tabs__header .el-tabs__item:not(#' + INVOICE_TAB_ID + ')');
+    nativeTabs.forEach(function (t) {
+      t.setAttribute('aria-selected', invoiceState.active ? 'false' : (t.classList.contains('is-active') ? 'true' : 'false'));
+    });
+    const pane = doc.getElementById(INVOICE_PANE_ID);
+    if (pane) pane.setAttribute('aria-hidden', invoiceState.active ? 'false' : 'true');
+    syncInvoiceHiddenActions(doc, !!invoiceState.active);
+  }
+
+  function syncInvoiceHiddenActions(doc, active) {
+    doc.querySelectorAll('.tab-extra-actions').forEach(function (el) {
+      el.classList.toggle('gnx-invoice-hide-actions', active);
+    });
+  }
+
+  function invoiceApiResultOk(j, fallback) {
+    if (j && (j.status === false || j.status === 'false' || j.errorCode)) {
+      throw new Error(String(j.msg || j.message || fallback));
+    }
+    return j;
+  }
+
+  async function getOaInvoiceNumbers(orderNo) {
+    const j = await oaApi('POST', OA_INVOICE_API, {
+      workflowid: '138',
+      linkageid: '6842',
+      triFieldid_6842: '10145',
+      rowIndexStr_6842: '0',
+      triTableMark_6842: 'detail_1',
+      field10145_0: orderNo,
+    });
+    invoiceApiResultOk(j, 'OA 发票号查询失败');
+    const value = j && j.assignInfo_6842 && j.assignInfo_6842.changeValue
+      && j.assignInfo_6842.changeValue.field51595_0
+      && j.assignInfo_6842.changeValue.field51595_0.value;
+    const parts = String(value || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    return Array.from(new Set(parts));
+  }
+
+  async function getOaInvoiceAmount(invoiceNo) {
+    const j = await oaApi('POST', OA_INVOICE_API, {
+      workflowid: '138',
+      linkageid: '6843',
+      triFieldid_6843: '51595',
+      rowIndexStr_6843: '0',
+      triTableMark_6843: 'detail_1',
+      field51595_0: invoiceNo,
+    });
+    invoiceApiResultOk(j, 'OA 发票金额查询失败');
+    const value = j && j.assignInfo_6843 && j.assignInfo_6843.changeValue
+      && j.assignInfo_6843.changeValue.field52955_0
+      && j.assignInfo_6843.changeValue.field52955_0.value;
+    return value == null ? '' : String(value).trim();
+  }
+
+  function resetInvoiceState() {
+    invoiceState.seq++;
+    invoiceState.active = false;
+    invoiceState.orderId = '';
+    invoiceState.orderNo = '';
+    invoiceState.status = 'idle';
+    invoiceState.rows = [];
+    invoiceState.error = '';
+  }
+
+  async function loadInvoiceData(win, doc) {
+    const orderId = getSrcOrderId();
+    if (!orderId) return;
+    const seq = ++invoiceState.seq;
+    invoiceState.orderId = orderId;
+    invoiceState.status = 'loading';
+    invoiceState.rows = [];
+    invoiceState.error = '';
+    renderInvoicePane(doc);
+    try {
+      const detail = await loadOrderDetail();
+      if (seq !== invoiceState.seq) return;
+      const orderNo = String((detail && detail.reservationNo) || '').trim();
+      if (!orderNo) throw new Error('订单编号为空');
+      invoiceState.orderNo = orderNo;
+      const invoiceNos = await getOaInvoiceNumbers(orderNo);
+      if (seq !== invoiceState.seq) return;
+      const rows = [];
+      for (let i = 0; i < invoiceNos.length; i++) {
+        const invoiceNo = invoiceNos[i];
+        const amountRaw = await getOaInvoiceAmount(invoiceNo);
+        if (seq !== invoiceState.seq) return;
+        rows.push({ invoiceNo: invoiceNo, amountRaw: amountRaw });
+      }
+      if (seq !== invoiceState.seq) return;
+      invoiceState.rows = rows;
+      invoiceState.status = 'ready';
+      invoiceState.error = '';
+    } catch (err) {
+      if (seq !== invoiceState.seq) return;
+      invoiceState.status = 'error';
+      invoiceState.rows = [];
+      invoiceState.error = (err && err.message) ? err.message : String(err);
+      console.warn('[Nexus 发票明细] 查询失败：', invoiceState.error);
+    }
+    renderInvoicePane(doc);
+  }
+
+  function activateInvoiceTab(win, doc) {
+    if (!featureOn('res.invoice') || !RESERVATION_RE.test(win.location.href)) return;
+    const orderId = getSrcOrderId();
+    if (!orderId) return;
+    if (invoiceState.orderId !== orderId) {
+      resetInvoiceState();
+      invoiceState.orderId = orderId;
+    }
+    ensureInvoiceStyle(doc);
+    const ui = ensureInvoiceUi(doc);
+    if (!ui) return;
+    invoiceState.active = true;
+    applyInvoiceTabState(doc);
+    try { applyMoveButtonPlacement(); } catch (e) { /* 忽略 */ }
+    if (invoiceState.status === 'idle' || invoiceState.status === 'error') {
+      loadInvoiceData(win, doc).catch(function (err) {
+        console.warn('[Nexus 发票明细] 加载异常：', err);
+      });
+    }
+    try { ui.tab.focus({ preventScroll: true }); } catch (e) { /* 忽略 */ }
+  }
+
+  function installInvoiceDocHandlers(win, doc) {
+    if (win.__gnxInvoiceCapture) return;
+    win.__gnxInvoiceCapture = true;
+    doc.addEventListener('click', function (e) {
+      if (!featureOn('res.invoice') || !RESERVATION_RE.test(win.location.href)) return;
+      const target = e.target;
+      if (!target || !target.closest) return;
+      const action = target.closest('[data-gnx-invoice-action]');
+      if (action && action.closest('#' + INVOICE_PANE_ID)) {
+        e.preventDefault();
+        e.stopPropagation();
+        handleInvoiceAction(win, action).catch(function (err) {
+          console.warn('[Nexus 发票] 操作失败：', err);
+        });
+        return;
+      }
+      const tab = target.closest('.el-tabs.detail-tabs .el-tabs__item');
+      if (!tab) return;
+      if (tab.id === INVOICE_TAB_ID) {
+        e.preventDefault();
+        e.stopPropagation();
+        activateInvoiceTab(win, doc);
+        return;
+      }
+      if (invoiceState.active) {
+        invoiceState.active = false;
+        applyInvoiceTabState(doc);
+        win.setTimeout(function () {
+          try { applyMoveButtonPlacement(); } catch (err) { /* 忽略 */ }
+        }, 80);
+      }
+    }, true);
+    doc.addEventListener('keydown', function (e) {
+      if (!featureOn('res.invoice') || !RESERVATION_RE.test(win.location.href)) return;
+      if (e.target && e.target.id === INVOICE_TAB_ID && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        e.stopPropagation();
+        activateInvoiceTab(win, doc);
+      }
+    }, true);
+  }
+
+  function applyInvoiceTab(win, doc) {
+    if (!featureOn('res.invoice') || !RESERVATION_RE.test(win.location.href)) {
+      if (invoiceState.active) invoiceState.active = false;
+      syncInvoiceHiddenActions(doc, false);
+      if (doc.getElementById(INVOICE_TAB_ID) || doc.getElementById(INVOICE_PANE_ID)) {
+        teardownInvoiceTab(doc);
+      }
+      return;
+    }
+    const orderId = getSrcOrderId();
+    if (!orderId) return;
+    const tabs = doc.querySelector('.el-tabs.detail-tabs');
+    if (!tabs) return;
+    if (invoiceState.orderId !== orderId) {
+      resetInvoiceState();
+      invoiceState.orderId = orderId;
+    }
+    ensureInvoiceStyle(doc);
+    ensureInvoiceUi(doc);
+    applyInvoiceTabState(doc);
+  }
+
+  function teardownInvoiceTab(doc) {
+    const d = doc || PAGE_WIN.document;
+    const tabs = d.querySelector('.el-tabs.detail-tabs');
+    if (tabs) tabs.classList.remove('gnx-invoice-mode');
+    const tab = d.getElementById(INVOICE_TAB_ID);
+    if (tab) tab.remove();
+    const pane = d.getElementById(INVOICE_PANE_ID);
+    if (pane) pane.remove();
+    syncInvoiceHiddenActions(d, false);
+    resetInvoiceState();
+  }
+
+  function setupInvoiceTab(win, doc) {
+    if (!RESERVATION_RE.test(win.location.href)) return;
+    if (!featureOn('res.invoice')) {
+      teardownInvoiceTab(doc);
+      return;
+    }
+    ensureInvoiceStyle(doc);
+    installInvoiceDocHandlers(win, doc);
+    if (!win.__gnxInvoiceReady) {
+      win.__gnxInvoiceReady = true;
+      let timer = null;
+      const run = function () {
+        if (timer) return;
+        timer = win.setTimeout(function () {
+          timer = null;
+          applyInvoiceTab(win, doc);
+        }, 80);
+      };
+      applyInvoiceTab(win, doc);
+      new win.MutationObserver(run).observe(doc.body, { childList: true, subtree: true });
+    } else {
+      applyInvoiceTab(win, doc);
+    }
+  }
+
+  // ── 发票查询：CRM 左侧菜单 + 飞书文档搜索 / 单文件下载 / 批量 ZIP 下载 ──
+
+  const INVOICE_QUERY_MENU_ID = 'gnx-invoice-query-menu';
+  const INVOICE_QUERY_HOST_ID = 'gnx-invoice-query-host';
+  const INVOICE_QUERY_TAG_ID = 'gnx-invoice-query-tag';
+  const INVOICE_QUERY_PAGE_SIZE = 50;
+  const INVOICE_QUERY_AMOUNT_CONCURRENCY = 4;
+  const INVOICE_QUERY_CSS = `
+.gnx-fq-root{--gnx-fq-fill:calc(100vh - var(--top-tool-height, 50px) - var(--tags-view-height, 35px) - var(--app-footer-height, 50px) - var(--app-content-padding, 20px));position:relative;display:block;width:100%;min-height:var(--gnx-fq-fill);background:#f5f7fa;color:#1f2a3a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.5;text-align:left;}
+.gnx-fq-root *,.gnx-fq-root *::before,.gnx-fq-root *::after{box-sizing:border-box;margin:0;padding:0;}
+.gnx-fq-root button,.gnx-fq-root input{font-family:inherit;}
+.gnx-fq-root .app{width:100%;max-width:none;min-height:var(--gnx-fq-fill);margin:0;padding:24px 24px 40px;background:#fff;border:1px solid #e8ecf1;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.gnx-fq-root .app-header{margin-bottom:24px;}
+.gnx-fq-root .app-header h1{font-size:24px;font-weight:600;}
+.gnx-fq-root .search-section{margin-bottom:20px;}
+.gnx-fq-root .search-bar{display:flex;gap:8px;}
+.gnx-fq-root .search-bar input{flex:1;min-width:0;padding:10px 14px;border:1px solid #d0d7de;border-radius:6px;font-size:15px;outline:none;transition:border-color .2s;background:#fff;color:#1f2a3a;}
+.gnx-fq-root .search-bar input:focus{border-color:#4f8cff;box-shadow:0 0 0 3px rgba(79,140,255,.15);}
+.gnx-fq-root .search-bar button{padding:10px 24px;background:#4f8cff;color:#fff;border:none;border-radius:6px;font-size:15px;cursor:pointer;font-weight:500;transition:background .2s;}
+.gnx-fq-root .search-bar button:hover{background:#3a74e0;}
+.gnx-fq-root .search-bar button:disabled{background:#a0b8e0;cursor:not-allowed;}
+.gnx-fq-root .toolbar{display:flex;align-items:center;gap:16px;padding:10px 14px;background:#fff;border:1px solid #e1e5eb;border-radius:6px;margin-bottom:12px;flex-wrap:wrap;}
+.gnx-fq-root .toolbar .checkbox-label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;user-select:none;}
+.gnx-fq-root .toolbar .count-info{color:#6b7a8f;font-size:13px;margin-right:auto;}
+.gnx-fq-root .btn-secondary{padding:7px 16px;background:#eef1f5;color:#1f2a3a;border:1px solid #d0d7de;border-radius:6px;font-size:13px;cursor:pointer;transition:background .2s;}
+.gnx-fq-root .btn-secondary:hover{background:#dde3ea;}
+.gnx-fq-root .btn-secondary:disabled{opacity:.5;cursor:not-allowed;}
+.gnx-fq-root .results{min-height:200px;}
+.gnx-fq-root .empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;color:#bbb;gap:12px;text-align:center;}
+.gnx-fq-root .empty-state p{font-size:15px;}
+.gnx-fq-root .result-list{display:flex;flex-direction:column;gap:6px;}
+.gnx-fq-root .result-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;border:1px solid #e1e5eb;border-radius:6px;transition:box-shadow .15s;}
+.gnx-fq-root .result-item:hover{box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.gnx-fq-root .result-item .cb{width:18px;height:18px;cursor:pointer;flex-shrink:0;accent-color:#4f8cff;}
+.gnx-fq-root .result-item .info{flex:1;min-width:0;}
+.gnx-fq-root .result-item .title{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gnx-fq-root .result-item .amount{flex:none;min-width:112px;padding:0 4px;text-align:right;line-height:1.35;}
+.gnx-fq-root .result-item .amount-label{font-size:12px;color:#8b9aaf;}
+.gnx-fq-root .result-item .amount-value{font-size:16px;font-weight:600;color:#1f2a3a;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.gnx-fq-root .result-item .amount-value.is-loading{font-size:12px;font-weight:400;color:#8b9aaf;line-height:22px;}
+.gnx-fq-root .result-item .amount-value.is-error{color:#c0c4cc;font-weight:400;}
+.gnx-fq-root .result-item .download-btn{padding:5px 14px;background:#4f8cff;color:#fff;border:none;border-radius:4px;font-size:12px;cursor:pointer;flex-shrink:0;transition:background .2s;}
+.gnx-fq-root .result-item .download-btn:hover{background:#3a74e0;}
+.gnx-fq-root .result-item .download-btn:disabled{opacity:.6;cursor:not-allowed;}
+.gnx-fq-root .result-item .row-actions{display:flex;align-items:center;gap:8px;flex:none;}
+.gnx-fq-root .result-item .view-btn{padding:5px 14px;background:#fff;color:#4f8cff;border:1px solid #4f8cff;border-radius:4px;font-size:12px;cursor:pointer;flex-shrink:0;transition:background .2s,color .2s;}
+.gnx-fq-root .result-item .view-btn:hover{background:#ecf5ff;}
+.gnx-fq-root .result-item .view-btn:disabled{opacity:.6;cursor:not-allowed;}
+.gnx-fq-root .loading{text-align:center;padding:40px 20px;color:#8b9aaf;}
+.gnx-fq-root .spinner{display:inline-block;width:28px;height:28px;border:3px solid #e1e5eb;border-top-color:#4f8cff;border-radius:50%;animation:gnx-fq-spin .7s linear infinite;margin-bottom:8px;}
+@keyframes gnx-fq-spin{to{transform:rotate(360deg);}}
+.gnx-fq-root .error-box{padding:12px 16px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;color:#b91c1c;font-size:14px;margin-bottom:12px;overflow-wrap:anywhere;}
+.gnx-fq-root .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 24px;border-radius:8px;font-size:14px;color:#fff;z-index:999;opacity:1;transition:opacity .3s;pointer-events:none;max-width:min(720px,90vw);overflow-wrap:anywhere;box-shadow:0 4px 16px rgba(0,0,0,.18);}
+.gnx-fq-root .toast.success{background:#16a34a;}
+.gnx-fq-root .toast.error{background:#dc2626;}
+.gnx-fq-root .toast.hidden{opacity:0;}
+`;
+  const INVOICE_QUERY_HTML = `
+<div class="gnx-fq-root">
+  <div class="app">
+    <header class="app-header">
+      <h1>发票查询</h1>
+    </header>
+    <section class="search-section">
+      <div class="search-bar">
+        <input type="text" data-gnx-fq="search-input" placeholder="输入发票号、订单号或关键词搜索..." autocomplete="off" spellcheck="false">
+        <button type="button" data-gnx-fq="search-btn">搜索</button>
+      </div>
+    </section>
+    <section class="toolbar" data-gnx-fq="toolbar" style="display:none;">
+      <label class="checkbox-label">
+        <input type="checkbox" data-gnx-fq="select-all">
+        全选
+      </label>
+      <span class="count-info" data-gnx-fq="count">共 0 条结果</span>
+      <button type="button" class="btn-secondary" data-gnx-fq="batch-btn" disabled>下载</button>
+    </section>
+    <section class="results" data-gnx-fq="results">
+      <div class="empty-state">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <p>输入关键词，点击搜索</p>
+      </div>
+    </section>
+  </div>
+</div>`;
+
+  const invoiceQueryState = {
+    open: false,
+    host: null,
+    root: null,
+    shadow: null,
+    els: null,
+    win: null,
+    doc: null,
+    section: null,
+    hiddenNodes: new Map(),
+    tag: null,
+    openHref: '',
+    amounts: new Map(),       // invoiceNo -> { status, raw, error }，复用 OA「发票明细」金额接口的结果缓存
+    amountQueue: [],
+    amountActive: 0,
+    amountEpoch: 0,
+    results: [],
+    query: '',
+    searched: false,
+    loading: false,
+    error: '',
+    hasMore: false,
+    total: 0,
+    rawCount: 0,
+    batchBusy: false,
+    seq: 0,
+    prevActiveTitles: [],
+    prevActiveTagTitles: [],
+  };
+
+  function invoiceQueryErrorText(err) {
+    return (err && err.message) ? String(err.message) : String(err || '未知错误');
+  }
+
+  function invoiceQueryPlainTitle(raw) {
+    return String(raw == null ? '' : raw)
+      .replace(/<[^>]*>/g, '')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/gi, '&')
+      .trim();
+  }
+
+  function invoiceQueryInvoiceNoFromTitle(title) {
+    const text = String(title || '').trim();
+    const m = /(?:^|[^A-Za-z0-9])(GWE\d{10,}[A-Z]?)(?![A-Za-z0-9])/i.exec(text);
+    return m ? m[1].toUpperCase() : '';
+  }
+
+  // 金额直接复用「发票明细」的 getOaInvoiceAmount / invoiceAmountText，仅在结果行内补充展示。
+  function paintInvoiceQueryAmount(el, entry) {
+    if (!entry || entry.status === 'queued' || entry.status === 'loading') {
+      el.textContent = '查询中…';
+      el.className = 'amount-value is-loading';
+      el.title = '正在从 OA 发票明细获取金额';
+    } else if (entry.status === 'ok') {
+      el.textContent = invoiceAmountText(entry.raw);
+      el.className = 'amount-value';
+      el.title = '金额来自 OA 发票明细';
+    } else {
+      el.textContent = '-';
+      el.className = 'amount-value is-error';
+      el.title = '金额查询失败：' + (entry.error || '未知错误');
+    }
+  }
+
+  function refreshInvoiceQueryAmountDom() {
+    const s = invoiceQueryState;
+    if (!s.els) return;
+    s.els.results.querySelectorAll('[data-gnx-fq-amount]').forEach(function (el) {
+      paintInvoiceQueryAmount(el, s.amounts.get(el.getAttribute('data-gnx-fq-amount')));
+    });
+  }
+
+  function pumpInvoiceQueryAmounts() {
+    const s = invoiceQueryState;
+    while (s.amountActive < INVOICE_QUERY_AMOUNT_CONCURRENCY && s.amountQueue.length) {
+      const invoiceNo = s.amountQueue.shift();
+      const entry = s.amounts.get(invoiceNo);
+      if (!entry || entry.status !== 'queued') continue;
+      entry.status = 'loading';
+      s.amountActive++;
+      const epoch = s.amountEpoch;
+      Promise.resolve().then(function () {
+        return getOaInvoiceAmount(invoiceNo);
+      }).then(function (raw) {
+        if (epoch !== s.amountEpoch) return;
+        s.amountActive = Math.max(0, s.amountActive - 1);
+        if (s.amounts.get(invoiceNo) === entry) {
+          entry.status = 'ok';
+          entry.raw = raw == null ? '' : String(raw).trim();
+          entry.error = '';
+          refreshInvoiceQueryAmountDom();
+        }
+        pumpInvoiceQueryAmounts();
+      }, function (err) {
+        if (epoch !== s.amountEpoch) return;
+        s.amountActive = Math.max(0, s.amountActive - 1);
+        const msg = invoiceQueryErrorText(err);
+        if (s.amounts.get(invoiceNo) === entry) {
+          entry.status = 'error';
+          entry.error = msg;
+          refreshInvoiceQueryAmountDom();
+        }
+        if (err && (err.oaNeedCreds || err.oaLogin || err.wrongPassword || err.oaExpired)) {
+          // OA 登录失败 / 会话失效：停止其余排队项，避免对几十条结果反复尝试登录
+          s.amountQueue.forEach(function (no) {
+            const queued = s.amounts.get(no);
+            if (queued && queued.status === 'queued') {
+              queued.status = 'error';
+              queued.error = msg;
+            }
+          });
+          s.amountQueue = [];
+          refreshInvoiceQueryAmountDom();
+        } else {
+          console.warn('[Nexus 发票查询] OA 金额查询失败 ' + invoiceNo + '：', msg);
+        }
+        pumpInvoiceQueryAmounts();
+      });
+    }
+  }
+
+  function enqueueInvoiceQueryAmounts(items) {
+    const s = invoiceQueryState;
+    const wanted = new Set();
+    (items || []).forEach(function (item) {
+      if (item && item.invoiceNo) wanted.add(item.invoiceNo);
+    });
+    // 快速连续搜索时丢掉尚未开始的旧排队项；已开始/已完成的缓存保留
+    if (s.amountQueue.length) {
+      s.amountQueue = s.amountQueue.filter(function (no) { return wanted.has(no); });
+      s.amounts.forEach(function (entry, no) {
+        if (entry.status === 'queued' && !wanted.has(no)) s.amounts.delete(no);
+      });
+    }
+    wanted.forEach(function (no) {
+      if (s.amounts.has(no)) return;
+      s.amounts.set(no, { status: 'queued', raw: '', error: '' });
+      s.amountQueue.push(no);
+    });
+    pumpInvoiceQueryAmounts();
+  }
+
+  async function searchFeishuDocuments(keyword) {
+    return withFeishuTokenRetry(async function (token) {
+      const data = await feishuJson('/suite/docs-api/search/object', {
+        search_key: keyword, count: INVOICE_QUERY_PAGE_SIZE, offset: 0,
+      }, token);
+      const payload = data.data || {};
+      const entities = Array.isArray(payload.docs_entities) ? payload.docs_entities : [];
+      const items = [];
+      entities.forEach(function (entity) {
+        if (!entity) return;
+        const fileToken = String(entity.docs_token || entity.file_token || '');
+        if (!fileToken) return;
+        const docsType = String(entity.docs_type || '').toLowerCase();
+        const title = invoiceQueryPlainTitle(entity.title);
+        // 发票查询只保留 PDF 文件：排除云文档、表格、多维表格、幻灯片、思维笔记及非 PDF 附件
+        if (docsType !== 'file' || !/\.pdf$/i.test(title)) return;
+        items.push({
+          token: fileToken,
+          title: title,
+          invoiceNo: invoiceQueryInvoiceNoFromTitle(title),
+        });
+      });
+      return {
+        items: items,
+        hasMore: !!payload.has_more,
+        total: Number(payload.total || items.length) || items.length,
+        rawCount: entities.length,
+      };
+    });
+  }
+
+  async function feishuDownloadBlob(fileToken, token) {
+    const res = await gmHttp({
+      url: FEISHU_API + '/drive/v1/files/' + encodeURIComponent(fileToken) + '/download',
+      headers: { Authorization: 'Bearer ' + token },
+      responseType: 'blob', timeout: 120000,
+    });
+    if (res.status < 200 || res.status >= 300) {
+      throw feishuErrorFromResponse('飞书下载失败', res, await feishuResponseJson(res));
+    }
+    const blob = new Blob([res.response], { type: (res.response && res.response.type) || 'application/octet-stream' });
+    if (!blob.size) throw new Error('飞书返回了空文件');
+    return blob;
+  }
+
+  const INVOICE_QUERY_CRC_TABLE = (function () {
+    const table = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[n] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function invoiceQueryCrc32(bytes) {
+    let crc = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) {
+      crc = INVOICE_QUERY_CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  // 浏览器端生成不压缩（store）的 ZIP，避免依赖外部 CDN / 后端打包服务。
+  function buildInvoiceQueryZip(entries) {
+    const now = new Date();
+    const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2);
+    const dosDate = ((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    const encoder = new TextEncoder();
+    const chunks = [];
+    const central = [];
+    let offset = 0;
+    entries.forEach(function (entry) {
+      const nameBytes = encoder.encode(String(entry.name || 'file'));
+      const data = (entry.data instanceof Uint8Array) ? entry.data : new Uint8Array(entry.data);
+      const crc = invoiceQueryCrc32(data);
+      const local = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+      chunks.push(local, data);
+
+      const cd = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint32(42, offset, true);
+      cd.set(nameBytes, 46);
+      central.push(cd);
+      offset += local.length + data.length;
+    });
+    let centralSize = 0;
+    central.forEach(function (c) { centralSize += c.length; });
+    const end = new Uint8Array(22);
+    const ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    return new Blob(chunks.concat(central, [end]), { type: 'application/zip' });
+  }
+
+  function invoiceQueryZipName(title, used) {
+    const base = oaSafeFilename(title) || 'file';
+    if (!used.has(base.toLowerCase())) { used.add(base.toLowerCase()); return base; }
+    const dot = base.lastIndexOf('.');
+    const stem = dot > 0 ? base.slice(0, dot) : base;
+    const ext = dot > 0 ? base.slice(dot) : '';
+    for (let n = 2; n < 100000; n++) {
+      const candidate = stem + ' (' + n + ')' + ext;
+      if (!used.has(candidate.toLowerCase())) { used.add(candidate.toLowerCase()); return candidate; }
+    }
+    return base + '-' + Date.now();
+  }
+
+  function invoiceQueryToast(message, type) {
+    const s = invoiceQueryState;
+    if (!s.root || !s.root.isConnected) return;
+    const old = s.root.querySelector('.toast');
+    if (old) old.remove();
+    const el = (s.doc || PAGE_WIN.document).createElement('div');
+    el.className = 'toast ' + (type === 'error' ? 'error' : 'success');
+    el.textContent = String(message || '');
+    s.root.appendChild(el);
+    const win = s.win || PAGE_WIN;
+    win.setTimeout(function () { el.classList.add('hidden'); }, 3000);
+    win.setTimeout(function () { if (el.parentNode) el.remove(); }, 3500);
+  }
+
+  function renderInvoiceQueryLoading() {
+    const els = invoiceQueryState.els;
+    if (!els) return;
+    els.toolbar.style.display = 'none';
+    els.results.innerHTML = '<div class="loading"><div class="spinner"></div><p>搜索中...</p></div>';
+  }
+
+  function updateInvoiceQuerySelection() {
+    const s = invoiceQueryState;
+    const els = s.els;
+    if (!els) return;
+    const cbs = els.results.querySelectorAll('.result-item .cb');
+    let checked = 0;
+    cbs.forEach(function (cb) { if (cb.checked) checked++; });
+    els.selectAll.checked = cbs.length > 0 && checked === cbs.length;
+    els.batchBtn.disabled = s.batchBusy || checked === 0;
+  }
+
+  function renderInvoiceQueryResults() {
+    const s = invoiceQueryState;
+    const els = s.els;
+    if (!els) return;
+    const results = s.results;
+    els.toolbar.style.display = results.length > 0 ? 'flex' : 'none';
+    els.selectAll.checked = false;
+    let countText = '共 ' + results.length + ' 条结果';
+    if (s.hasMore && results.length > 0) {
+      countText += results.length >= INVOICE_QUERY_PAGE_SIZE
+        ? '（仅显示前 ' + results.length + ' 条）'
+        : '（已检查前 ' + s.rawCount + ' 条搜索结果）';
+    }
+    els.countInfo.textContent = countText;
+    if (!results.length) {
+      els.results.innerHTML = '<div class="empty-state"><p>未找到匹配的文档</p></div>';
+      return;
+    }
+    let html = '<div class="result-list">';
+    results.forEach(function (item, index) {
+      const title = escHtml(item.title);
+      const amount = item.invoiceNo
+        ? '<div class="amount"><div class="amount-label">金额</div><div class="amount-value is-loading" data-gnx-fq-amount="' + escHtml(item.invoiceNo) + '">查询中…</div></div>'
+        : '';
+      const viewBtn = /\.pdf$/i.test(item.title)
+        ? '<button type="button" class="view-btn" data-index="' + index + '">查看</button>'
+        : '';
+      html += '<div class="result-item" data-index="' + index + '">'
+        + '<input type="checkbox" class="cb" data-index="' + index + '" aria-label="选择 ' + title + '">'
+        + '<div class="info"><div class="title" title="' + title + '">' + title + '</div></div>'
+        + amount
+        + '<div class="row-actions">' + viewBtn
+        + '<button type="button" class="download-btn" data-index="' + index + '">下载</button>'
+        + '</div>'
+        + '</div>';
+    });
+    html += '</div>';
+    els.results.innerHTML = html;
+    refreshInvoiceQueryAmountDom();
+    updateInvoiceQuerySelection();
+  }
+
+  function renderInvoiceQueryError(message) {
+    const els = invoiceQueryState.els;
+    if (!els) return;
+    els.toolbar.style.display = 'none';
+    els.results.innerHTML = '<div class="error-box">搜索失败: ' + escHtml(message) + '</div>'
+      + '<div class="empty-state"><p>请重试</p></div>';
+  }
+
+  function renderInvoiceQueryState() {
+    const s = invoiceQueryState;
+    const els = s.els;
+    if (!els) return;
+    els.input.value = s.query || '';
+    els.searchBtn.disabled = !!s.loading;
+    if (s.loading) { renderInvoiceQueryLoading(); return; }
+    if (s.error) { renderInvoiceQueryError(s.error); return; }
+    if (s.searched) { renderInvoiceQueryResults(); return; }
+    els.toolbar.style.display = 'none';
+    els.results.innerHTML = '<div class="empty-state">'
+      + '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>'
+      + '<p>输入关键词，点击搜索</p></div>';
+  }
+
+  function selectedInvoiceQueryItems() {
+    const s = invoiceQueryState;
+    if (!s.els) return [];
+    return Array.from(s.els.results.querySelectorAll('.result-item .cb:checked')).map(function (cb) {
+      const index = Number(cb.getAttribute('data-index'));
+      return { index: index, item: s.results[index] };
+    }).filter(function (entry) { return !!entry.item; });
+  }
+
+  async function runInvoiceQuerySearch(win, doc) {
+    const s = invoiceQueryState;
+    if (s.loading || !s.els) return;
+    const keyword = String(s.els.input.value || '').trim();
+    if (!keyword) return;
+    const seq = ++s.seq;
+    s.query = keyword;
+    s.loading = true;
+    s.error = '';
+    s.els.searchBtn.disabled = true;
+    renderInvoiceQueryLoading();
+    try {
+      const data = await searchFeishuDocuments(keyword);
+      if (seq !== s.seq) return;
+      s.results = data.items || [];
+      s.hasMore = !!data.hasMore;
+      s.total = Number(data.total || s.results.length) || s.results.length;
+      s.rawCount = Number(data.rawCount || s.results.length) || s.results.length;
+      s.searched = true;
+      s.error = '';
+      s.loading = false;
+      renderInvoiceQueryResults();
+      enqueueInvoiceQueryAmounts(s.results);
+    } catch (err) {
+      if (seq !== s.seq) return;
+      s.results = [];
+      s.searched = true;
+      s.loading = false;
+      s.error = invoiceQueryErrorText(err);
+      renderInvoiceQueryError(s.error);
+      console.warn('[Nexus 发票查询] 搜索失败：', s.error);
+    } finally {
+      if (seq === s.seq && s.els) s.els.searchBtn.disabled = false;
+    }
+  }
+
+  async function downloadInvoiceQuerySingle(win, index, btn) {
+    const s = invoiceQueryState;
+    const item = s.results[index];
+    if (!item || s.batchBusy) return;
+    if (btn) { btn.disabled = true; btn.textContent = '下载中...'; }
+    try {
+      const blob = await withFeishuTokenRetry(function (token) {
+        return feishuDownloadBlob(item.token, token);
+      });
+      const filename = oaSafeFilename(item.title) || oaSafeFilename(item.token) || 'download';
+      oaSaveBlob(win, blob, filename);
+    } catch (err) {
+      invoiceQueryToast('下载失败: ' + invoiceQueryErrorText(err), 'error');
+    } finally {
+      if (btn && btn.isConnected) { btn.disabled = false; btn.textContent = '下载'; }
+    }
+  }
+
+  // 与「发票明细」的「查看」一致：在新标签页打开 PDF；先同步 window.open，避免异步完成后被浏览器拦截。
+  async function viewInvoiceQueryPdf(win, index) {
+    const item = invoiceQueryState.results[index];
+    if (!item) return;
+    if (!/\.pdf$/i.test(item.title)) {
+      invoiceQueryToast('仅支持查看 PDF 文件', 'error');
+      return;
+    }
+    const tab = win.open('about:blank', '_blank');
+    if (!tab) {
+      invoiceQueryToast('无法查看发票，请允许此页面打开新标签页后重试。', 'error');
+      return;
+    }
+    try {
+      tab.opener = null;
+      tab.document.title = '正在加载发票';
+      tab.document.body.textContent = '正在加载发票 PDF…';
+    } catch (e) { /* 忽略 */ }
+    try {
+      const blob = await withFeishuTokenRetry(function (token) {
+        return feishuDownloadBlob(item.token, token);
+      });
+      if (await blob.slice(0, 5).text() !== '%PDF-') throw new Error('飞书返回的文件不是 PDF');
+      if (tab.closed) return;
+      const url = win.URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+      tab.location.replace(url);
+      win.setTimeout(function () { try { win.URL.revokeObjectURL(url); } catch (e) { /* 忽略 */ } }, 300000);
+    } catch (err) {
+      try { if (!tab.closed) tab.close(); } catch (e) { /* 忽略 */ }
+      const msg = invoiceQueryErrorText(err);
+      invoiceQueryToast('查看失败: ' + msg, 'error');
+      console.warn('[Nexus 发票查询] 查看失败：', msg);
+    }
+  }
+
+  async function handleInvoiceQueryBatch(win, els) {
+    const s = invoiceQueryState;
+    if (s.batchBusy) return;
+    const chosen = selectedInvoiceQueryItems();
+    if (!chosen.length) return;
+    if (chosen.length === 1) {
+      const only = chosen[0];
+      const btn = els.results.querySelector('.download-btn[data-index="' + only.index + '"]');
+      await downloadInvoiceQuerySingle(win, only.index, btn);
+      return;
+    }
+    const seq = s.seq;
+    s.batchBusy = true;
+    els.batchBtn.disabled = true;
+    els.batchBtn.textContent = '打包中...';
+    const entries = [];
+    const failures = [];
+    const usedNames = new Set();
+    try {
+      for (const pick of chosen) {
+        const item = pick.item;
+        try {
+          const blob = await withFeishuTokenRetry(function (token) {
+            return feishuDownloadBlob(item.token, token);
+          });
+          if (seq !== s.seq || !s.host || !s.host.isConnected) return;
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          entries.push({ name: invoiceQueryZipName(item.title, usedNames), data: bytes });
+        } catch (err) {
+          failures.push({ title: item.title, message: invoiceQueryErrorText(err) });
+        }
+      }
+      if (seq !== s.seq || !s.host || !s.host.isConnected) return;
+      if (!entries.length) {
+        invoiceQueryToast('下载失败: ' + (failures[0] ? failures[0].message : '没有可下载的文件'), 'error');
+        return;
+      }
+      oaSaveBlob(win, buildInvoiceQueryZip(entries), 'downloads.zip');
+      if (failures.length) {
+        invoiceQueryToast('已打包 ' + entries.length + ' 个，' + failures.length + ' 个失败：' + failures[0].message, 'error');
+      } else {
+        invoiceQueryToast('已打包下载 ' + entries.length + ' 个文件', 'success');
+      }
+    } catch (err) {
+      if (seq === s.seq) invoiceQueryToast('下载失败: ' + invoiceQueryErrorText(err), 'error');
+    } finally {
+      if (seq === s.seq) {
+        s.batchBusy = false;
+        if (s.els && s.els.batchBtn) {
+          s.els.batchBtn.textContent = '下载';
+          updateInvoiceQuerySelection();
+        }
+      }
+    }
+  }
+
+  function hideInvoiceQueryNativeContent(section) {
+    const s = invoiceQueryState;
+    Array.from(section.children).forEach(function (child) {
+      if (child === s.host) return;
+      if (!s.hiddenNodes.has(child)) s.hiddenNodes.set(child, child.getAttribute('style'));
+      child.style.setProperty('display', 'none', 'important');
+    });
+  }
+
+  function ensureInvoiceQueryHost(win, doc) {
+    const s = invoiceQueryState;
+    const section = doc.querySelector('.v-layout-content .el-scrollbar__view > section');
+    if (!section) return;
+    if (s.host && s.host.isConnected && s.doc === doc && s.els) {
+      if (s.host.parentElement !== section) section.appendChild(s.host);
+      s.section = section;
+      hideInvoiceQueryNativeContent(section);
+      return;
+    }
+    const old = doc.getElementById(INVOICE_QUERY_HOST_ID);
+    if (old) old.remove();
+    const host = doc.createElement('div');
+    host.id = INVOICE_QUERY_HOST_ID;
+    host.style.cssText = 'display:block;width:100%;';
+    const shadow = host.attachShadow({ mode: 'open' });
+    const style = doc.createElement('style');
+    style.textContent = INVOICE_QUERY_CSS;
+    const holder = doc.createElement('div');
+    holder.innerHTML = INVOICE_QUERY_HTML;
+    const root = holder.firstElementChild;
+    shadow.appendChild(style);
+    shadow.appendChild(root);
+    section.appendChild(host);
+
+    const pick = function (name) { return root.querySelector('[data-gnx-fq="' + name + '"]'); };
+    const els = {
+      root: root,
+      input: pick('search-input'),
+      searchBtn: pick('search-btn'),
+      toolbar: pick('toolbar'),
+      selectAll: pick('select-all'),
+      countInfo: pick('count'),
+      batchBtn: pick('batch-btn'),
+      results: pick('results'),
+    };
+    s.host = host;
+    s.root = root;
+    s.shadow = shadow;
+    s.els = els;
+    s.win = win;
+    s.doc = doc;
+    s.section = section;
+    hideInvoiceQueryNativeContent(section);
+
+    if (!win.__gnxInvoiceQueryCapture) {
+      win.__gnxInvoiceQueryCapture = true;
+      doc.addEventListener('click', function (e) {
+        if (!s.open || s.doc !== doc) return;
+        const target = e.target;
+        if (!target || !target.closest) return;
+        const menuHit = target.closest('#v-menu .el-menu-item');
+        if (menuHit && menuHit.id !== INVOICE_QUERY_MENU_ID) { closeInvoiceQuery(); return; }
+        const tagHit = target.closest('#v-tags-view .v-tags-view__item');
+        if (tagHit && tagHit.id !== INVOICE_QUERY_TAG_ID) closeInvoiceQuery();
+      }, true);
+      doc.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && s.open) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeInvoiceQuery();
+        }
+      }, true);
+    }
+
+    els.searchBtn.addEventListener('click', function () {
+      runInvoiceQuerySearch(win, doc).catch(function (err) { console.warn('[Nexus 发票查询] 搜索异常：', err); });
+    });
+    els.input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runInvoiceQuerySearch(win, doc).catch(function (err) { console.warn('[Nexus 发票查询] 搜索异常：', err); });
+      }
+    });
+    els.selectAll.addEventListener('change', function () {
+      const checked = els.selectAll.checked;
+      els.results.querySelectorAll('.result-item .cb').forEach(function (cb) { cb.checked = checked; });
+      updateInvoiceQuerySelection();
+    });
+    els.results.addEventListener('change', function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains('cb')) updateInvoiceQuerySelection();
+    });
+    els.results.addEventListener('click', function (e) {
+      const viewBtn = (e.target && e.target.closest) ? e.target.closest('.view-btn') : null;
+      if (viewBtn && els.results.contains(viewBtn)) {
+        viewInvoiceQueryPdf(win, Number(viewBtn.getAttribute('data-index'))).catch(function (err) {
+          console.warn('[Nexus 发票查询] 查看异常：', err);
+        });
+        return;
+      }
+      const btn = (e.target && e.target.closest) ? e.target.closest('.download-btn') : null;
+      if (!btn || !els.results.contains(btn)) return;
+      downloadInvoiceQuerySingle(win, Number(btn.getAttribute('data-index')), btn).catch(function (err) {
+        console.warn('[Nexus 发票查询] 下载异常：', err);
+      });
+    });
+    els.batchBtn.addEventListener('click', function () {
+      handleInvoiceQueryBatch(win, els).catch(function (err) {
+        console.warn('[Nexus 发票查询] 批量下载异常：', err);
+      });
+    });
+    host.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeInvoiceQuery();
+      }
+    });
+
+    renderInvoiceQueryState();
+    if (!s.loading) {
+      try { els.input.focus({ preventScroll: true }); } catch (e) { /* 忽略 */ }
+    }
+  }
+
+  function invoiceQueryMenuTitle(el) {
+    const title = el && el.querySelector ? el.querySelector('.v-menu__title') : null;
+    return String((title || el || {}).textContent || '').trim();
+  }
+
+  function invoiceQueryTagTitle(el) {
+    const label = el && el.querySelector ? el.querySelector('.v-tags-view__item--label') : null;
+    return String((label || el || {}).textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function ensureInvoiceQueryTag(win, doc) {
+    const s = invoiceQueryState;
+    let tag = doc.getElementById(INVOICE_QUERY_TAG_ID);
+    if (tag && tag.isConnected && s.tag === tag) {
+      tag.classList.add('is-active');
+      return;
+    }
+    if (tag) tag.remove();
+    const natives = Array.from(doc.querySelectorAll('#v-tags-view .v-tags-view__item'))
+      .filter(function (el) { return el.id !== INVOICE_QUERY_TAG_ID; });
+    const ref = natives.find(function (el) { return !el.classList.contains('v-tags-view__item--affix'); }) || natives[0];
+    if (!ref || !ref.parentElement) return;
+    tag = ref.cloneNode(true);
+    tag.id = INVOICE_QUERY_TAG_ID;
+    tag.classList.remove('is-active', 'v-tags-view__item--affix');
+    tag.classList.add('is-active');
+    const label = tag.querySelector('.v-tags-view__item--label');
+    if (label) {
+      const close = label.querySelector('.v-tags-view__item--close');
+      while (label.firstChild) label.removeChild(label.firstChild);
+      label.appendChild(doc.createTextNode('发票查询'));
+      if (close) {
+        label.appendChild(doc.createTextNode(' '));
+        label.appendChild(close);
+      }
+    }
+    tag.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.v-tags-view__item--close')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeInvoiceQuery();
+        return;
+      }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      try { openInvoiceQuery(win, doc); } catch (err) { console.warn('[Nexus 发票查询] 打开失败：', err); }
+    }, true);
+    tag.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
+    ref.parentElement.appendChild(tag);
+    s.tag = tag;
+  }
+
+  function openInvoiceQuery(win, doc) {
+    const s = invoiceQueryState;
+    if (!S.enabled || !featureOn('invoice.query')) return;
+    if (s.open && s.doc === doc) {
+      const item = doc.getElementById(INVOICE_QUERY_MENU_ID);
+      if (item) item.classList.add('is-active');
+      ensureInvoiceQueryHost(win, doc);
+      ensureInvoiceQueryTag(win, doc);
+      if (!s.els) return;
+      try { s.els.input.focus({ preventScroll: true }); } catch (e) { /* 忽略 */ }
+      return;
+    }
+    if (!s.open) {
+      s.seq++;
+      const prev = Array.from(doc.querySelectorAll('#v-menu .el-menu-item.is-active'))
+        .filter(function (el) { return el.id !== INVOICE_QUERY_MENU_ID; });
+      s.prevActiveTitles = prev.map(invoiceQueryMenuTitle).filter(Boolean);
+      prev.forEach(function (el) { el.classList.remove('is-active'); });
+      const prevTags = Array.from(doc.querySelectorAll('#v-tags-view .v-tags-view__item.is-active'))
+        .filter(function (el) { return el.id !== INVOICE_QUERY_TAG_ID; });
+      s.prevActiveTagTitles = prevTags.map(invoiceQueryTagTitle).filter(Boolean);
+      prevTags.forEach(function (el) { el.classList.remove('is-active'); });
+    }
+    s.open = true;
+    s.openHref = String(win.location.href || '');
+    const item = doc.getElementById(INVOICE_QUERY_MENU_ID);
+    if (item) item.classList.add('is-active');
+    ensureInvoiceQueryHost(win, doc);
+    ensureInvoiceQueryTag(win, doc);
+  }
+
+  function closeInvoiceQuery() {
+    const s = invoiceQueryState;
+    const doc = s.doc;
+    if (!s.open && !s.host) {
+      s.prevActiveTitles = [];
+      s.prevActiveTagTitles = [];
+      return;
+    }
+    s.seq++;
+    s.loading = false;
+    s.batchBusy = false;
+    if (s.host) {
+      try { s.host.remove(); } catch (e) { /* 忽略 */ }
+    }
+    s.hiddenNodes.forEach(function (styleText, node) {
+      if (!node || !node.isConnected) return;
+      if (styleText === null) node.removeAttribute('style');
+      else node.setAttribute('style', styleText);
+    });
+    s.hiddenNodes = new Map();
+    s.section = null;
+    s.host = null;
+    s.root = null;
+    s.shadow = null;
+    s.els = null;
+    s.open = false;
+    if (doc) {
+      const item = doc.getElementById(INVOICE_QUERY_MENU_ID);
+      if (item) item.classList.remove('is-active');
+      // Vue 可能已在打开期间重建菜单 / 标签节点，按标题找回原来的高亮项
+      const candidates = Array.from(doc.querySelectorAll('#v-menu .el-menu-item'))
+        .filter(function (el) { return el.id !== INVOICE_QUERY_MENU_ID; });
+      s.prevActiveTitles.forEach(function (title) {
+        const hit = candidates.find(function (el) { return invoiceQueryMenuTitle(el) === title; });
+        if (hit) hit.classList.add('is-active');
+      });
+      const tag = doc.getElementById(INVOICE_QUERY_TAG_ID);
+      if (tag) tag.remove();
+      const nativeTags = Array.from(doc.querySelectorAll('#v-tags-view .v-tags-view__item'))
+        .filter(function (el) { return el.id !== INVOICE_QUERY_TAG_ID; });
+      s.prevActiveTagTitles.forEach(function (title) {
+        const hit = nativeTags.find(function (el) { return invoiceQueryTagTitle(el) === title; });
+        if (hit) hit.classList.add('is-active');
+      });
+    }
+    s.prevActiveTitles = [];
+    s.prevActiveTagTitles = [];
+    s.tag = null;
+    s.openHref = '';
+    s.win = null;
+    s.doc = null;
+  }
+
+  function findInvoiceQuerySubmenu(doc) {
+    const menu = doc.getElementById('v-menu');
+    if (!menu) return null;
+    const rootList = menu.querySelector('.el-scrollbar__view > ul.el-menu');
+    if (!rootList) return null;
+    const tops = Array.from(rootList.children).filter(function (el) { return el.tagName === 'LI'; });
+    const crm = tops[2];
+    if (!crm || !crm.classList.contains('el-sub-menu')) return null;
+    return Array.from(crm.children).find(function (el) {
+      return el.tagName === 'UL' && el.classList.contains('el-menu');
+    }) || null;
+  }
+
+  function createInvoiceQueryMenuItem(win, doc) {
+    const ref = doc.querySelector('#v-menu li.el-menu-item');
+    let item;
+    if (ref) {
+      item = ref.cloneNode(true);
+    } else {
+      item = doc.createElement('li');
+      item.className = 'el-menu-item';
+      item.setAttribute('role', 'menuitem');
+      item.innerHTML = '<i class="el-icon v-icon" style="font-size:16px;"><span style="font-size:16px;height:1em;"></span></i><span class="v-menu__title"></span>';
+    }
+    item.id = INVOICE_QUERY_MENU_ID;
+    item.classList.remove('is-active', 'is-disabled', 'is-focused', 'is-focus');
+    item.removeAttribute('style');
+    item.removeAttribute('aria-current');
+    item.removeAttribute('aria-disabled');
+    item.setAttribute('tabindex', '-1');
+    const title = item.querySelector('.v-menu__title');
+    if (title) title.textContent = '发票查询';
+    const icon = item.querySelector('i.v-icon span');
+    if (icon) {
+      icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+    }
+    item.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      try { openInvoiceQuery(win, doc); } catch (err) { console.warn('[Nexus 发票查询] 打开失败：', err); }
+    }, true);
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        try { openInvoiceQuery(win, doc); } catch (err) { console.warn('[Nexus 发票查询] 打开失败：', err); }
+      }
+    }, true);
+    return item;
+  }
+
+  function setupInvoiceQuery(win, doc) {
+    const s = invoiceQueryState;
+    if (!featureOn('invoice.query')) {
+      if (s.open || s.host || doc.getElementById(INVOICE_QUERY_MENU_ID)) teardownInvoiceQuery(doc);
+      return;
+    }
+    if (s.open && s.doc === doc && s.openHref && String(win.location.href || '') !== s.openHref) {
+      closeInvoiceQuery();
+    }
+    const submenu = findInvoiceQuerySubmenu(doc);
+    if (!submenu) return;
+    let item = doc.getElementById(INVOICE_QUERY_MENU_ID);
+    if (!item || item.parentElement !== submenu) {
+      if (item) item.remove();
+      item = createInvoiceQueryMenuItem(win, doc);
+      submenu.appendChild(item);
+    }
+    if (s.open) {
+      item.classList.add('is-active');
+      ensureInvoiceQueryHost(win, doc);
+      ensureInvoiceQueryTag(win, doc);
+    }
+  }
+
+  function teardownInvoiceQuery(doc) {
+    const s = invoiceQueryState;
+    const d = doc || s.doc || PAGE_WIN.document;
+    closeInvoiceQuery();
+    const item = d.getElementById(INVOICE_QUERY_MENU_ID);
+    if (item) item.remove();
+    const tag = d.getElementById(INVOICE_QUERY_TAG_ID);
+    if (tag) tag.remove();
+    s.results = [];
+    s.query = '';
+    s.searched = false;
+    s.loading = false;
+    s.error = '';
+    s.hasMore = false;
+    s.total = 0;
+    s.rawCount = 0;
+    s.batchBusy = false;
+    s.seq++;
+    s.amountEpoch++;
+    s.amountQueue = [];
+    s.amountActive = 0;
+    s.amounts = new Map();
+  }
 
   const PANEL_ID = 'gnx-toolbox-panel';
   const GEAR_ID  = 'gnx-toolbox-gear';
+  const SETTINGS_TABS = [
+    { id: 'stock', label: '库存可用量' },
+    { id: 'reservation', label: '预留单' },
+    { id: 'other', label: '其他' },
+    { id: 'update', label: '更新' },
+  ];
+  let settingsActiveTab = 'stock';
 
   function removeSettingsPanel() {
     const overlay = document.getElementById(PANEL_ID);
@@ -3245,10 +4590,8 @@
     updateBoxRef = null;
   }
 
-  // 开关切换后把改动立刻反映到页面上
   function applyEverything(win, doc) {
     if (!S.enabled) {
-      // 总开关关闭：撤掉本脚本注入的一切（⚙ 保留，否则没法再打开）
       try {
         const w = document.getElementById('gnx-controls'); if (w) w.remove();
         const p = document.getElementById('gw-status-panel'); if (p) p.remove();
@@ -3258,6 +4601,8 @@
       } catch (e) { /* 忽略 */ }
       try { teardownCopyUpgrade(document); } catch (e) { /* 忽略 */ }
       try { teardownOaDownload(); } catch (e) { /* 忽略 */ }
+      try { teardownInvoiceTab(document); } catch (e) { /* 忽略 */ }
+      try { teardownInvoiceQuery(document); } catch (e) { /* 忽略 */ }
       try { removeSummaryBar(doc); } catch (e) { /* 忽略 */ }
       try { restoreWideWarehouseColumn(win); } catch (e) { /* 忽略 */ }
       ensureGearButton(win, doc);
@@ -3269,6 +4614,8 @@
     try { applyMoveButtonPlacement(); } catch (e) { /* 忽略 */ }
     try { applyCopyUpgrade(win, doc); } catch (e) { /* 忽略 */ }
     try { applyOaDownload(win, doc).catch(function () {}); } catch (e) { /* 忽略 */ }
+    try { setupInvoiceTab(win, doc); } catch (e) { /* 忽略 */ }
+    try { setupInvoiceQuery(win, doc); } catch (e) { /* 忽略 */ }
     try { applyStockSummary(win, doc); } catch (e) { /* 忽略 */ }
     try { applyWideWarehouseColumn(win, doc); } catch (e) { /* 忽略 */ }
     ensureGearButton(win, doc);
@@ -3279,29 +4626,51 @@
     refreshGearBadge(doc);   // 别的 frame / 上次会话查到的结果先点亮红点
     const overlay = doc.createElement('div');
     overlay.id = PANEL_ID;
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(17,24,39,.5);display:flex;align-items:center;justify-content:center;font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1f2937;';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1f2937;';
+    const style = doc.createElement('style');
+    style.textContent = [
+      '#gnx-toolbox-panel .gnx-set-tabs{display:flex;align-items:flex-end;gap:6px;padding:14px 24px 0;border-bottom:1px solid #e5e7eb;background:#fff;flex:none;}',
+      '#gnx-toolbox-panel .gnx-set-tab{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:7px;padding:10px 18px 9px;border:1px solid transparent;border-bottom:none;border-radius:11px 11px 0 0;background:#eef2f7;color:#64748b;font-size:13px;font-weight:600;line-height:1.4;cursor:pointer;position:relative;top:1px;transition:background .15s,color .15s;white-space:nowrap;}',
+      '#gnx-toolbox-panel .gnx-set-tab svg{flex:none;opacity:.8;}',
+      '#gnx-toolbox-panel .gnx-set-tab:hover{background:#e2e8f0;color:#334155;}',
+      '#gnx-toolbox-panel .gnx-set-tab[aria-selected="true"]{background:#fff;color:#2563eb;border-color:#e5e7eb;box-shadow:0 -2px 8px rgba(37,99,235,.08);}',
+      '#gnx-toolbox-panel .gnx-set-tab[aria-selected="true"] svg{opacity:1;}',
+      '#gnx-toolbox-panel .gnx-set-tab:focus-visible{outline:2px solid #93c5fd;outline-offset:-2px;}',
+    ].join('\n');
+    overlay.appendChild(style);
     const panel = doc.createElement('div');
-    panel.style.cssText = 'width:560px;max-width:94vw;max-height:90vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 10px 60px rgba(0,0,0,.35);';
+    panel.style.cssText = 'width:720px;max-width:94vw;height:min(780px,92vh);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:16px;box-shadow:0 24px 80px rgba(15,23,42,.35);';
 
     const head = doc.createElement('div');
-    head.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #e5e7eb;';
+    head.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:18px 24px 16px;border-bottom:1px solid #eef2f6;flex:none;';
     const titleWrap = doc.createElement('div');
     const title = doc.createElement('div');
     title.textContent = 'Nexus工具箱(For EU)';
-    title.style.cssText = 'font-weight:700;font-size:16px;color:#111827;';
+    title.style.cssText = 'font-weight:700;font-size:18px;color:#111827;';
     const subtitle = doc.createElement('div');
-    subtitle.textContent = '所有功能仅对EU定制，其他区域未适配';
+    subtitle.textContent = '仅适用于 EU，其他区域暂未测试，请酌情使用';
     subtitle.style.cssText = 'font-size:12px;color:#9ca3af;margin-top:2px;';
     titleWrap.appendChild(title); titleWrap.appendChild(subtitle);
     const close = doc.createElement('button');
     close.textContent = '×';
-    close.style.cssText = 'border:none;background:none;font-size:22px;line-height:1;cursor:pointer;color:#6b7280;padding:0 4px;';
+    close.style.cssText = 'width:30px;height:30px;border:none;border-radius:8px;background:#f1f5f9;font-size:20px;line-height:1;cursor:pointer;color:#64748b;padding:0;';
     close.onclick = () => removeSettingsPanel();
     head.appendChild(titleWrap); head.appendChild(close);
     panel.appendChild(head);
 
+    const masterHost = doc.createElement('div');
+    masterHost.style.cssText = 'padding:14px 24px 0;flex:none;';
+    panel.appendChild(masterHost);
+
+    const tabbar = doc.createElement('div');
+    tabbar.className = 'gnx-set-tabs';
+    tabbar.setAttribute('role', 'tablist');
+    tabbar.setAttribute('aria-label', '设置分类');
+    panel.appendChild(tabbar);
+
     const body = doc.createElement('div');
-    body.style.cssText = 'padding:10px 20px 20px;';
+    body.style.cssText = 'flex:1;min-height:0;overflow:auto;padding:8px 24px 20px;background:#fff;';
+    panel.appendChild(body);
 
     const makeSwitch = (path) => {
       const wrap = doc.createElement('label');
@@ -3343,7 +4712,6 @@
       return row;
     };
 
-    // 复选框行（用于「只展示GE仓库库存」这类默认勾选的选择框）
     const showCheckbox = (labelText, path, hint) => {
       const row = doc.createElement('label');
       row.style.cssText = 'display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #f3f4f6;cursor:pointer;';
@@ -3370,7 +4738,6 @@
       return row;
     };
 
-    // OA 账号 / 密码输入块；密码默认 password，可勾选「显示密码」切到明文
     const makeOaCredRow = () => {
       const wrap = doc.createElement('div');
       wrap.style.cssText = 'padding:11px 0 4px;border-bottom:1px solid #f3f4f6;';
@@ -3412,24 +4779,9 @@
       wrap.appendChild(showRow);
 
       const hint = doc.createElement('div');
-      hint.textContent = '账号密码保存在本机浏览器，脚本更新后仍会保留；优先复用浏览器中的 OA 会话，只有会话过期时才自动登录刷新。';
+      hint.textContent = '保存在本机浏览器；仅 OA 会话过期时重新登录。';
       hint.style.cssText = 'font-size:12px;color:#9ca3af;line-height:1.6;';
       wrap.appendChild(hint);
-      return wrap;
-    };
-
-    const moduleHeader = (text, isFirst) => {
-      const wrap = doc.createElement('div');
-      wrap.style.cssText = 'margin:' + (isFirst ? '2px 0 8px' : '18px 0 8px') + ';';
-      if (!isFirst) {
-        const line = doc.createElement('div');
-        line.style.cssText = 'height:1px;background:#e5e7eb;margin-bottom:10px;';
-        wrap.appendChild(line);
-      }
-      const label = doc.createElement('div');
-      label.textContent = text;
-      label.style.cssText = 'font-size:13px;color:#1f2937;font-weight:700;letter-spacing:.4px;';
-      wrap.appendChild(label);
       return wrap;
     };
 
@@ -3444,7 +4796,6 @@
       sel.disabled = true;
       sel.innerHTML = '<option value="">加载中…</option>';
       sel.addEventListener('change', () => { S.orgName = sel.value; saveSettings(); });
-      // 组织列表只来自当前字典；不保留字典里已不存在的旧名称
       fetchOrgOptions().then((orgs) => {
         sel.innerHTML = '';
         orgs.forEach((o) => {
@@ -3475,52 +4826,74 @@
       return row;
     };
 
-    const mkNum = (key, w) => {
-      const i = doc.createElement('input');
-      i.type = 'number'; i.value = S[key];
-      i.style.cssText = 'width:' + w + ';padding:6px 8px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;';
-      i.addEventListener('change', () => { S[key] = String(i.value); saveSettings(); });
-      return i;
+    const master = showToggle('启用 Nexus 工具箱', 'enabled', '关闭后停用全部功能');
+    master.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;margin:0;';
+    masterHost.appendChild(master);
+
+    const pages = {};
+    const tabButtons = [];
+    const folderIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+    const makePage = (id) => {
+      const page = doc.createElement('div');
+      page.setAttribute('role', 'tabpanel');
+      page.setAttribute('data-gnx-settings-page', id);
+      page.style.cssText = 'display:none;';
+      body.appendChild(page);
+      pages[id] = page;
+      return page;
     };
+    const showSettingsTab = (id) => {
+      if (!pages[id]) id = 'stock';
+      settingsActiveTab = id;
+      Object.keys(pages).forEach((key) => { pages[key].style.display = key === id ? 'block' : 'none'; });
+      tabButtons.forEach((btn) => {
+        const on = btn.getAttribute('data-gnx-settings-tab') === id;
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.tabIndex = on ? 0 : -1;
+      });
+    };
+    SETTINGS_TABS.forEach((tab) => {
+      const btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gnx-set-tab';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('data-gnx-settings-tab', tab.id);
+      btn.setAttribute('aria-selected', 'false');
+      const icon = doc.createElement('span');
+      icon.style.cssText = 'display:inline-flex;align-items:center;';
+      icon.innerHTML = folderIcon;
+      btn.appendChild(icon);
+      btn.appendChild(doc.createTextNode(tab.label));
+      btn.addEventListener('click', () => showSettingsTab(tab.id));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const cur = SETTINGS_TABS.findIndex((t) => t.id === settingsActiveTab);
+        const delta = e.key === 'ArrowRight' ? 1 : -1;
+        const next = SETTINGS_TABS[(cur + delta + SETTINGS_TABS.length) % SETTINGS_TABS.length];
+        showSettingsTab(next.id);
+        const target = tabButtons.find((b) => b.getAttribute('data-gnx-settings-tab') === next.id);
+        if (target) target.focus();
+      });
+      tabButtons.push(btn);
+      tabbar.appendChild(btn);
+    });
 
-    // —— 总开关 ——
-    const master = showToggle('启用 Nexus 工具箱', 'enabled', '关闭后所有功能立即停用（含下方全部开关）');
-    master.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #dbeafe;background:#f8fbff;border-radius:10px;margin:6px 0 4px;';
-    body.appendChild(master);
+    const stockPage = makePage('stock');
+    stockPage.appendChild(showToggle('自动选择库存组织', 'stock.autoOrg', '自动选择下方库存组织'));
+    stockPage.appendChild(makeOrgRow());
+    stockPage.appendChild(showToggle('自动筛选可用量', 'stock.autoFilter', '开启后固定筛选可用量 1–999999'));
+    stockPage.appendChild(showToggle('排序优化', 'stock.sortOptimize', '按预计入库时间排序'));
+    stockPage.appendChild(showToggle('物料库存汇总', 'stock.summary', '在「导出」旁显示库存汇总'));
+    stockPage.appendChild(showCheckbox('只展示GE仓库库存', 'stock.geOnly', '仅统计仓库名含 GE 的库存'));
+    stockPage.appendChild(showToggle('放宽仓库名称列', 'stock.wideWarehouse', '「仓库名称」列加宽至 280px'));
 
-    // —— 库存可用量 ——
-    body.appendChild(moduleHeader('库存可用量', false));
-    body.appendChild(showToggle('自动选择库存组织', 'stock.autoOrg', '进页面后自动把「库存组织编码」切到下面选定的组织'));
-    body.appendChild(makeOrgRow());
-
-    const autoRow = doc.createElement('div');
-    autoRow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #f3f4f6;';
-    const autoLeft = doc.createElement('div');
-    autoLeft.style.cssText = 'display:flex;align-items:center;gap:10px;';
-    const autoLabel = doc.createElement('span');
-    autoLabel.textContent = '自动筛选可用量';
-    autoLabel.style.cssText = 'color:#374151;';
-    autoLeft.appendChild(autoLabel); autoLeft.appendChild(makeSwitch('stock.autoFilter'));
-    const range = doc.createElement('div');
-    range.style.cssText = 'display:flex;align-items:center;gap:6px;';
-    range.appendChild(mkNum('availMin', '70px'));
-    const dash = doc.createElement('span'); dash.textContent = '—'; dash.style.cssText = 'color:#9ca3af;';
-    range.appendChild(dash);
-    range.appendChild(mkNum('availMax', '90px'));
-    autoRow.appendChild(autoLeft); autoRow.appendChild(range);
-    body.appendChild(autoRow);
-
-    body.appendChild(showToggle('排序优化', 'stock.sortOptimize', '按预计入库时间对全部数据整体排序（点该列表头可切换升降序）'));
-    body.appendChild(showToggle('物料库存汇总', 'stock.summary', '点「搜索」后在「导出」按钮旁汇总该物料在库/在途/在制的总可用量'));
-    body.appendChild(showCheckbox('只展示GE仓库库存', 'stock.geOnly', '汇总时剔除仓库名称不含「GE」的仓库；取消勾选则统计全部仓库'));
-    body.appendChild(showToggle('放宽仓库名称列', 'stock.wideWarehouse', '把「仓库名称」列默认加宽到 280px（表格可横向滚动）'));
-
-    // —— 预留单 ——
-    body.appendChild(moduleHeader('预留单', false));
-    body.appendChild(showToggle('隐藏预留数量为0的行', 'res.hideZeroQty', '预留数量为 0 的明细行不展示'));
-    body.appendChild(showToggle('预计入库时间悬停显示 ISO 周数', 'res.weekTooltip', '悬停「预计入库时间」单元格显示「xxxx年第N周 星期X」'));
-    body.appendChild(showToggle('库存状态客户端筛选', 'res.statusFilter', '在「库存状态」列表头加筛选图标，可勾选显示哪些状态'));
-    body.appendChild(showToggle('复制按钮升级', 'copy.upgrade', '预留单/实单备货的「复制」增加「复制全部」（明细行一并带出）'));
+    const reservationPage = makePage('reservation');
+    reservationPage.appendChild(showToggle('隐藏预留数量为0的行', 'res.hideZeroQty', '隐藏数量为 0 的明细'));
+    reservationPage.appendChild(showToggle('预计入库时间悬停显示 ISO 周数', 'res.weekTooltip', '悬停查看 ISO 周数'));
+    reservationPage.appendChild(showToggle('库存状态客户端筛选', 'res.statusFilter', '按库存状态筛选明细'));
+    reservationPage.appendChild(showToggle('复制按钮升级', 'copy.upgrade', '增加「复制全部」'));
+    reservationPage.appendChild(showToggle('发票明细', 'res.invoice', '查询 OA 发票号与金额'));
 
     const sizeRow = doc.createElement('div');
     sizeRow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #f3f4f6;';
@@ -3536,38 +4909,30 @@
     });
     sizeSel.addEventListener('change', () => {
       S.pageSize = sizeSel.value; saveSettings();
-      // 允许切换后重新应用一次（旧实现用 Set 去重，一次页面只设一次）
       PAGE_WIN.__gwPageSizeDone = new Set();
       try { if (typeof PAGE_WIN.__gwReservationApply === 'function') PAGE_WIN.__gwReservationApply(); } catch (e) { /* 忽略 */ }
     });
     sizeRow.appendChild(sizeLabel); sizeRow.appendChild(sizeSel);
-    body.appendChild(sizeRow);
+    reservationPage.appendChild(sizeRow);
+    reservationPage.appendChild(showToggle('PI / BPO 下载', 'oa.download', '显示 PI/BPO 下载入口'));
+    reservationPage.appendChild(makeOaCredRow());
+    reservationPage.appendChild(showToggle('挪用公共库存', 'move.crossMove', '预留明细页新增按钮'));
+    reservationPage.appendChild(showToggle('跨库挪单·未选仓库免校验', 'move.warehouseBypass', '未选仓库也可跨库挪单'));
+    reservationPage.appendChild(showToggle('添加行Beta', 'create.addRowBeta', '跨仓库搜索并添加明细行'));
 
-    // —— OA 下载 ——
-    body.appendChild(moduleHeader('OA 下载', false));
-    body.appendChild(showToggle('PI / BPO 下载', 'oa.download', '预留单详情在「复制」旁显示「下载」；只有 OA 搜索到该订单时才出现'));
-    body.appendChild(makeOaCredRow());
+    const otherPage = makePage('other');
+    otherPage.appendChild(showToggle('发票查询', 'invoice.query', '在 CRM 左侧菜单显示飞书文档搜索与下载入口'));
 
-    // —— 挪库存 / 跨库挪单 ——
-    body.appendChild(moduleHeader('挪库存 · 跨库挪单', false));
-    body.appendChild(showToggle('挪用公共库存', 'move.crossMove', '预留明细页新增按钮'));
-    body.appendChild(showToggle('跨库挪单·未选仓库免校验', 'move.warehouseBypass', '去除跨库挪单功能的仓库必选限制'));
-
-    // —— 新增预留单 · 明细行 ——
-    body.appendChild(moduleHeader('新增预留单 · 明细行', false));
-    body.appendChild(showToggle('添加行Beta', 'create.addRowBeta', '在「添加行」旁新增按钮：去除新增行仓库限制'));
-
-    // —— 更新（检查更新 / 一键拉起安装页） ——
-    body.appendChild(moduleHeader('更新', false));
-    body.appendChild(showToggle('启动时自动检查更新', 'update.autoCheck', '每 24 小时最多一次；发现新版本时 ⚙ 上显示红点'));
+    const updatePage = makePage('update');
+    updatePage.appendChild(showToggle('启动时自动检查更新', 'update.autoCheck', '每 24 小时检查一次'));
     const updateBox = doc.createElement('div');
     updateBox.id = 'gnx-update-box';
-    body.appendChild(updateBox);
+    updatePage.appendChild(updateBox);
     updateBoxRef = { box: updateBox, win: win, doc: doc };
     renderUpdateBox(updateBox, win, doc);
 
     const foot = doc.createElement('div');
-    foot.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:16px 0 0;';
+    foot.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid #e5e7eb;background:#fafbfc;flex:none;';
     const resetBtn = doc.createElement('button');
     resetBtn.textContent = '恢复默认';
     resetBtn.style.cssText = 'padding:7px 14px;border:1px solid #d1d5db;background:#fff;border-radius:8px;cursor:pointer;color:#374151;';
@@ -3586,16 +4951,15 @@
       removeSettingsPanel();
     };
     foot.appendChild(resetBtn); foot.appendChild(saveBtn);
-    body.appendChild(foot);
+    panel.appendChild(foot);
+    showSettingsTab(settingsActiveTab);
 
-    panel.appendChild(body);
     overlay.appendChild(panel);
     overlay.addEventListener('click', (e) => { if (e.target === overlay) removeSettingsPanel(); });
     (doc.body || doc.documentElement).appendChild(overlay);
   }
 
   function ensureGearButton(win, doc) {
-    // ⚠ 即使总开关关闭也保留齿轮，否则用户没法再打开面板把它开回来
     const existing = doc.getElementById(GEAR_ID);
     if (existing) { applyGearBadge(existing, doc); return; }
     const btn = doc.createElement('div');
@@ -3608,7 +4972,6 @@
     (doc.body || doc.documentElement).appendChild(btn);
   }
 
-  // 面板可能开在 iframe 里：把改动广播出去，外层 / 内嵌页各自重新同步一次
   function notifyPeers(message) {
     const origin = String((PAGE_WIN.location && PAGE_WIN.location.origin) || '');
     try { PAGE_WIN.postMessage(message, origin && origin !== 'null' ? origin : '*'); } catch (e) { /* 忽略 */ }
@@ -3626,26 +4989,6 @@
     try { applyMoveButtonPlacement(); } catch (e) { /* 忽略 */ }
   });
 
-  /* =========================================================================
-   * 9.5 主动检查更新 + 一键更新（⚙ 面板里的「检查更新」）
-   *
-   * 为什么脚本要自己查：Tampermonkey 自带的更新是「后台按周期轮询
-   * @updateURL 里的 @version」，周期默认 24h 且带随机延迟；脚本既触发不了它，
-   * 也不知道它什么时候跑，想看「现在有没有新版」只能去油猴面板点。
-   *
-   * 能做到什么：
-   *   1) 检测：自己 fetch 远端 .user.js，解析头部 @version，与 GM_info 里的
-   *      已安装版本比对（@grant none 下没有 GM_* 函数，但 GM_info 仍然可用）；
-   *   2) 提示：⚙ 上红点 + 右下角小提示 + 面板版本行；启动时最多每 24h 自动查一次；
-   *   3) 安装：油猴**没有**「静默安装/写入脚本」的 API（安全设计，否则任意网页都能
-   *      改脚本）。但脚本可以替用户打开 .user.js 地址 —— 油猴会直接拉起安装页，
-   *      用户点「安装 / 更新」即可，装完刷新本页生效。
-   *   结论：「检测 + 提醒 + 一键拉起安装页」是可做的闭环，「后台静默自动装」不行。
-   *
-   * 缓存：jsDelivr 对分支（@main）缓存 12h，手动检查前先调 purge 清一次缓存
-   * （被墙 / CORS 失败都忽略），清不掉就退 GitHub raw，避免「刚推的新版查不到」。
-   * =======================================================================*/
-
   const UPDATE_REPO = '1274706509/Nexus-Toolbox';
   const UPDATE_BRANCH = 'main';
   const UPDATE_CDN = 'https://cdn.jsdelivr.net/gh/' + UPDATE_REPO + '@' + UPDATE_BRANCH + '/';
@@ -3655,12 +4998,10 @@
   const UPDATE_CHECK_INTERVAL = 24 * 60 * 60 * 1000;   // 自动检查最小间隔
   const UPDATE_TOAST_KEY = 'gnx_update_toast_version';  // 同一版本每次会话只提示一次
 
-  // GM_info 由油猴注入（官方文档明确）
   const GM_INFO = (() => {
     try { return (typeof GM_info !== 'undefined') ? GM_info : null; } catch (e) { return null; }
   })();
-  // ⚠ 兜底值：拿不到 GM_info（例如手动注入调试）时用，改版本号时与头部 @version 一起改
-  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.1.3';
+  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.1.5';
 
   let updateRun = null;       // 进行中的检查（Promise），防重复点击
   let updateResult = null;    // 本 frame 最近一次检查结果
@@ -3668,7 +5009,6 @@
 
   const storedLatestVersion = () => String(S['update.latestVersion'] || '').trim();
 
-  // 版本比较：按数字段比大小（1.0.10 > 1.0.9）；预发布后缀忽略
   function cmpVersion(a, b) {
     const pa = String(a == null ? '' : a).replace(/^v/i, '').split(/[.+-]/);
     const pb = String(b == null ? '' : b).replace(/^v/i, '').split(/[.+-]/);
@@ -3681,7 +5021,6 @@
     return 0;
   }
 
-  // 解析油猴脚本头部（meta.js 与 user.js 通用）
   function parseScriptMeta(text) {
     const m = /\/\/\s*==UserScript==([\s\S]*?)\/\/\s*==\/UserScript==/.exec(String(text == null ? '' : text));
     if (!m) return null;
@@ -3723,7 +5062,6 @@
     }
   }
 
-  // 源顺序：@downloadURL（一般是 jsDelivr）→ GitHub raw；去重
   function updateSourceList() {
     const gmDownload = (GM_INFO && GM_INFO.script && GM_INFO.script.downloadURL) || '';
     const list = [
@@ -3759,7 +5097,6 @@
       source: '', error: '', installUrl: '', installOpenedAt: 0,
     };
 
-    // 手动检查：先清 jsDelivr 的分支缓存，保证「刚推上去的版本」能立刻看到
     if (manual) {
       try { await fetchText(addCacheBust(UPDATE_PURGE_URL), 6000); } catch (e) { /* 被墙 / 限流：忽略 */ }
     }
@@ -3814,7 +5151,6 @@
     return run;
   }
 
-  // 检查结果广播给其它 frame（例如面板开在内嵌页、⚙ 在顶层壳）
   function broadcastUpdate(out) {
     const msg = { type: 'gnx-toolbox-update', version: out.remote, at: out.at };
     const targets = [];
@@ -3826,7 +5162,6 @@
   PAGE_WIN.addEventListener('message', (event) => {
     const d = event.data;
     if (!d || typeof d !== 'object' || d.type !== 'gnx-toolbox-update' || !d.version) return;
-    // 只认同源 frame 的消息（file:// / 沙箱页 origin 为 null，跳过校验）
     const origin = String(event.origin || '');
     if (origin && origin !== 'null' && PAGE_WIN.location.origin && origin !== PAGE_WIN.location.origin) return;
     S['update.latestVersion'] = String(d.version);
@@ -3834,8 +5169,6 @@
     saveSettings();
     refreshUpdateUi();
   });
-
-  /* ---------- 更新：⚙ 红点 / 小提示 ---------- */
 
   function applyGearBadge(btn, doc) {
     if (!btn) return;
@@ -3846,7 +5179,6 @@
     if (has && !dot) {
       dot = d.createElement('span');
       dot.className = 'gnx-gear-dot';
-      // ⚙ 本身是 position:fixed，子元素用绝对定位贴右上角
       dot.style.cssText = 'position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#f56c6c;border:2px solid #fff;box-sizing:content-box;pointer-events:none;';
       btn.appendChild(dot);
     } else if (!has && dot) {
@@ -3906,8 +5238,6 @@
     setTimeout(() => { if (host.isConnected) host.remove(); }, 20000);
   }
 
-  /* ---------- 更新：面板里的展示 ---------- */
-
   function effectiveUpdateResult() {
     if (updateResult) return updateResult;
     const stored = storedLatestVersion();
@@ -3941,7 +5271,6 @@
     });
   }
 
-  // 打开 .user.js：油猴会拦截并直接拉起「安装 / 更新」页
   function openInstaller(win, doc, res) {
     const url = installUrlOf(res);
     let opened = null;
@@ -3950,7 +5279,6 @@
     if (res) res.installOpenedAt = Date.now();
     refreshUpdateUi();
     if (!opened) {
-      // 弹窗被拦：把地址摆出来，用户可复制到地址栏打开（同样会拉起安装页）
       showDialog({
         type: 'warn',
         message: '新窗口被浏览器拦下了。\n请复制下面的地址，粘贴到地址栏打开完成安装：\n' + url,
@@ -4054,7 +5382,6 @@
     refreshGearBadge(ctx ? ctx.doc : document);
   }
 
-  // 启动时自动查一次（每 24h 最多一次，只在顶层页面跑，避免每个 iframe 各查一遍）
   function scheduleAutoUpdateCheck(win, doc) {
     if (!S.enabled || !S['update.autoCheck']) return;
     if (win.top !== win) return;
@@ -4067,20 +5394,9 @@
     }, 4000);
   }
 
-  /* =========================================================================
-   * 11. 新增预留单：「添加行Beta」——用 /stock-availability/page 跨仓库加明细行
-   *   为什么另开按钮：原生「添加行」走 /stock-availability/query，该接口**强制
-   *   要求 warehouseCode**（缺则 400「仓库编码不能为空」），只能查当前订单仓库；
-   *   而 /stock-availability/page 不要求仓库，天然支持跨仓库。原生弹窗完全不动。
-   *   加行落点：复用页面 ref（stockAvailabilityAddDialogRef）上的 onSuccess(rows[])
-   *   —— 它会补 preOrderNo/customerNo/customerName、调 product-v2 富化
-   *   （productName / warranty / standardWarranty / spareWarranty）并追加到 form.items。
-   * =======================================================================*/
-
   const ADD_ROW_BETA_BTN_ID = 'gnx-add-row-beta-btn';
   const ADD_ROW_BETA_DLG_ID = 'gnx-add-row-beta-dialog';
 
-  // 创建/编辑预留单页的组件实例（模板 ref 挂在它上面）
   function findReservationEditPage() {
     const appEl = document.querySelector('#app');
     const app = appEl && appEl.__vue_app__;
@@ -4118,7 +5434,6 @@
     return typeof fn === 'function' ? fn : null;
   }
 
-  // page 行 → 「添加行」交给 onSuccess 的行形状（productName/质保由页面 product-v2 富化）
   function mapStockRowToAddRow(rec, productName) {
     const s = (v) => (v == null ? '' : v);
     return {
@@ -4148,11 +5463,6 @@
     };
   }
 
-  // 按需求拼 /stock-availability/page 的查询 URL
-  //   组织：由弹窗按当前字典选项传入，不再固定 orgCode
-  //   可用量：availability(1~999999,BETWEEN)
-  //   类型：未选 → columnFilters[1]=type IN (在库,在途,在制)；已选 → type=<值>
-  //   仓库：warehouseName=<输入值>（不限仓库时不带）
   function buildAddRowBetaUrl(opt) {
     const p = ['pageNo=' + (opt.pageNo || 1), 'pageSize=' + (opt.pageSize || 10), 'orgCode=' + encodeURIComponent(opt.orgCode || '')];
     p.push('materialNo=' + encodeURIComponent(opt.materialNo || ''));
@@ -4172,7 +5482,6 @@
     return API_BASE + '/crm/stock-availability/page?' + p.join('&');
   }
 
-  // 补「物料名称」（page 接口不返回，用 product-v2 取，带缓存 + 去重并发）
   const betaNameCache = new Map();      // materialNo -> productDesc
   const betaNamePending = new Map();    // materialNo -> Promise
 
@@ -4200,9 +5509,7 @@
   }
 
   async function openAddRowBetaDialog(win) {
-    // 每次打开弹窗都重新取库存组织字典（组织会调整，不能沿用写死的 code/名称）
     const orgOptions = await fetchOrgOptions();
-    // 只沿用上次明确选过的 code；失效就要求重新选，不按名称/旧 code 猜默认组织
     const savedBetaOrgCode = String(S.betaOrgCode || '');
     const defaultOrgCode = orgOptions.some((o) => o.code === savedBetaOrgCode) ? savedBetaOrgCode : '';
     return new Promise(function (resolve) {
@@ -4266,7 +5573,6 @@
         + '</span></div>';
       overlay.appendChild(box);
       (doc.body || doc.documentElement).appendChild(overlay);
-      // 行悬停淡高亮（与「挪用公共库存」一致的观感）
       if (!doc.getElementById('gnx-beta-style')) {
         const st = doc.createElement('style');
         st.id = 'gnx-beta-style';
@@ -4281,7 +5587,6 @@
       let betaTotal = 0;
       function close() { overlay.remove(); }
 
-      // 库存组织：只认上次明确选过的 code；没有就不选，等用户自己选
       const orgSel = box.querySelector('[data-org]');
       orgSel.value = defaultOrgCode;
       const currentOrgCode = () => orgSel.value || '';
@@ -4390,7 +5695,6 @@
         betaPage = 1;
         load(true);
       });
-      // 切换库存组织：记住选择并重新查询（换组织后原来勾选的行不再适用，清空）
       box.querySelector('[data-org]').addEventListener('change', function (e) {
         S.betaOrgCode = e.target.value;
         saveSettings();
@@ -4417,7 +5721,6 @@
       box.querySelector('[data-ok]').addEventListener('click', function () {
         if (!selected.size) { showDialog({ message: '请先勾选要添加的明细行。', type: 'warn' }); return; }
         const picked = Array.from(selected.values());
-        // 确保每行的「物料名称」已取到（page 接口不返回，用 product-v2 补），再交给页面 onSuccess
         Promise.all(picked.map(function (rec) {
           return fetchMaterialName(rec.materialNo).then(function (name) {
             return mapStockRowToAddRow(rec, name);
@@ -4435,7 +5738,6 @@
     });
   }
 
-  // 「添加行Beta」按钮：插在原生「添加行」后面
   function setupAddRowBeta(win, doc) {
     if (!featureOn('create.addRowBeta')) {
       const old = doc.getElementById(ADD_ROW_BETA_BTN_ID);
@@ -4469,25 +5771,17 @@
     addBtn.parentElement.insertBefore(btn, addBtn.nextSibling);
   }
 
-  /* =========================================================================
-   * 10. 启动：按需激活
-   * =======================================================================*/
-
   function runOnce(win, doc) {
-    // ⚙ 设置入口：会用到本脚本的页面上常驻
-    // ⚙ 设置入口：CRM 内**所有**页面常驻（含订单列表 /crm/order 等），
-    //    否则切到那些页面就没法再打开面板开关功能
     const onCrm = /\/crm\//.test(win.location.href);
     const hasStockIframe = [...doc.querySelectorAll('iframe')].some((f) => f.src && TARGET_RE.test(f.src));
     if (onCrm || hasStockIframe) {
       ensureGearButton(win, doc);
     }
 
+    try { setupInvoiceQuery(win, doc); } catch (e) { /* 忽略 */ }
     if (!S.enabled) return;
 
-    // 模式一：当前 frame 本身就是库存可用量页（顶层直开 / SPA 路由 / 内嵌 iframe）
     if (TARGET_RE.test(win.location.href)) {
-      // 只有目标表单已经挂载，才建立本次页面实例的状态；否则等待 DOM 监听
       const pageRoot = [...doc.querySelectorAll('.el-form-item')]
         .find((item) => item.textContent.includes('库存组织编码'));
       if (pageRoot) {
@@ -4500,18 +5794,13 @@
           runAutomation(win, doc, state);
         }
       }
-      // 排序优化控件绑定（开关关闭时不绑定、也不改写表格）
       if (featureOn('stock.sortOptimize') && win.__gwGlobalArrivalSort) {
         try { win.__gwGlobalArrivalSort.bind(); } catch (e) { /* 忽略 */ }
       }
-      // 物料库存汇总（在库/在途/在制）：物料编码有值时显示
       applyStockSummary(win, doc);
-      // 放宽「仓库名称」列
       applyWideWarehouseColumn(win, doc);
     } else {
-      // 离开目标路由时清除旧状态，确保复用同一个内嵌 window 再次进入时会重跑
       delete win.__gwFilterState;
-      // 同时作废汇总缓存：下次进页面必须重新点「搜索」才会再展示
       const summary = win.__gnxStockSummary;
       if (summary && (summary.data || doc.getElementById(SUMMARY_ID))) {
         invalidateSummary(win, doc);
@@ -4522,27 +5811,20 @@
     }
 
     if (RESERVATION_RE.test(win.location.href)) {
-      // 预留单详情·预计入库时间：悬停显示 ISO 周数（独立于预留明细表格）
       setupWeekTooltips(win, doc);
-      // 预留单详情·预留明细：库存状态筛选 / 预留数量为0的显隐 / 默认每页条数
       setupReservation(win, doc);
-      // 预留单详情·「挪用公共库存」按钮
       setupMoveButton();
       applyMoveButtonPlacement();
-      // 预留单详情·「复制」升级为 复制主表/复制全部（预留单、实单备货）
       setupCopyUpgrade(win, doc);
-      // 预留单详情·OA 下载（PI/BPO）：仅在 OA 搜到该订单时显示「下载」
       setupOaDownload(win, doc);
-      // 关掉的功能立刻恢复原样
+      if (featureOn('res.invoice')) setupInvoiceTab(win, doc);
       resyncReservation();
     }
 
-    // 新增/编辑预留单：「添加行Beta」按钮（跨仓库加明细行）
     if (CREATE_RE.test(win.location.href)) {
       setupAddRowBeta(win, doc);
     }
 
-    // 模式二：当前页面是外层壳，页面里有指向库存页的内嵌 iframe
     const iframe = [...doc.querySelectorAll('iframe')]
       .find((f) => f.src && TARGET_RE.test(f.src));
     if (iframe && iframe.contentWindow) {
