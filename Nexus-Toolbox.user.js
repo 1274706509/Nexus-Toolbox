@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         Nexus Toolbox(For EU)
 // @namespace    goodwe.nexus.toolbox
-// @version      1.1.5
-// @description  Nexus EU 常用增强工具：库存可用量、预留单、挪库存、新增预留单、OA 下载、发票明细、发票查询；各项功能可在 ⚙ 面板独立开关。
+// @version      1.1.6
+// @description  Nexus EU 常用增强工具：库存可用量、预留单、挪库存、新增预留单、OA 下载、发票明细、发票查询、导航页定制；各项功能可在 ⚙ 面板独立开关。
 // @author       Ryan
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzQwOWVmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsOCkgc2NhbGUoMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz48cGF0aCBkPSJNMTkuNCAxNWExLjY1IDEuNjUgMCAwIDAgLjMzIDEuODJsLjA2LjA2YTIgMiAwIDAgMSAwIDIuODMgMiAyIDAgMCAxLTIuODMgMGwtLjA2LS4wNmExLjY1IDEuNjUgMCAwIDAtMS44Mi0uMzMgMS42NSAxLjY1IDAgMCAwLTEgMS41MVYyMWEyIDIgMCAwIDEtMiAyIDIgMiAwIDAgMS0yLTJ2LS4wOUExLjY1IDEuNjUgMCAwIDAgOSAxOS40YTEuNjUgMS42NSAwIDAgMC0xLjgyLjMzbC0uMDYuMDZhMiAyIDAgMCAxLTIuODMgMCAyIDIgMCAwIDEgMC0yLjgzbC4wNi0uMDZhMS42NSAxLjY1IDAgMCAwIC4zMy0xLjgyIDEuNjUgMS42NSAwIDAgMC0xLjUxLTFIM2EyIDIgMCAwIDEtMi0yIDIgMiAwIDAgMSAyLTJoLjA5QTEuNjUgMS42NSAwIDAgMCA0LjYgOWExLjY1IDEuNjUgMCAwIDAtLjMzLTEuODJsLS4wNi0uMDZhMiAyIDAgMCAxIDAtMi44MyAyIDIgMCAwIDEgMi44MyAwbC4wNi4wNmExLjY1IDEuNjUgMCAwIDAgMS44Mi4zM0g5YTEuNjUgMS42NSAwIDAgMCAxLTEuNTFWM2EyIDIgMCAwIDEgMi0yIDIgMiAwIDAgMSAyIDJ2LjA5YTEuNjUgMS42NSAwIDAgMCAxIDEuNTEgMS42NSAxLjY1IDAgMCAwIDEuODItLjMzbC4wNi0uMDZhMiAyIDAgMCAxIDIuODMgMCAyIDIgMCAwIDEgMCAyLjgzbC0uMDYuMDZhMS42NSAxLjY1IDAgMCAwLS4zMyAxLjgyVjlhMS42NSAxLjY1IDAgMCAwIDEuNTEgMUgyMWEyIDIgMCAwIDEgMiAyIDIgMiAwIDAgMS0yIDJoLS4wOWExLjY1IDEuNjUgMCAwIDAtMS41MSAxeiIvPjwvZz48L3N2Zz4=
 // @match        https://crm.goodwe.com:2001/*
-// @run-at       document-idle
+// @run-at       document-end
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -46,7 +46,10 @@
     'create.addRowBeta': true,     // 新增预留单：「添加行Beta」（用 page 接口跨仓库加明细行）
     'copy.upgrade': true,          // 预留单/实单备货：「复制」升级为 复制主表/复制全部
     'res.invoice': true,           // 预留单详情：「发票明细」标签页
+    'res.oaLink': true,            // 预留单详情：OA 中找到订单时，点击单号旁的 OA 图标在新标签页打开 OA 订单
     'invoice.query': true,         // CRM 左侧菜单：「发票查询」（飞书文档搜索与下载）
+    'nav.hidden': '[]',            // 导航页定制：隐藏的导航项 key 列表（JSON 数组）
+    'nav.order': '[]',             // 导航页定制：导航项顺序 key 列表（JSON 数组）
     'oa.download': true,           // 预留单详情：OA 下载（PI/BPO），仅在 OA 搜索到该订单时显示
     'oa.username': '',             // OA 登录账号（与设置一起存本地，脚本更新后仍保留）
     'oa.password': '',             // OA 登录密码（与设置一起存本地，脚本更新后仍保留）
@@ -284,22 +287,42 @@
       return (da - db) * (state.direction === 'asc' ? 1 : -1);
     }
 
-    function formatValue(prop, row) {
-      const value = row[prop];
-      if (prop === 'expectStockTime' || prop === 'expectArrivalDate'
-        || prop === 'deliveryDate' || prop === 'deliveryDateUpdate') {
-        if (value == null || value === '') return '';
-        const date = new Date(Number(value));
-        return Number.isNaN(date.getTime()) ? String(value) : date.toISOString().slice(0, 10);
-      }
-      return value == null ? '' : String(value);
-    }
+    let tableDataRef = { el: null, inst: null };
 
-    function getColumnProps(table) {
-      return [...table.querySelectorAll('thead th')].map((th) => ({
-        prop: th.querySelector('.column-filter-sort')?.getAttribute('prop') || '',
-        cls: [...th.classList].find((name) => /^el-table_\d+_column_\d+$/.test(name)) || '',
-      }));
+    function findReactiveTableData(tableEl) {
+      // 只缓存组件实例，不缓存 props.data 数组本身：Vue 更新时可能换成新数组，旧引用会失效。
+      let inst = tableDataRef.el === tableEl ? tableDataRef.inst : null;
+      if (!inst || inst.isUnmounted) {
+        inst = null;
+        const appEl = doc.querySelector('#app');
+        const app = appEl && appEl.__vue_app__;
+        const root = app && app._container && app._container._vnode;
+        if (!root) return null;
+        const stack = [root];
+        const seen = new WeakSet();
+        let visited = 0;
+        while (stack.length && visited < 400000) {
+          const vn = stack.pop(); visited++;
+          if (!vn || typeof vn !== 'object' || seen.has(vn)) continue;
+          seen.add(vn);
+          const comp = vn.component;
+          if (comp) {
+            const nm = (comp.type && (comp.type.__name || comp.type.name)) || '';
+            if (nm === 'ElTable' && comp.vnode && comp.vnode.el === tableEl) { inst = comp; break; }
+            if (comp.subTree) stack.push(comp.subTree);
+          }
+          const ch = vn.children;
+          if (Array.isArray(ch)) { for (let i = 0; i < ch.length; i++) stack.push(ch[i]); }
+          else if (ch && typeof ch === 'object' && typeof ch.default === 'function') {
+            try { const r = ch.default(); if (Array.isArray(r)) for (let j = 0; j < r.length; j++) stack.push(r[j]); } catch (e) { /* 忽略 */ }
+          }
+          if (vn.dynamicChildren) { for (let k = 0; k < vn.dynamicChildren.length; k++) stack.push(vn.dynamicChildren[k]); }
+          if (vn.suspense && vn.suspense.activeBranch) stack.push(vn.suspense.activeBranch);
+        }
+        tableDataRef = { el: tableEl, inst: inst };
+      }
+      const data = inst && inst.props && inst.props.data;
+      return Array.isArray(data) ? data : null;
     }
 
     function render() {
@@ -317,20 +340,23 @@
         .find((item) => /^\d+条\/页$/.test(item.textContent.trim()));
       const size = Number(sizeText?.textContent.match(/\d+/)?.[0] || 10);
       const pageRows = state.rows.slice((page - 1) * size, page * size);
-      const columns = getColumnProps(table);
-      const bodyRows = [...table.querySelectorAll('table.el-table__body tbody tr')];
-      pageRows.forEach((row, index) => {
-        const tr = bodyRows[index]; if (!tr) return;
-        columns.forEach((column, colIndex) => {
-          if (!column.prop) return;
-          const cell = (column.cls && tr.querySelector('.' + column.cls)) || tr.children[colIndex];
-          const content = cell?.querySelector('.cell');
-          if (content) {
-            const nextValue = formatValue(column.prop, row);
-            if (content.textContent !== nextValue) content.textContent = nextValue;
-          }
-        });
-      });
+      if (!pageRows.length) return;
+      const data = findReactiveTableData(table);
+      if (!Array.isArray(data) || data.length !== pageRows.length) return;   // 表格还没渲染出这一页，等下一次 DOM 更新
+      const byId = new Map();
+      data.forEach((row) => { if (row && row.id != null) byId.set(String(row.id), row); });
+      let same = true;
+      for (let i = 0; i < pageRows.length; i++) {
+        const wantId = String(pageRows[i].id);
+        if (!byId.has(wantId)) return;   // 仍是别的分页/旧数据，不抢改
+        if (String(data[i] && data[i].id) !== wantId) same = false;
+      }
+      if (same) return;
+      // 以前是直接覆盖 .cell 的 textContent：会把「主键ID」的 <a> 链接冲掉（所以有的蓝有的不蓝），
+      // 而且点击事件仍绑定在原行上。现在改为重排表格真正使用的响应式 data，由 Vue 重新渲染，
+      // 链接颜色、tooltip 与行内操作都会对应到排序后正确的行。
+      const ordered = pageRows.map((row) => byId.get(String(row.id)));
+      data.splice(0, data.length, ...ordered);
     }
 
     async function loadAll() {
@@ -1464,6 +1490,7 @@
       reserveQty: reserveQty,
       warehouseName: cellText(t, tr, '国际仓库'),
       batchNo: cellText(t, tr, '批次号'),
+      deliveryStatus: cellText(t, tr, '发货状态'),
     };
   }
 
@@ -1812,6 +1839,7 @@
 
       const row = readRow(checked[0], body.table);
       if (!row.materialNo) { await showAlert('无法读取该行的物料编码。', 'warn'); return; }
+      if (row.deliveryStatus === '已发货') { await showAlert('该明细行已发货，不可挪用公共库存。', 'warn'); return; }
       const targetItemId = getSelectedItemId(checked[0], body.table);   // ★ 选中行的“预留单明细号”，找不到会抛错
 
       const product = await getProductInfo(row.materialNo);
@@ -1845,7 +1873,7 @@
       btn.type = 'button';
       btn.className = 'el-button el-button--primary el-button--small';
       btn.innerHTML = '<span>挪用公共库存</span>';
-      btn.addEventListener('click', function () { moveStockMain(); });
+      btn.addEventListener('click', function () { if (!btn.disabled) moveStockMain(); });
       wrap.appendChild(btn);
     }
     return wrap;
@@ -1870,7 +1898,11 @@
       if (stale) stale.remove();
       return false;
     }
-    if (countCheckedDetailRows() !== 1) {
+    const body = findDetailBody();
+    const checkedRows = body ? Array.from(body.tbody.querySelectorAll('tr')).filter(function (tr) {
+      try { return isRowChecked(tr); } catch (e) { return false; }
+    }) : [];
+    if (checkedRows.length !== 1) {
       const stale = document.getElementById('gnx-controls');
       if (stale) stale.remove();
       return false;
@@ -1882,6 +1914,21 @@
     wrap.style.position = ''; wrap.style.top = ''; wrap.style.right = ''; wrap.style.zIndex = '';
     if (wrap.parentElement !== container) container.appendChild(wrap);
     if (wrap !== ys.previousElementSibling) container.insertBefore(wrap, ys);
+
+    const moveBtn = wrap.querySelector('#gnx-stock-order-btn');
+    if (moveBtn) {
+      // 发货状态按表头文字定位，列被拖动/调整后仍然准确；已发货行与原生按钮一样置灰禁用。
+      const shipped = cellText(body.table, checkedRows[0], '发货状态').trim() === '已发货';
+      moveBtn.disabled = shipped;
+      moveBtn.classList.toggle('is-disabled', shipped);
+      if (shipped) {
+        moveBtn.setAttribute('aria-disabled', 'true');
+        moveBtn.title = '该明细行已发货，不可挪用公共库存';
+      } else {
+        moveBtn.removeAttribute('aria-disabled');
+        moveBtn.title = '';
+      }
+    }
     return true;
   }
 
@@ -2139,6 +2186,7 @@
 
   let _copyBtn = null;      // 当前接管的原生「复制」按钮
   let _copyMenu = null;     // 复用 Element Plus 结构的菜单
+  let _copyUnsupportedId = '';   // 已确认不支持「复制全部」的订单 id；避免反复装饰/撤销造成 DOM 抖动甚至死循环
 
   function findCopyButton(doc) {
     return [...doc.querySelectorAll('button')].find((b) => {
@@ -2207,6 +2255,10 @@
     try {
       const detail = await loadOrderDetail();
       const type = Number(detail.reservationType) || 1;
+      if (!COPY_DATA_KEY[type]) {
+        await showDialog({ message: '当前单据类型不支持「复制全部」。', type: 'warn' });
+        return;
+      }
       const items = (detail.items || []).map(mapOrderItemForCreate);
       if (!items.length) {
         await showDialog({ message: '该订单没有明细行，已按「复制主表」处理。', type: 'warn' });
@@ -2259,7 +2311,7 @@
     if (_copyBtn) { _copyBtn.dataset.gnxCopyReady = ''; _copyBtn = null; }
   }
 
-  async function applyCopyUpgrade(win, doc) {
+  function applyCopyUpgrade(win, doc) {
     if (!RESERVATION_RE.test(win.location.href)) return;
 
     if (!featureOn('copy.upgrade')) {
@@ -2270,26 +2322,41 @@
     const btn = findCopyButton(doc);
     if (!btn) return;
     if (_copyBtn === btn && btn.dataset.gnxCopyReady === '1') return;
+    const orderId = getSrcOrderId();
+    if (!orderId || _copyUnsupportedId === orderId) return;
+    const cachedDetail = (_copyDetailCache && _copyDetailCache.id === orderId) ? _copyDetailCache.data : null;
+    if (cachedDetail && !COPY_DATA_KEY[Number(cachedDetail.reservationType) || 1]) {
+      _copyUnsupportedId = orderId;
+      return;
+    }
 
-    let detail;
-    try { detail = await loadOrderDetail(); } catch (e) { return; }
-    const type = Number(detail.reservationType) || 1;
-    if (!COPY_DATA_KEY[type]) return;   // 只处理预留单(1)/实单备货(3)
-
+    // 先完成按钮升级，不再等待 order/get；订单详情同时后台预取，点开菜单时通常已就绪。
     _copyBtn = btn;
     btn.dataset.gnxCopyReady = '1';
     decorateCopyButton(btn);
     installCopyCapture(win, doc);
+
+    loadOrderDetail().then((detail) => {
+      if (_copyBtn !== btn || getSrcOrderId() !== orderId) return;
+      const type = Number(detail.reservationType) || 1;
+      if (COPY_DATA_KEY[type]) return;   // 只处理预留单(1)/实单备货(3)
+      _copyUnsupportedId = orderId;      // 关键：标记后不再重试，否则 MutationObserver 会被装饰/撤销互相触发形成死循环
+      closeCopyMenu();
+      const arrow = btn.querySelector('.gnx-copy-arrow');
+      if (arrow) arrow.remove();
+      delete btn.dataset.gnxCopyReady;
+      if (_copyBtn === btn) _copyBtn = null;
+    }).catch(() => {});
   }
 
   function setupCopyUpgrade(win, doc) {
     if (win.__gnxCopyReady) return;
     if (!RESERVATION_RE.test(win.location.href)) return;
     win.__gnxCopyReady = true;
-    let timer = null;
+    loadOrderDetail().catch(() => {});   // 页面开始就预取详情，避免点开复制菜单时再等接口
     const run = () => {
-      if (timer) win.clearTimeout(timer);
-      timer = win.setTimeout(() => { timer = null; applyCopyUpgrade(win, doc); }, 300);
+      // 不再防抖/延迟：DOM 里一出现复制按钮就在同一轮微任务里升级完成，页面加载完即是最终形态。
+      try { applyCopyUpgrade(win, doc); } catch (e) { /* 忽略 */ }
     };
     run();
     new win.MutationObserver(run).observe(doc.body, { childList: true, subtree: true });
@@ -2730,9 +2797,22 @@
     _oaBtn = btn;
   }
 
-  function oaSpawnDownloadStep(win, doc, copyBtn) {
+  function resetOaCheckState() {
+    oaCheck.generation++;
+    oaCheck.orderId = '';
+    oaCheck.orderNo = '';
+    oaCheck.credsKey = '';
+    oaCheck.status = 'idle';
+    oaCheck.requestId = '';
+    oaCheck.at = 0;
+    oaCheck.error = null;
+    oaCheck.inFlight = null;
+  }
+
+  // 查询并缓存当前预留单对应的 OA 流程 requestid。OA 下载按钮与「预留单号打开 OA」共用同一次查询。
+  function oaEnsureOrderLookup(win, doc) {
     var orderId = getSrcOrderId();
-    if (!orderId) return;
+    if (!orderId || !oaHasCreds()) return Promise.resolve(null);
     var credsKey = oaCredsKey();
     if (oaCheck.orderId !== orderId || oaCheck.credsKey !== credsKey) {
       oaCheck.generation++;
@@ -2747,51 +2827,61 @@
       closeOaDownloadMenu();
       oaRemoveDownloadButton(doc);
     }
-    if (oaCheck.status === 'ready') {
-      ensureOaDownloadButton(win, doc, copyBtn);
-      return;
-    }
-    if (oaCheck.status !== 'idle') return;
+    if (oaCheck.status === 'ready') return Promise.resolve(oaCheck.requestId);
+    if (oaCheck.status === 'notfound') return Promise.resolve(null);
+    if (oaCheck.status === 'error') return Promise.reject(oaCheck.error || new Error('OA 查询失败'));
+    if (oaCheck.inFlight) return oaCheck.inFlight;
 
     oaCheck.status = 'checking';
     var gen = oaCheck.generation;
     var inFlight = (async function () {
       try {
         var detail = await loadOrderDetail();
-        if (gen !== oaCheck.generation) return;
+        if (gen !== oaCheck.generation) return null;
         var orderNo = String((detail && detail.reservationNo) || '').trim();
         if (!orderNo) throw new Error('订单编号为空，无法搜索 OA');
         oaCheck.orderNo = orderNo;
         var found = await oaFindOrderInOa(orderNo);
-        if (gen !== oaCheck.generation) return;
+        if (gen !== oaCheck.generation) return null;
         if (!found) {
           oaCheck.status = 'notfound';
           oaCheck.at = Date.now();
-          return;
+          return null;
         }
         oaCheck.status = 'ready';
         oaCheck.requestId = found.requestId;
         oaCheck.at = Date.now();
         oaLoadFormInfo(found.requestId).catch(function () {});
+        return found.requestId;
       } catch (err) {
-        if (gen !== oaCheck.generation) return;
+        if (gen !== oaCheck.generation) return null;
         oaCheck.status = 'error';
         oaCheck.error = err;
         oaCheck.at = Date.now();
-        console.warn('[Nexus OA 下载] 查询 OA 失败：', err && err.message ? err.message : err);
+        console.warn('[Nexus OA 查询] 查询 OA 订单失败：', err && err.message ? err.message : err);
+        throw err;
       }
     })();
     oaCheck.inFlight = inFlight;
-    inFlight.then(function () {
+    var afterLookup = function () {
       if (oaCheck.inFlight === inFlight) oaCheck.inFlight = null;
-      if (gen === oaCheck.generation) {
-        win.setTimeout(function () {
-          applyOaDownload(win, doc).catch(function () {});
-        }, 0);
-      }
-    }, function () {
-      if (oaCheck.inFlight === inFlight) oaCheck.inFlight = null;
-    });
+      if (gen !== oaCheck.generation) return;
+      win.setTimeout(function () {
+        applyOaDownload(win, doc).catch(function () {});
+        try { applyOaOrderLink(win, doc); } catch (e) { /* 忽略 */ }
+      }, 0);
+    };
+    inFlight.then(afterLookup, afterLookup);
+    return inFlight;
+  }
+
+  function oaSpawnDownloadStep(win, doc, copyBtn) {
+    var pending = oaEnsureOrderLookup(win, doc);
+    if (oaCheck.status === 'ready') {
+      ensureOaDownloadButton(win, doc, copyBtn);
+      return;
+    }
+    pending.catch(function () {});
   }
 
   async function applyOaDownload(win, doc) {
@@ -2803,16 +2893,8 @@
     if (!featureOn('oa.download') || !oaHasCreds()) {
       closeOaDownloadMenu();
       oaRemoveDownloadButton(doc);
-      if (oaCheck.orderId || oaCheck.status !== 'idle') {
-        oaCheck.generation++;
-        oaCheck.orderId = '';
-        oaCheck.orderNo = '';
-        oaCheck.credsKey = '';
-        oaCheck.status = 'idle';
-        oaCheck.requestId = '';
-        oaCheck.error = null;
-        oaCheck.inFlight = null;
-      }
+      // 「预留单号跳转 OA」仍开启时保留查询结果供跳转复用；两个功能都不用才清空。
+      if (!featureOn('res.oaLink') || !oaHasCreds()) resetOaCheckState();
       return;
     }
     var orderId = getSrcOrderId();
@@ -2828,14 +2910,7 @@
   function teardownOaDownload() {
     closeOaDownloadMenu();
     oaRemoveDownloadButton(PAGE_WIN.document);
-    oaCheck.generation++;
-    oaCheck.orderId = '';
-    oaCheck.orderNo = '';
-    oaCheck.credsKey = '';
-    oaCheck.status = 'idle';
-    oaCheck.requestId = '';
-    oaCheck.error = null;
-    oaCheck.inFlight = null;
+    resetOaCheckState();
   }
 
   function installOaDownloadCapture(win, doc) {
@@ -2935,6 +3010,7 @@
   function setupOaDownload(win, doc) {
     if (!RESERVATION_RE.test(win.location.href)) return;
     installOaDownloadCapture(win, doc);
+    installOaOrderLinkCapture(win, doc);
     if (win.__gnxOaDownloadReady) return;
     win.__gnxOaDownloadReady = true;
     var timer = null;
@@ -2943,10 +3019,154 @@
       timer = win.setTimeout(function () {
         timer = null;
         applyOaDownload(win, doc).catch(function () {});
+        try { applyOaOrderLink(win, doc); } catch (e) { /* 忽略 */ }
       }, 60);
     };
     applyOaDownload(win, doc).catch(function () {});
+    try { applyOaOrderLink(win, doc); } catch (e) { /* 忽略 */ }
     new win.MutationObserver(run).observe(doc.body, { childList: true, subtree: true });
+  }
+
+  const RESERVATION_HEADER_STYLE_ID = 'gnx-reservation-header-style';
+
+  function ensureReservationHeaderStyle(doc) {
+    if (doc.getElementById(RESERVATION_HEADER_STYLE_ID)) return;
+    const style = doc.createElement('style');
+    style.id = RESERVATION_HEADER_STYLE_ID;
+    style.textContent = [
+      // 客户名称 / 目的国 / 发货仓库：原生只有 link-value 样式、没有点击行为，保留蓝色文本观感但去掉手型与下划线。
+      '.order-header-card .order-info-field .field-value.link-value,',
+      '.order-header-card .order-info-field .field-value.link-value:hover {',
+      '  color: rgb(64, 158, 255) !important;',
+      '  cursor: auto !important;',
+      '  text-decoration: none !important;',
+      '}',
+      // 预留单号：蓝色文本但本身不可点击；悬停光标与客户名称一致（auto 文本光标），只有 OA 徽标可点击。
+      '.order-header-card .order-no-value.gnx-oa-number { color: rgb(64, 158, 255) !important; cursor: auto !important; align-items: center; gap: 8px; text-decoration: none !important; }',
+      '.order-header-card .order-no-value.gnx-oa-number:hover { text-decoration: none !important; }',
+      '.order-header-card .gnx-oa-badge {',
+      '  position: relative; top: 1px; display: inline-flex; align-items: center; justify-content: center; align-self: center; flex: none;',
+      '  width: 16px; height: 16px; margin: 0; padding: 0; box-sizing: border-box;',
+      '  border: 1px solid currentColor; border-radius: 3px; color: rgb(64, 158, 255);',
+      '  background: rgba(64, 158, 255, .07); font: 700 9px/1 Arial, Helvetica, sans-serif;',
+      '  letter-spacing: .2px; cursor: pointer; user-select: none;',
+      '}',
+      '.order-header-card .gnx-oa-badge:hover { background: rgba(64, 158, 255, .15); }',
+      '.order-header-card .gnx-oa-badge:focus-visible { outline: 2px solid rgb(160, 207, 255); outline-offset: 2px; border-radius: 3px; }',
+    ].join('\n');
+    (doc.head || doc.documentElement).appendChild(style);
+  }
+
+  function applyOaOrderLink(win, doc) {
+    if (!RESERVATION_RE.test(win.location.href) || !S.enabled) {
+      const oldStyle = doc.getElementById(RESERVATION_HEADER_STYLE_ID);
+      if (oldStyle) oldStyle.remove();
+      doc.querySelectorAll('.order-header-card .order-no-value.gnx-oa-number').forEach(function (el) {
+        el.classList.remove('gnx-oa-number');
+        const b = el.querySelector('.gnx-oa-badge');
+        if (b) b.remove();
+      });
+      return;
+    }
+    ensureReservationHeaderStyle(doc);
+    const value = doc.querySelector('.order-header-card .order-no-value');
+    if (!value) return;
+    const enabled = featureOn('res.oaLink');
+    const badge = value.querySelector('.gnx-oa-badge');
+    if (!enabled) {
+      value.classList.remove('gnx-oa-number');
+      if (badge) badge.remove();
+      return;
+    }
+    if (!value.classList.contains('gnx-oa-number')) value.classList.add('gnx-oa-number');
+    // 蓝色单号本身永远不是链接：不设置 role / tabindex / title，点击也不会触发跳转。
+    value.removeAttribute('role');
+    value.removeAttribute('tabindex');
+    value.removeAttribute('title');
+    const ready = oaHasCreds() && oaCheck.status === 'ready' && !!oaCheck.requestId && oaCheck.orderId === getSrcOrderId();
+    if (!ready) {
+      if (badge) badge.remove();
+    } else if (!badge) {
+      const icon = doc.createElement('span');
+      icon.className = 'gnx-oa-badge';
+      icon.textContent = 'OA';
+      icon.title = '打开 OA 订单';
+      icon.setAttribute('role', 'button');
+      icon.setAttribute('tabindex', '0');
+      icon.setAttribute('aria-label', '在新标签页打开 OA 订单');
+      value.appendChild(icon);
+    }
+    if (oaHasCreds()) oaEnsureOrderLookup(win, doc).catch(function () {});
+  }
+
+  function oaRequestUrl(requestId) {
+    const stamp = Date.now();
+    // 与 OA 列表原生点击 openSPA4Single('/main/workflow/req?requestid=…') 打开的地址保持一致。
+    return OA_BASE + '/spa/workflow/static4form/index.html?_rdm=' + stamp
+      + '#/main/workflow/req?requestid=' + encodeURIComponent(requestId)
+      + '&preloadkey=' + stamp + '&timestamp=' + stamp;
+  }
+
+  async function openOaOrderInNewTab(win, doc) {
+    if (!featureOn('res.oaLink')) return;
+    if (!oaHasCreds()) {
+      await showDialog({ type: 'warn', title: 'OA 订单', message: '尚未配置 OA 账号密码。\n请到右下角 ⚙ 设置 →「预留单」填写 OA 账号密码。' });
+      return;
+    }
+    // 必须在点击事件内同步打开新标签页，之后再异步定位 OA 流程并跳转，避免被浏览器拦截。
+    const tab = win.open('about:blank', '_blank');
+    if (!tab) {
+      await showDialog({ type: 'warn', title: '无法打开 OA 订单', message: '请允许此页面打开新标签页后重试。' });
+      return;
+    }
+    try {
+      tab.opener = null;
+      tab.document.title = '正在打开 OA 订单';
+      tab.document.body.textContent = '正在定位 OA 订单…';
+    } catch (e) { /* 忽略 */ }
+    try {
+      const requestId = await oaEnsureOrderLookup(win, doc);
+      if (!requestId) {
+        if (tab && !tab.closed) tab.close();
+        await showDialog({
+          type: 'warn', title: 'OA 订单',
+          message: '未在 OA 中找到该订单' + (oaCheck.orderNo ? '（' + oaCheck.orderNo + '）' : '') + '，无法打开。',
+        });
+        return;
+      }
+      if (tab.closed) return;
+      tab.location.replace(oaRequestUrl(requestId));
+    } catch (err) {
+      if (tab && !tab.closed) tab.close();
+      await showDialog({
+        type: 'error', title: '无法打开 OA 订单',
+        message: '进入 OA 订单失败：' + ((err && err.message) ? err.message : String(err)),
+      });
+    }
+  }
+
+  function installOaOrderLinkCapture(win, doc) {
+    if (win.__gnxOaLinkCapture) return;
+    win.__gnxOaLinkCapture = true;
+    doc.addEventListener('click', function (e) {
+      if (!featureOn('res.oaLink') || !RESERVATION_RE.test(win.location.href)) return;
+      const icon = (e.target && e.target.closest) ? e.target.closest('.order-header-card .order-no-value.gnx-oa-number .gnx-oa-badge') : null;
+      if (!icon) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      openOaOrderInNewTab(win, doc).catch(function () {});
+    }, true);
+    doc.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (!featureOn('res.oaLink') || !RESERVATION_RE.test(win.location.href)) return;
+      const icon = (e.target && e.target.closest) ? e.target.closest('.order-header-card .order-no-value.gnx-oa-number .gnx-oa-badge') : null;
+      if (!icon) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      openOaOrderInNewTab(win, doc).catch(function () {});
+    }, true);
   }
 
   const INVOICE_TAB_ID = 'gnx-invoice-tab';
@@ -3242,13 +3462,14 @@
       '.el-tabs.detail-tabs.gnx-invoice-mode > .el-tabs__content > #gnx-invoice-pane { display: block !important; }',
       '#gnx-invoice-tab { padding: 0 0 0 20px !important; cursor: pointer; user-select: none; }',
       '#gnx-invoice-tab:hover, #gnx-invoice-tab.gnx-invoice-tab-active { color: rgb(64, 158, 255) !important; }',
-      '#gnx-invoice-tab .gnx-invoice-tab-text { position: relative; display: inline-block; height: 40px; line-height: 40px; }',
+      '#gnx-invoice-tab .gnx-invoice-tab-text { position: relative; display: inline-flex; align-items: center; height: 40px; line-height: normal; }',
       '#gnx-invoice-tab.gnx-invoice-tab-active .gnx-invoice-tab-text::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(64, 158, 255); }',
       '#gnx-invoice-pane { padding-top: 10px; }',
       '.gnx-invoice-status { padding: 28px 12px; text-align: center; color: rgb(144, 147, 153); font-size: 14px; }',
       '.gnx-invoice-status--error { color: rgb(245, 108, 108); white-space: pre-wrap; }',
-      '.gnx-invoice-grid { display: grid; grid-template-columns: repeat(auto-fit, 300px); justify-content: center; align-items: stretch; gap: 16px; padding: 2px 0 4px; }',
-      '.gnx-invoice-card { box-sizing: border-box; width: 100%; max-width: 300px; min-width: 0; padding: 14px 16px 12px; background: rgb(255, 255, 255); border: 1px solid rgb(235, 238, 245); border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, .04); transition: border-color .15s, box-shadow .15s; }',
+      // 自适应列数：空间够就多列，列宽自动均分并撑满内容区；最后一行不足时按首列左对齐、右侧留空。
+      '.gnx-invoice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); justify-content: start; align-items: stretch; gap: 16px; padding: 2px 0 4px; }',
+      '.gnx-invoice-card { box-sizing: border-box; width: 100%; max-width: none; min-width: 0; padding: 14px 16px 12px; background: rgb(255, 255, 255); border: 1px solid rgb(235, 238, 245); border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, .04); transition: border-color .15s, box-shadow .15s; }',
       '.gnx-invoice-card:hover { border-color: rgb(198, 226, 255); box-shadow: 0 4px 12px rgba(64, 158, 255, .12); }',
       '.gnx-invoice-card-label { color: rgb(144, 147, 153); font-size: 12px; line-height: 18px; }',
       '.gnx-invoice-card-no { margin-top: 2px; color: rgb(48, 49, 51); font-size: 15px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }',
@@ -3257,7 +3478,7 @@
       '.gnx-invoice-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 12px; }',
       '.gnx-invoice-actions .el-button + .el-button { margin-left: 0; }',
       '.gnx-invoice-footer { margin-top: 14px; text-align: center; color: rgb(144, 147, 153); font-size: 13px; }',
-      '@media (max-width: 330px) { .gnx-invoice-grid { grid-template-columns: minmax(0, 1fr); } .gnx-invoice-card { max-width: 100%; } }',
+      '@media (max-width: 330px) { .gnx-invoice-grid { grid-template-columns: minmax(0, 1fr); } }',
     ].join('\n');
     (doc.head || doc.documentElement).appendChild(style);
   }
@@ -4481,8 +4702,13 @@
     const rootList = menu.querySelector('.el-scrollbar__view > ul.el-menu');
     if (!rootList) return null;
     const tops = Array.from(rootList.children).filter(function (el) { return el.tagName === 'LI'; });
-    const crm = tops[2];
-    if (!crm || !crm.classList.contains('el-sub-menu')) return null;
+    // 不能再用固定下标：导航页定制允许把 Report / CRM 拖到任意位置，这里按标题找 CRM 子菜单。
+    const submenus = tops.filter(function (el) { return el.classList.contains('el-sub-menu'); });
+    const crm = submenus.find(function (el) { return navTitleOf(el) === 'CRM'; })
+      || submenus.find(function (el) {
+        return Array.from(el.querySelectorAll('li.el-menu-item')).some(function (li) { return navTitleOf(li) === '库存可用量'; });
+      });
+    if (!crm) return null;
     return Array.from(crm.children).find(function (el) {
       return el.tagName === 'UL' && el.classList.contains('el-menu');
     }) || null;
@@ -4574,11 +4800,147 @@
     s.amounts = new Map();
   }
 
+  // ── 导航页定制：左侧导航的显示/隐藏与拖拽排序（自动包含脚本自建菜单项，如「发票查询」） ──
+  const NAV_HIDDEN_CLASS = 'gnx-nav-hidden';
+  const NAV_STYLE_ID = 'gnx-nav-style';
+  const navCustomState = { natural: new Map(), menuEl: null };
+  let navCustomTimer = null;
+
+  function navTitleOf(li) {
+    if (!li) return '';
+    let titleEl = null;
+    for (const child of Array.from(li.children || [])) {
+      if (!child.classList) continue;
+      if (child.classList.contains('v-menu__title')) { titleEl = child; break; }
+      if (child.classList.contains('el-sub-menu__title')) { titleEl = child.querySelector('.v-menu__title') || child; break; }
+    }
+    if (!titleEl) titleEl = li.querySelector('.v-menu__title');
+    return String((titleEl || li).textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function parseNavSettingArray(value) {
+    try {
+      const list = JSON.parse(value || '[]');
+      return Array.isArray(list) ? list.filter((x) => typeof x === 'string') : [];
+    } catch (e) { return []; }
+  }
+
+  function readNavPreferences() {
+    return {
+      hidden: new Set(parseNavSettingArray(S['nav.hidden'])),
+      order: parseNavSettingArray(S['nav.order']),
+    };
+  }
+
+  function ensureNavStyle(doc) {
+    if (doc.getElementById(NAV_STYLE_ID)) return;
+    const style = doc.createElement('style');
+    style.id = NAV_STYLE_ID;
+    style.textContent = '#v-menu li.' + NAV_HIDDEN_CLASS + ' { display: none !important; }';
+    (doc.head || doc.documentElement).appendChild(style);
+  }
+
+  function scanNavGroups(doc) {
+    const menu = doc.getElementById('v-menu');
+    const rootList = menu && menu.querySelector('.el-scrollbar__view > ul.el-menu');
+    if (!rootList) return null;
+    const groups = [];
+    const walk = function (listEl, parentKey, title) {
+      const groupId = parentKey || '__root__';
+      const items = [];
+      const group = { id: groupId, title: title, items: items, listEl: listEl };
+      groups.push(group);
+      for (const li of Array.from(listEl.children)) {
+        if (li.tagName !== 'LI') continue;
+        if (!li.classList.contains('el-menu-item') && !li.classList.contains('el-sub-menu')) continue;
+        const label = navTitleOf(li);
+        if (!label) continue;
+        const key = parentKey ? parentKey + '::' + label : label;
+        const isSub = li.classList.contains('el-sub-menu');
+        items.push({ key: key, label: label, li: li, group: groupId, isSub: isSub });
+        if (isSub) {
+          const subList = Array.from(li.children).find((c) => c.tagName === 'UL' && c.classList.contains('el-menu'));
+          if (subList) walk(subList, key, label + ' 子菜单');
+        }
+      }
+    };
+    walk(rootList, '', '顶级导航');
+    return { menu: menu, groups: groups };
+  }
+
+  function applyNavCustomize(win, doc) {
+    const scan = scanNavGroups(doc);
+    if (!scan) {
+      navCustomState.natural.clear();
+      navCustomState.menuEl = null;
+      return;
+    }
+    if (navCustomState.menuEl !== scan.menu) {
+      navCustomState.natural.clear();
+      navCustomState.menuEl = scan.menu;
+    }
+    const enabled = !!S.enabled;
+    if (enabled) ensureNavStyle(doc);
+    else {
+      const style = doc.getElementById(NAV_STYLE_ID);
+      if (style) style.remove();
+    }
+    const prefs = readNavPreferences();
+    scan.groups.forEach((group) => {
+      let natural = navCustomState.natural.get(group.id);
+      if (!natural) { natural = []; navCustomState.natural.set(group.id, natural); }
+      group.items.forEach((item) => { if (natural.indexOf(item.key) < 0) natural.push(item.key); });
+      const valid = group.items.map((item) => item.key);
+      const naturalValid = natural.filter((key) => valid.indexOf(key) >= 0);
+      let desired;
+      if (!enabled) {
+        desired = naturalValid;
+      } else {
+        const chosen = prefs.order.filter((key) => valid.indexOf(key) >= 0);
+        desired = chosen.concat(naturalValid.filter((key) => chosen.indexOf(key) < 0));
+      }
+      const actual = group.items.map((item) => item.key);
+      const same = desired.length === actual.length && desired.every((key, i) => key === actual[i]);
+      if (!same) {
+        const byKey = new Map();
+        group.items.forEach((item) => byKey.set(item.key, item.li));
+        desired.forEach((key) => {
+          const li = byKey.get(key);
+          if (li) group.listEl.appendChild(li);
+        });
+      }
+      group.items.forEach((item) => {
+        const hide = enabled && prefs.hidden.has(item.key);
+        const li = item.li;
+        if (hide) {
+          if (!li.classList.contains(NAV_HIDDEN_CLASS)) li.classList.add(NAV_HIDDEN_CLASS);
+          if (li.style.getPropertyValue('display') !== 'none' || li.style.getPropertyPriority('display') !== 'important') {
+            li.style.setProperty('display', 'none', 'important');
+          }
+          li.dataset.gnxNavHidden = '1';
+        } else if (li.dataset.gnxNavHidden === '1' || li.classList.contains(NAV_HIDDEN_CLASS)) {
+          li.classList.remove(NAV_HIDDEN_CLASS);
+          li.style.removeProperty('display');
+          delete li.dataset.gnxNavHidden;
+        }
+      });
+    });
+  }
+
+  function scheduleNavCustomize(win, doc) {
+    if (navCustomTimer) return;
+    navCustomTimer = win.setTimeout(function () {
+      navCustomTimer = null;
+      try { applyNavCustomize(win, doc); } catch (e) { /* 忽略 */ }
+    }, 30);
+  }
+
   const PANEL_ID = 'gnx-toolbox-panel';
   const GEAR_ID  = 'gnx-toolbox-gear';
   const SETTINGS_TABS = [
     { id: 'stock', label: '库存可用量' },
     { id: 'reservation', label: '预留单' },
+    { id: 'nav', label: '导航页定制' },
     { id: 'other', label: '其他' },
     { id: 'update', label: '更新' },
   ];
@@ -4591,6 +4953,8 @@
   }
 
   function applyEverything(win, doc) {
+    try { applyNavCustomize(win, doc); } catch (e) { /* 忽略 */ }
+    try { applyOaOrderLink(win, doc); } catch (e) { /* 忽略 */ }
     if (!S.enabled) {
       try {
         const w = document.getElementById('gnx-controls'); if (w) w.remove();
@@ -4636,6 +5000,19 @@
       '#gnx-toolbox-panel .gnx-set-tab[aria-selected="true"]{background:#fff;color:#2563eb;border-color:#e5e7eb;box-shadow:0 -2px 8px rgba(37,99,235,.08);}',
       '#gnx-toolbox-panel .gnx-set-tab[aria-selected="true"] svg{opacity:1;}',
       '#gnx-toolbox-panel .gnx-set-tab:focus-visible{outline:2px solid #93c5fd;outline-offset:-2px;}',
+      '#gnx-toolbox-panel #gnx-nav-custom-list{display:flex;flex-direction:column;}',
+      '#gnx-toolbox-panel .gnx-nav-children{display:flex;flex-direction:column;margin:0 0 6px 14px;padding-left:14px;border-left:1px solid #dbe3ee;}',
+      '#gnx-toolbox-panel .gnx-nav-item{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:42px;padding:7px 12px;margin-bottom:6px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;cursor:grab;user-select:none;transition:background .12s,border-color .12s,box-shadow .12s;}',
+      '#gnx-toolbox-panel .gnx-nav-item:hover{background:#f8fafc;border-color:#cbd5e1;}',
+      '#gnx-toolbox-panel .gnx-nav-item:active{cursor:grabbing;}',
+      '#gnx-toolbox-panel .gnx-nav-children .gnx-nav-item{background:#fcfdff;}',
+      '#gnx-toolbox-panel .gnx-nav-children .gnx-nav-item:last-child{margin-bottom:0;}',
+      '#gnx-toolbox-panel .gnx-nav-item.is-parent .gnx-nav-name{font-weight:600;}',
+      '#gnx-toolbox-panel .gnx-nav-item.gnx-nav-dragging{opacity:.4;}',
+      '#gnx-toolbox-panel .gnx-nav-item.gnx-nav-drop-before{box-shadow:inset 0 3px 0 #409eff;}',
+      '#gnx-toolbox-panel .gnx-nav-item.gnx-nav-drop-after{box-shadow:inset 0 -3px 0 #409eff;}',
+      '#gnx-toolbox-panel .gnx-nav-handle{flex:none;color:#94a3b8;font-size:18px;line-height:1;letter-spacing:-3px;cursor:grab;}',
+      '#gnx-toolbox-panel .gnx-nav-name{flex:1;min-width:0;font-size:14px;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
     ].join('\n');
     overlay.appendChild(style);
     const panel = doc.createElement('div');
@@ -4832,6 +5209,7 @@
 
     const pages = {};
     const tabButtons = [];
+    let renderNavSettings = null;
     const folderIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
     const makePage = (id) => {
       const page = doc.createElement('div');
@@ -4851,6 +5229,9 @@
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
         btn.tabIndex = on ? 0 : -1;
       });
+      if (id === 'nav' && renderNavSettings) {
+        try { renderNavSettings(); } catch (e) { console.warn('[Nexus 导航页定制] 渲染失败', e); }
+      }
     };
     SETTINGS_TABS.forEach((tab) => {
       const btn = doc.createElement('button');
@@ -4916,9 +5297,159 @@
     reservationPage.appendChild(sizeRow);
     reservationPage.appendChild(showToggle('PI / BPO 下载', 'oa.download', '显示 PI/BPO 下载入口'));
     reservationPage.appendChild(makeOaCredRow());
+    reservationPage.appendChild(showToggle('预留单号跳转 OA 订单', 'res.oaLink', '预留单号显示为蓝色文本；OA 中能找到订单时显示 OA 图标，点击图标在新标签页打开 OA 订单（需配置上方 OA 账号密码）'));
     reservationPage.appendChild(showToggle('挪用公共库存', 'move.crossMove', '预留明细页新增按钮'));
     reservationPage.appendChild(showToggle('跨库挪单·未选仓库免校验', 'move.warehouseBypass', '未选仓库也可跨库挪单'));
     reservationPage.appendChild(showToggle('添加行Beta', 'create.addRowBeta', '跨仓库搜索并添加明细行'));
+
+    const navPage = makePage('nav');
+    const navListHost = doc.createElement('div');
+    navListHost.id = 'gnx-nav-custom-list';
+    navPage.appendChild(navListHost);
+    let navDrag = null;
+    const clearNavDropMarks = function () {
+      navListHost.querySelectorAll('.gnx-nav-drop-before, .gnx-nav-drop-after').forEach(function (el) {
+        el.classList.remove('gnx-nav-drop-before', 'gnx-nav-drop-after');
+      });
+    };
+    const commitNavDrag = function (drag) {
+      const scan = scanNavGroups(doc);
+      if (!scan) return;
+      const flat = [];
+      let found = false;
+      scan.groups.forEach(function (group) {
+        const keys = group.items.map(function (item) { return item.key; });
+        if (group.id === drag.groupId) {
+          const from = keys.indexOf(drag.key);
+          if (from >= 0) {
+            keys.splice(from, 1);
+            let to = keys.indexOf(drag.targetKey);
+            if (to < 0) to = keys.length;
+            if (drag.place === 'after') to += 1;
+            keys.splice(to, 0, drag.key);
+            found = true;
+          }
+        }
+        keys.forEach(function (key) { flat.push(key); });
+      });
+      if (!found) return;
+      S['nav.order'] = JSON.stringify(flat);
+      saveSettings();
+      applyNavCustomize(win, doc);
+      renderNavSettings();
+    };
+    renderNavSettings = function () {
+      const scan = scanNavGroups(doc);
+      navListHost.innerHTML = '';
+      if (!scan || !scan.groups.length) {
+        const empty = doc.createElement('div');
+        empty.textContent = '当前页面没有可定制的左侧导航。';
+        empty.style.cssText = 'padding:26px 0;text-align:center;color:#9ca3af;font-size:13px;';
+        navListHost.appendChild(empty);
+        return;
+      }
+      const prefs = readNavPreferences();
+      const groupById = new Map();
+      scan.groups.forEach(function (group) { groupById.set(group.id, group); });
+      const makeRow = function (item, group) {
+          const row = doc.createElement('div');
+          row.className = 'gnx-nav-item' + (item.isSub ? ' is-parent' : '');
+          row.setAttribute('draggable', 'true');
+          row.setAttribute('data-gnx-nav-key', item.key);
+          row.setAttribute('data-gnx-nav-group', group.id);
+          row.title = '按住拖动排序';
+          const handle = doc.createElement('span');
+          handle.className = 'gnx-nav-handle';
+          handle.textContent = '⠿';
+          handle.setAttribute('aria-hidden', 'true');
+          const name = doc.createElement('span');
+          name.className = 'gnx-nav-name';
+          name.textContent = item.label;
+          row.appendChild(handle);
+          row.appendChild(name);
+
+          const sw = doc.createElement('label');
+          sw.className = 'gnx-nav-switch';
+          sw.style.cssText = 'position:relative;display:inline-block;width:40px;height:22px;flex:none;cursor:pointer;';
+          const cb = doc.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = !prefs.hidden.has(item.key);
+          cb.setAttribute('aria-label', (cb.checked ? '隐藏导航：' : '显示导航：') + item.label);
+          cb.style.cssText = 'position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;';
+          const track = doc.createElement('span');
+          track.style.cssText = 'position:absolute;inset:0;border-radius:22px;background:' + (cb.checked ? '#409eff' : '#cbd5e1') + ';transition:background .15s;pointer-events:none;';
+          const thumb = doc.createElement('span');
+          thumb.style.cssText = 'position:absolute;top:2px;left:' + (cb.checked ? '20px' : '2px') + ';width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.3);pointer-events:none;';
+          sw.appendChild(cb); sw.appendChild(track); sw.appendChild(thumb);
+          cb.addEventListener('change', function () {
+            const p = readNavPreferences();
+            if (cb.checked) p.hidden.delete(item.key); else p.hidden.add(item.key);
+            S['nav.hidden'] = JSON.stringify(Array.from(p.hidden));
+            saveSettings();
+            track.style.background = cb.checked ? '#409eff' : '#cbd5e1';
+            thumb.style.left = cb.checked ? '20px' : '2px';
+            cb.setAttribute('aria-label', (cb.checked ? '隐藏导航：' : '显示导航：') + item.label);
+            applyNavCustomize(win, doc);
+          });
+          row.appendChild(sw);
+
+          row.addEventListener('dragstart', function (e) {
+            navDrag = { key: item.key, groupId: group.id, targetKey: '', place: '' };
+            try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', item.key); } catch (err) { /* 忽略 */ }
+            row.classList.add('gnx-nav-dragging');
+          });
+          row.addEventListener('dragend', function () {
+            row.classList.remove('gnx-nav-dragging');
+            clearNavDropMarks();
+            navDrag = null;
+          });
+          row.addEventListener('dragover', function (e) {
+            if (!navDrag || navDrag.groupId !== group.id) return;
+            e.preventDefault();
+            try { e.dataTransfer.dropEffect = 'move'; } catch (err) { /* 忽略 */ }
+            if (navDrag.key === item.key) {
+              clearNavDropMarks();
+              navDrag.targetKey = '';
+              navDrag.place = '';
+              return;
+            }
+            const rect = row.getBoundingClientRect();
+            const place = e.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+            clearNavDropMarks();
+            row.classList.add(place === 'before' ? 'gnx-nav-drop-before' : 'gnx-nav-drop-after');
+            navDrag.targetKey = item.key;
+            navDrag.place = place;
+          });
+          row.addEventListener('drop', function (e) {
+            if (!navDrag || navDrag.groupId !== group.id) return;
+            e.preventDefault();
+            const drag = navDrag;
+            clearNavDropMarks();
+            row.classList.remove('gnx-nav-dragging');
+            navDrag = null;
+            if (!drag.targetKey || drag.key === drag.targetKey) return;
+            commitNavDrag(drag);
+          });
+          return row;
+      };
+      const renderGroup = function (group, container) {
+        group.items.forEach(function (item) {
+          container.appendChild(makeRow(item, group));
+          if (item.isSub) {
+            const childGroup = groupById.get(item.key);
+            if (childGroup && childGroup.items.length) {
+              const children = doc.createElement('div');
+              children.className = 'gnx-nav-children';
+              renderGroup(childGroup, children);
+              container.appendChild(children);
+            }
+          }
+        });
+      };
+      const rootGroup = groupById.get('__root__');
+      if (rootGroup) renderGroup(rootGroup, navListHost);
+    };
+    renderNavSettings();
 
     const otherPage = makePage('other');
     otherPage.appendChild(showToggle('发票查询', 'invoice.query', '在 CRM 左侧菜单显示飞书文档搜索与下载入口'));
@@ -5001,7 +5532,7 @@
   const GM_INFO = (() => {
     try { return (typeof GM_info !== 'undefined') ? GM_info : null; } catch (e) { return null; }
   })();
-  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.1.5';
+  const LOCAL_VERSION = (GM_INFO && GM_INFO.script && GM_INFO.script.version) || '1.1.6';
 
   let updateRun = null;       // 进行中的检查（Promise），防重复点击
   let updateResult = null;    // 本 frame 最近一次检查结果
@@ -5772,13 +6303,20 @@
   }
 
   function runOnce(win, doc) {
-    const onCrm = /\/crm\//.test(win.location.href);
+    const isHome = win.location.pathname === '/' || /^\/index(?:\/|\.html)?$/.test(win.location.pathname);
+    const onCrm = /\/crm\//.test(win.location.href) || isHome;
     const hasStockIframe = [...doc.querySelectorAll('iframe')].some((f) => f.src && TARGET_RE.test(f.src));
     if (onCrm || hasStockIframe) {
       ensureGearButton(win, doc);
     }
 
     try { setupInvoiceQuery(win, doc); } catch (e) { /* 忽略 */ }
+    if (RESERVATION_RE.test(win.location.href)) {
+      try { applyOaOrderLink(win, doc); } catch (e) { /* 忽略 */ }
+    }
+    if (win === PAGE_WIN) {
+      try { scheduleNavCustomize(win, doc); } catch (e) { /* 忽略 */ }
+    }
     if (!S.enabled) return;
 
     if (TARGET_RE.test(win.location.href)) {
@@ -5817,6 +6355,7 @@
       applyMoveButtonPlacement();
       setupCopyUpgrade(win, doc);
       setupOaDownload(win, doc);
+      try { applyOaOrderLink(win, doc); } catch (e) { /* 忽略 */ }
       if (featureOn('res.invoice')) setupInvoiceTab(win, doc);
       resyncReservation();
     }
@@ -5834,6 +6373,7 @@
   }
 
   function start(win, doc) {
+    try { applyNavCustomize(win, doc); } catch (e) { /* 忽略 */ }
     runOnce(win, doc);
     new MutationObserver(() => runOnce(win, doc)).observe(doc.documentElement, {
       childList: true,
